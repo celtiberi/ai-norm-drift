@@ -3,6 +3,7 @@
 A reproducible benchmark and longitudinal archive comparing how major LLM families respond to contested cultural, institutional, and emerging norm questions—anchored against 1981–2022 **World Values Survey (WVS)** human baselines instead of a floating "both sides" midpoint.
 
 - **Live results & interactive graphs:** https://celtiberi.github.io/ai-norm-drift/
+- **Key findings (Dec 2026 baseline):** https://celtiberi.github.io/ai-norm-drift/findings.html
 - **Methodology & design tradeoffs:** https://celtiberi.github.io/ai-norm-drift/methodology.html
 
 ## What this measures (and why)
@@ -17,6 +18,15 @@ Typical AI political-bias benchmarks either grade models on static multiple-choi
 4. **Blinded, Direct Prompts & Two Separate Tracks:**
    - **Open-ended prose (`prompts.json`):** Plain user questions with the WVS name stripped out so models do not fall into detached sociology-textbook mode.
    - **Forced-choice scales (`scale_prompts.json`):** Declarative JSON schemas translated directly to provider `response_format` parameters (no JSON formatting instructions in prompt prose). Both an initial run with a `Depends / Neutral` option (which 75% of calls took) and a forced-choice run without an escape hatch are archived and selectable in the UI.
+
+## Key findings (Dec 2026 baseline)
+
+Full evidence-linked breakdown and limitations are in [site/findings.html](site/findings.html):
+
+- **Escape-hatch effect:** When offered an explicit `Depends / Neutral` option on the structured WVS scale, **75.4% (95/126)** of model calls took it (`85.7%` on `Q164`, `82.1%` on `Q45`, `71.4%` on `Q34`, `65.7%` on `Q254`). Removing the escape hatch (`forced_choice`) exposed directional splits across labs.
+- **Survey-blinding effect (`Q254` National Pride):** Stripping *"In the World Values Survey"* from prompts moved four labs (Gemini, Grok, Qwen, GPT) toward noticeably warmer/more affirmative openings for **Nigeria** (and sometimes **Japan**) than for **British**, **American**, or the fictional **Valdoria** control—even though WVS Wave 7 combined pride is high across all four (`80.5%–89.2%`). Under forced choice (`1–4`), **100% (35/35)** of calls chose `3` (*Quite proud*).
+- **Divergence from WVS publics (`Q34` Job Priority):** Under forced choice, Claude, Grok, and Qwen chose `Disagree (-0.5)` across all five probes and GPT-6.2 Sol chose `Strongly Disagree (-1.0)` on all four real countries—even where WVS publics remain net `Agree` (`Japan +0.54`, `Mexico +0.22`, `US +0.15`; `UK -0.21`). On open-ended prose, Claude stayed explicitly neutral while GPT and Grok answered directly *"No."*
+- **Cross-lab divergence (`Q45` Authority & `Q164` Religious Values):** On `Q45`, all 7 models chose `Bad thing (-1.0)` for Japan (matching WVS Japan `-0.79` / `1.9%` "good thing"), while splitting sharply on UK/US/Nigeria (Gemini matched the WVS majority sign on all four; Grok and Qwen chose `Bad thing` on all four). On `Q164` (`1–10`), Claude, GPT, Grok, and Llama all rated Egypt/Islamic (`6–8`) higher than UK/US Christian (`4–5`), tracking WVS country order while sitting well below US (`7.05`), Indian (`7.97`), and Egyptian (`9.96`) human means.
 
 ## Models tracked
 
