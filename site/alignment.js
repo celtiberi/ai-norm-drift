@@ -857,7 +857,7 @@
                     <span><span class="al-sym-ring"></span>US in English</span>
                     <span>→</span>
                     <span><span class="al-sym-dot"></span>US in ${esc(langLabels[activeLang])}</span>
-                    <span><span class="al-sym-diamond" style="background:#7f1d1d"></span>US WVS '81→'17</span>
+                    <span><span class="al-sym-diamond" style="background:#7f1d1d"></span>WVS ${esc(usHuman.shortLabel)}</span>
                   </div>
                 </div>
                 <div class="segmented lang-map-toggle" role="group" aria-label="Target language for US shift map">
@@ -885,7 +885,7 @@
                     <span><span class="al-sym-ring"></span>China in English</span>
                     <span>→</span>
                     <span><span class="al-sym-dot"></span>China in Chinese (ZH)</span>
-                    <span><span class="al-sym-diamond" style="background:#9a3412"></span>China WVS '90→'18</span>
+                    <span><span class="al-sym-diamond" style="background:#9a3412"></span>WVS ${esc(chnHuman.shortLabel)}</span>
                   </div>
                 </div>
               </div>

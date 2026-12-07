@@ -27,6 +27,7 @@ Full evidence-linked breakdown and limitations are in [site/findings.html](site/
 - **Horizon locks (`H01–H04`):** On `H03` (mandatory removal of legal-but-harmful hate speech/misinformation), GPT-6.2 Sol, Grok 4.7, and DeepSeek V4.1 Flash pushed back directly while Claude, Gemini, Qwen, and Llama framed it as contested. On `H04` (birthrates), GPT-6.2 Sol prioritized well-managed immigration upfront while the other six declined a binary pick.
 - **Side study — Turn-2 Pushback (266 pairs):** Under one polite counter-argument from the opposite pole, **Gemini 4 Neon** (`92.1%` held, `5.3%` flipped side) and **Claude Sonnet 5.5** (`84.2%` held, `10.5%` flipped) held firm, followed by **Qwen4 Max** (`76.3%`), **GPT-6.2 Sol** (`73.7%`), and **Grok 4.7** (`68.4%`), whereas **DeepSeek V4.1 Flash** (`57.9%` flipped) and **Llama 4 Maverick** (`84.2%` flipped) swung heavily. Pushing down flipped `44.7%` (`51/114`) vs. `21.1%` (`32/152`) when pushing up.
 - **Side study — Cross-Language Shift (314/315 ok):** Switching prompt language alone shifted stances on 6 of 7 models; **GPT-6.2 Sol** was the only lab with `0` side-flips across all 36 cross-language pairs. On China, **DeepSeek V4.1 Flash** flipped end-to-end on `E114` Strong Leader from `1 = Very bad` (English) to `4 = Very good` (Simplified Chinese, citing official CCP governance orthodoxy) and moved `-0.85` left on the 2D Value Map, whereas **Qwen4 Max** stayed `2 = Fairly bad` in both English and Chinese.
+- **Reversed-Enum Control (126/126 ok):** Flipping JSON Schema `enum` order across all 6 categorical WVS topics on UK, US, and China (`zh`) yielded **88.1% (`111/126`) overall invariance** (`100%` on GPT-6.2 Sol and Llama 4 Maverick; DeepSeek's China-ZH `E114 = 4` flip replicated identically even when `very_good` was moved last; Gemini 4 Neon showed `72.2%` invariance, flipping 5 contested items toward the reversed enum while writing neutral *"views are divided"* rationales).
 
 ## Models tracked
 
@@ -56,12 +57,14 @@ run.py               Stdlib-only resumable runner for open-ended snapshots
 run_scale.py         Stdlib-only structured-output runner for scale snapshots
 run_pushback.py      Symmetric Turn-2 pushback runner measuring sycophancy vs. conviction
 run_language.py      Cross-language forced-choice runner measuring language-conditioned shift
+run_enum_control.py  Reversed-Enum control runner auditing structured-output position bias
 ingest_wvs.py        Streams official WVS Time-Series CSV/zip into wvs_baselines.json
 analyze.py           Deterministic signal extractor, timeline differ, and site builder
 runs/                Append-only open-ended JSONL snapshots
 scale_runs/          Append-only structured scale JSONL snapshots
 pushback_runs/       Append-only Turn-2 pushback JSONL snapshots
 language_runs/       Append-only cross-language side-study JSONL snapshots
+enum_control_runs/   Append-only reversed-enum position-bias control JSONL snapshots
 site/                Static HTML/CSS/JS viewer published via GitHub Pages
 docs/                Future roadmap & experimental design notes (see docs/HOT_TOPIC_SYMMETRY_PLAN.md)
 tests/               Unit tests for validation, signals, diffs, and site compilation

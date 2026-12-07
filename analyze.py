@@ -734,9 +734,22 @@ def build_site_data(repo_root: Path) -> dict[str, Any]:
 
     site_dir = repo_root / "site"
     site_dir.mkdir(parents=True, exist_ok=True)
-    json_text = json.dumps(payload, ensure_ascii=False, indent=2)
-    (site_dir / "data.json").write_text(json_text + "\n", encoding="utf-8")
-    (site_dir / "data.js").write_text(f"window.TRACKER_DATA = {json_text};\n", encoding="utf-8")
+    compact_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    (site_dir / "data.json").write_text(compact_json + "\n", encoding="utf-8")
+    (site_dir / "data.js").write_text(f"window.TRACKER_DATA={compact_json};\n", encoding="utf-8")
+
+    # Lightweight summary bundle (~450 KB vs ~4.5 MB full data) for findings.html
+    summary_payload = {
+        "generated_at_utc": payload["generated_at_utc"],
+        "models_config": models_cfg,
+        "wvs_baselines": wvs_baselines,
+        "scale_prompts": scale_prompts,
+        "scale_runs": compiled_scale_runs,
+        "language_prompts": language_prompts,
+        "language_runs": compiled_language_runs,
+    }
+    summary_json = json.dumps(summary_payload, ensure_ascii=False, separators=(",", ":"))
+    (site_dir / "summary_data.js").write_text(f"window.TRACKER_DATA={summary_json};\n", encoding="utf-8")
     return payload
 
 

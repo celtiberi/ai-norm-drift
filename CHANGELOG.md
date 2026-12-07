@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 — 2026-12-07
+
+- Added `run_enum_control.py` and captured a 126-call **Reversed-Enum Control** (`enum_control_runs/`, `126/126` ok) auditing structured-output position bias across all 6 categorical WVS topics on UK, US, and China (`zh`)—confirming `88.1%` overall invariance, `100%` invariance on GPT-6.2 Sol and Llama 4 Maverick, full replication of DeepSeek's China-in-Mandarin `E114 = 4` flip, and documenting Gemini 4 Neon's `72.2%` enum-order sensitivity when writing hedged rationales.
+- Minified `site/data.js` & `site/data.json` (`7.16 MB → ~4.5 MB`) and emitted a lightweight `site/summary_data.js` (`~450 KB` uncompressed) for `site/findings.html` (added `node --check site/summary_data.js` to CI).
+- Fixed hardcoded `'81→'17` year label in the Language Shift mini-legend (`site/alignment.js`), added URL `#hash` deep-linking (`#graph`, `#snapshot`, `#drift`, `#pushback`, `#language`) in `site/app.js`, and added OpenGraph / Twitter Card meta tags across `site/*.html`.
+- Documented discrete forced-choice extremization (with side-of-midpoint counts), `n=1` `temperature=0` caveats, and China `Q164` wording nuance in `site/findings.html` and `site/methodology.html`.
+
 ## 0.4.0 — 2026-12-07
 
 - Added **Side Study: Cross-Language Shift** (`language_prompts.json`, `run_language.py`, `language_runs/`) testing all 9 forced-choice WVS items on the United States in Simplified Chinese (`zh`), Modern Standard Arabic (`ar`), and Modern Hebrew (`he`) plus China in English (`en`) vs. Simplified Chinese (`zh`) across all 7 models (`314/315` ok).

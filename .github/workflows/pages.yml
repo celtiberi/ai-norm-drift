@@ -39,6 +39,7 @@ jobs:
           python3 analyze.py
           node --check site/alignment.js
           node --check site/app.js
+          node --check site/summary_data.js
           node --check site/data.js
 
       - name: Setup Pages

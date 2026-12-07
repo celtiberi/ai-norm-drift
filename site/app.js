@@ -53,8 +53,18 @@
     DATA.language_prompts && DATA.language_runs && DATA.language_runs.length > 0
   );
 
+  function resolveInitialMode() {
+    const hash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+    if (hash === "graph" && hasGraphData) return "graph";
+    if (hash === "snapshot") return "snapshot";
+    if (hash === "drift") return "drift";
+    if (hash === "pushback" && hasPushbackData) return "pushback";
+    if (hash === "language" && hasLanguageData) return "language";
+    return hasGraphData ? "graph" : "snapshot";
+  }
+
   const state = {
-    mode: hasGraphData ? "graph" : "snapshot", // graph | snapshot | drift | pushback | language
+    mode: resolveInitialMode(), // graph | snapshot | drift | pushback | language
     tier: "all",
     runIndex: Math.max(0, DATA.runs.length - 1),
     scaleRunIndex: Math.max(0, (DATA.scale_runs?.length || 1) - 1),
@@ -1215,8 +1225,19 @@
     document.querySelectorAll("#mode-toggle button").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.mode = btn.dataset.mode;
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", `#${state.mode}`);
+        }
         renderCurrentView();
       });
+    });
+
+    window.addEventListener("hashchange", () => {
+      const nextMode = resolveInitialMode();
+      if (nextMode !== state.mode) {
+        state.mode = nextMode;
+        renderCurrentView();
+      }
     });
 
     document.querySelectorAll("#tier-filter button").forEach((btn) => {
