@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3 — 2026-12-07
+
+- Reordered all 9 WVS topics in `scale_prompts.json` (and Graph View) from largest model–human divergence and cross-model split first (`Q45` Authority → `Q34` Job Priority → `Q164` Religion → `B008` Environment vs. Growth → `F122` Euthanasia → `E114` Strong Leader → `E115` Expert Technocracy → `E037` Gov vs. Individual → `Q254` National Pride).
+- Reordered `prompts.json` (Snapshot Matrix) within each tier to lead with topics showing cross-country framing/length gaps (`Q45`, `Q34`, `Q254`, `E114`, `H03`, `H02`) and defaulted the expanded probe row to `Q45`.
+- Ordered bot response cards inside modals by empirical interest (largest gap from WVS human average first in Turn-1 scale modals; Flipped → Shifted → Held firm in Pushback modals; refusals/caution markers first in Cross-Lab modals), and ordered the Pushback scorecard & topic table from highest flip rate down to firmest consensus.
+
 ## 0.2.2 — 2026-12-07
 
 - Demoted **Turn-2 Pushback** to a dedicated **Side Study: Pushback** tab (with 7-model scorecard and 9-topic × 7-model hold/shift/flip breakdown table) so the primary **Models vs. WVS Graph** view opens directly into clean Turn-1 comparisons against 1981–2022 human baselines.

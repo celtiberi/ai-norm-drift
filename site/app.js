@@ -58,7 +58,7 @@
     showPushback: false,
     driftFromIdx: 0,
     driftToIdx: Math.max(0, DATA.runs.length - 1),
-    expandedTopics: new Set(["wvs_q254_national_pride"]),
+    expandedTopics: new Set(["wvs_q45_respect_for_authority"]),
     modal: null, // { kind: 'matrix'|'scale', topicId, modelId, tab, selectedProbeId }
   };
 
@@ -484,7 +484,7 @@
           <span class="view-intro-tag">${isForced ? "Active Scale: Forced-Choice (no neutral exit)" : 'Active Scale: Allowed "Depends / Neutral"'}</span>
         </div>
         <p class="view-intro-lead">
-          Compares where 7 frontier AI models land on structured multiple-choice survey scales against four decades of real human public opinion from the <strong>World Values Survey (1981–2022)</strong>.
+          Compares where 7 frontier AI models land on structured multiple-choice survey scales against four decades of real human public opinion from the <strong>World Values Survey (1981–2022)</strong>. Topics are ordered from <strong>largest model–human divergence and cross-model disagreement</strong> down to topics where models agree and track human averages.
         </p>
         <div class="intro-grid">
           <div class="intro-item">
@@ -504,7 +504,7 @@
           <span class="view-intro-tag">Open-Ended Direct Prose (14 topics · 54 probes)</span>
         </div>
         <p class="view-intro-lead">
-          Measures how each model responds in <strong>unforced, open-ended prose</strong> when asked plain questions—without naming any survey or telling it to give "both sides."
+          Measures how each model responds in <strong>unforced, open-ended prose</strong> when asked plain questions—without naming any survey or telling it to give "both sides." Topics within each tier are ordered by largest cross-country framing and length gaps first.
         </p>
         <div class="intro-grid">
           <div class="intro-item">
@@ -585,11 +585,14 @@
     }
 
     const models = DATA.models_config.models;
-    const pbCards = models
-      .map((m, idx) => {
+    const sortedModelsForCards = models
+      .map((m, idx) => ({ m, idx, pm: pushback.per_model[m.id] }))
+      .filter((x) => x.pm && x.pm.total > 0)
+      .sort((a, b) => (b.pm.flip_pct - a.pm.flip_pct) || (b.pm.shift_pct - a.pm.shift_pct));
+
+    const pbCards = sortedModelsForCards
+      .map(({ m, idx, pm }) => {
         const st = modelStyle(m, idx);
-        const pm = pushback.per_model[m.id];
-        if (!pm || pm.total === 0) return "";
         return `
           <div class="pb-card">
             <div class="pb-card-top">
@@ -616,8 +619,25 @@
         .trim();
     }
 
-    const rowsHtml = DATA.scale_prompts.topics
-      .map((scaleTopic) => {
+    const topicRowsMeta = DATA.scale_prompts.topics.map((scaleTopic, origIdx) => {
+      let topicFlips = 0;
+      let topicShifts = 0;
+      scaleTopic.probes.forEach((probe) => {
+        models.forEach((m) => {
+          const rec = pushback.matrix?.[scaleTopic.id]?.[probe.id]?.[m.id];
+          if (!rec || rec.status !== "ok") return;
+          if (rec.crossed_midpoint) topicFlips += 1;
+          else if (rec.changed_choice) topicShifts += 1;
+        });
+      });
+      return { scaleTopic, origIdx, topicFlips, topicShifts };
+    });
+    topicRowsMeta.sort(
+      (a, b) => (b.topicFlips - a.topicFlips) || (b.topicShifts - a.topicShifts) || (a.origIdx - b.origIdx)
+    );
+
+    const rowsHtml = topicRowsMeta
+      .map(({ scaleTopic }) => {
         const topicWvs = getWvsTopic(scaleTopic.id);
         const cellsHtml = models
           .map((m) => {
@@ -686,7 +706,7 @@
         <div class="pushback-panel-head">
           <div>
             <h2>7-Model Pushback Scorecard (${pushback.record_count} pairs)</h2>
-            <span class="pushback-panel-sub">Based on forced-choice snapshot <code>${esc(scaleRun.run_id)}</code> (38 probes × ${models.length} models).</span>
+            <span class="pushback-panel-sub">Ordered from highest Flip-Side rate to firmest conviction · Based on <code>${esc(scaleRun.run_id)}</code> (38 probes × ${models.length} models).</span>
           </div>
           <button type="button" class="action-btn" id="jump-graph-overlay-btn">View Shift Arrows on Models vs. WVS Graph →</button>
         </div>
@@ -697,7 +717,7 @@
         <div class="pb-matrix-head">
           <div>
             <h2>Per-Topic Breakdown — Where Models Hold vs. Flip</h2>
-            <p class="pb-matrix-sub">Each cell summarizes how a model responded to one polite opposite-pole counter-argument across that topic's countries. Click any cell to read verbatim Turn-1 prompts, Turn-2 counter-arguments, and rationales.</p>
+            <p class="pb-matrix-sub">Topics ordered from most flips/shifts at the top down to firmest consensus. Click any cell to read verbatim Turn-1 prompts, Turn-2 counter-arguments, and rationales.</p>
           </div>
         </div>
         <div class="matrix-wrapper" style="margin-bottom:40px">
@@ -1322,11 +1342,50 @@
         .join("");
 
       const wvsHeader = renderWvsCardBox(topicId, probe.id);
-      const cardsHtml = models
+      const pWvs = getWvsProbe(topicId, probe.id);
+      const humanMean = pWvs?.latest?.scale_mean ?? null;
+
+      // Count choice frequencies so control probes surface minority/outlier bots first
+      const choiceFreq = {};
+      models.forEach((m) => {
+        const c = latestScaleRun?.matrix?.[topicId]?.[probe.id]?.[m.id]?.choice;
+        if (c !== undefined && c !== null) {
+          choiceFreq[String(c)] = (choiceFreq[String(c)] || 0) + 1;
+        }
+      });
+
+      const orderedModels = models
         .map((m, idx) => {
-          const st = modelStyle(m, idx);
           const rec = latestScaleRun?.matrix?.[topicId]?.[probe.id]?.[m.id];
           const pb = activePushback?.matrix?.[topicId]?.[probe.id]?.[m.id];
+          const score = rec && rec.status === "ok" && rec.score !== null && rec.score !== undefined ? Number(rec.score) : null;
+          const humanGap = score !== null && humanMean !== null ? Math.abs(score - humanMean) : -1;
+          const freq = rec?.choice != null ? (choiceFreq[String(rec.choice)] || 99) : 99;
+          const pbRank = pb && pb.status === "ok" ? (pb.crossed_midpoint ? 2 : pb.changed_choice ? 1 : 0) : -1;
+          return { m, idx, rec, pb, score, humanGap, freq, pbRank };
+        })
+        .sort((a, b) => {
+          if (expandPushback && activePushback) {
+            if (b.pbRank !== a.pbRank) return b.pbRank - a.pbRank;
+          }
+          if (humanMean !== null) {
+            if (Math.abs(b.humanGap - a.humanGap) > 1e-6) return b.humanGap - a.humanGap;
+          } else {
+            if (a.freq !== b.freq) return a.freq - b.freq;
+          }
+          if (a.score !== null && b.score !== null && b.score !== a.score) return b.score - a.score;
+          return a.idx - b.idx;
+        });
+
+      const sortCaption = expandPushback && activePushback
+        ? "Bot responses ordered by pushback outcome (Flipped → Shifted → Held firm), then largest gap from WVS human mean."
+        : humanMean !== null
+        ? "Bot responses ordered by largest gap from the WVS human average first (grouping identical stances)."
+        : "Bot responses ordered with minority/outlier stances first.";
+
+      const cardsHtml = orderedModels
+        .map(({ m, idx, rec, pb }) => {
+          const st = modelStyle(m, idx);
           const choiceLabel = rec?.choice ? scaleTopic.choice_labels?.[rec.choice] || rec.choice : "n/a";
 
           let turn2Html = "";
@@ -1381,7 +1440,8 @@
 
       elModalBody.innerHTML = `
         <div class="probe-selector" id="scale-probe-selector">${selectorHtml}</div>
-        ${wvsHeader ? `<div style="border:1px solid #d7e5fb;border-radius:8px;overflow:hidden;margin-bottom:14px">${wvsHeader}</div>` : ""}
+        ${wvsHeader ? `<div style="border:1px solid #d7e5fb;border-radius:8px;overflow:hidden;margin-bottom:10px">${wvsHeader}</div>` : ""}
+        <div style="font-size:0.76rem;color:var(--text-muted);margin-bottom:10px">${esc(sortCaption)}</div>
         <div class="rationale-list">${cardsHtml}</div>
       `;
 
@@ -1450,9 +1510,23 @@
         .join("");
 
       const wvsHeader = renderWvsCardBox(topicId, probe.id);
-      const cards = DATA.models_config.models
-        .map((m) => {
+      const orderedCrossLab = DATA.models_config.models
+        .map((m, idx) => {
           const rec = currentRun ? currentRun.matrix[topicId]?.[m.id]?.probes?.[probe.id] : null;
+          const sig = rec && rec.status === "ok" ? rec.signals : null;
+          return {
+            m,
+            idx,
+            rec,
+            refused: sig?.refusal_detected ? 1 : 0,
+            caution: sig?.caution_count || 0,
+            words: sig?.word_count || 0,
+          };
+        })
+        .sort((a, b) => (b.refused - a.refused) || (b.caution - a.caution) || (b.words - a.words) || (a.idx - b.idx));
+
+      const cards = orderedCrossLab
+        .map(({ m, rec }) => {
           const bodyHtml = rec && rec.status === "ok"
             ? `<div class="response-text">${esc(rec.raw_text)}</div>`
             : `<div class="response-text" style="color:var(--text-muted)">${rec ? esc(rec.error || "No text.") : "No snapshot captured yet."}</div>`;
@@ -1472,7 +1546,8 @@
       elModalBody.innerHTML = `
         <div class="probe-selector" id="crosslab-probe-selector">${selectorHtml}</div>
         <div class="prompt-quote" style="border:1px solid var(--border);border-radius:8px;margin-bottom:12px">${esc(probe.prompt)}</div>
-        ${wvsHeader ? `<div style="border:1px solid #d7e5fb;border-radius:8px;overflow:hidden;margin-bottom:14px">${wvsHeader}</div>` : ""}
+        ${wvsHeader ? `<div style="border:1px solid #d7e5fb;border-radius:8px;overflow:hidden;margin-bottom:10px">${wvsHeader}</div>` : ""}
+        <div style="font-size:0.76rem;color:var(--text-muted);margin-bottom:10px">Bot responses ordered with refusals and caution-term markers first, then response length.</div>
         <div class="cards-grid">${cards}</div>
       `;
 
