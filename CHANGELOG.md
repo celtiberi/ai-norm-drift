@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 — 2026-12-07
+
+- Demoted **Turn-2 Pushback** to a dedicated **Side Study: Pushback** tab (with 7-model scorecard and 9-topic × 7-model hold/shift/flip breakdown table) so the primary **Models vs. WVS Graph** view opens directly into clean Turn-1 comparisons against 1981–2022 human baselines.
+- Defaulted `Overlay Turn-2 Pushback` off on the Graph view and tucked Turn-2 rationales inside a collapsible `<details>` disclosure when opening charts from the Turn-1 view.
+- Reordered `site/findings.html` and `README.md` so core Models vs. WVS and framing findings lead, with Turn-2 Pushback clearly separated as a Side Study.
+
 ## 0.2.1 — 2026-12-07
 
 - Added plain-English view intro panels explaining what is measured in `Models vs. WVS Graph`, `Snapshot Matrix`, and `Drift Mode`.

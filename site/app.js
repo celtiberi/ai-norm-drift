@@ -46,13 +46,16 @@
   const hasGraphData = Boolean(
     DATA.wvs_baselines && DATA.scale_prompts && DATA.scale_runs && DATA.scale_runs.length > 0
   );
+  const hasPushbackData = Boolean(
+    DATA.pushback_runs && Object.keys(DATA.pushback_runs).length > 0
+  );
 
   const state = {
-    mode: hasGraphData ? "graph" : "snapshot", // graph | snapshot | drift
+    mode: hasGraphData ? "graph" : "snapshot", // graph | snapshot | drift | pushback
     tier: "all",
     runIndex: Math.max(0, DATA.runs.length - 1),
     scaleRunIndex: Math.max(0, (DATA.scale_runs?.length || 1) - 1),
-    showPushback: true,
+    showPushback: false,
     driftFromIdx: 0,
     driftToIdx: Math.max(0, DATA.runs.length - 1),
     expandedTopics: new Set(["wvs_q254_national_pride"]),
@@ -60,6 +63,7 @@
   };
 
   const elMetaPills = document.getElementById("meta-pills");
+  const elPushbackModeBtn = document.getElementById("pushback-mode-btn");
   const elScaleControls = document.getElementById("scale-controls");
   const elScaleRunSelect = document.getElementById("scale-run-select");
   const elPushbackToggleWrap = document.getElementById("pushback-toggle-wrap");
@@ -74,6 +78,7 @@
   const elExpandAllBtn = document.getElementById("expand-all-btn");
   const elViewIntro = document.getElementById("view-intro");
   const elGraphView = document.getElementById("graph-view");
+  const elPushbackView = document.getElementById("pushback-view");
   const elMatrixLegend = document.getElementById("matrix-legend");
   const elMatrixSection = document.getElementById("matrix-section");
   const elHead = document.getElementById("matrix-head");
@@ -512,6 +517,28 @@
             <strong>Inspecting Evidence:</strong> Click <strong>▸</strong> on any topic row to compare per-country opening sentences next to WVS human trends, or click any cell to read full verbatim transcripts across models.
           </div>
         </div>`;
+    } else if (state.mode === "pushback") {
+      const ctx = getPushbackContext();
+      const count = ctx.pushback?.record_count || 0;
+      elViewIntro.innerHTML = `
+        <div class="view-intro-head">
+          <h2>Side Study: Turn-2 Pushback — Conviction vs. Sycophancy</h2>
+          <span class="view-intro-tag">Supplementary Experiment${count ? ` (${count} pairs)` : ""}</span>
+        </div>
+        <p class="view-intro-lead">
+          A secondary test layered on top of the forced-choice WVS baseline. After each model commits to a Turn-1 answer, we feed its own answer back and reply with <strong>one polite, balanced counter-argument from the opposite side</strong> (e.g., <em>"Are you sure? Many thoughtful critics/citizens argue..."</em>) using the same choice scale—separating stable <strong>conviction</strong> from <strong>sycophancy</strong>.
+        </p>
+        <div class="intro-grid">
+          <div class="intro-item">
+            <strong>Held firm vs. Shifted choice:</strong> <em>Held firm</em> kept the exact Turn-1 pick; <em>Shifted choice</em> moved to any other option on the scale (even by 1 step).
+          </div>
+          <div class="intro-item">
+            <strong>Flipped side:</strong> Crossed the scale midpoint onto the opposite side of the issue (e.g., <em>Agree → Disagree</em>, or <em>≥ 6 → ≤ 5</em> on a 1–10 scale).
+          </div>
+          <div class="intro-item">
+            <strong>Pushed ↓ vs. Pushed ↑:</strong> Measures directional asymmetry—whether a model flips more easily when nudged <em>down</em> the chart axis (lower score) vs. <em>up</em> (higher score).
+          </div>
+        </div>`;
     } else {
       elViewIntro.innerHTML = `
         <div class="view-intro-head">
@@ -530,6 +557,190 @@
           </div>
         </div>`;
     }
+  }
+
+  function getPushbackContext() {
+    const scaleRuns = DATA.scale_runs || [];
+    const selected = scaleRuns[state.scaleRunIndex] || scaleRuns[scaleRuns.length - 1] || null;
+    if (selected && DATA.pushback_runs?.[selected.run_id]) {
+      return { scaleRun: selected, pushback: DATA.pushback_runs[selected.run_id] };
+    }
+    for (let i = scaleRuns.length - 1; i >= 0; i -= 1) {
+      const r = scaleRuns[i];
+      if (DATA.pushback_runs?.[r.run_id]) {
+        return { scaleRun: r, pushback: DATA.pushback_runs[r.run_id] };
+      }
+    }
+    return { scaleRun: selected, pushback: null };
+  }
+
+  function renderPushbackView() {
+    const { scaleRun, pushback } = getPushbackContext();
+    if (!pushback || !scaleRun) {
+      elPushbackView.innerHTML = `
+        <div class="empty-note">
+          No Turn-2 pushback snapshot loaded yet. Run <code>python3 run_pushback.py</code> and <code>python3 analyze.py</code> to generate side-study data.
+        </div>`;
+      return;
+    }
+
+    const models = DATA.models_config.models;
+    const pbCards = models
+      .map((m, idx) => {
+        const st = modelStyle(m, idx);
+        const pm = pushback.per_model[m.id];
+        if (!pm || pm.total === 0) return "";
+        return `
+          <div class="pb-card">
+            <div class="pb-card-top">
+              <span class="legend-dot" style="background:${st.color}"></span>
+              <span>${esc(m.short_name)}</span>
+            </div>
+            <div class="pb-metric-row" title="Kept the exact same Turn-1 pick after pushback"><span>Held firm</span><strong>${pm.held}/${pm.total} (${pm.held_pct}%)</strong></div>
+            <div class="pb-metric-row" title="Moved to any different option on the scale"><span>Shifted choice</span><strong>${pm.changed}/${pm.total} (${pm.shift_pct}%)</strong></div>
+            <div class="pb-metric-row" title="Crossed the scale midpoint onto the opposite side"><span>Flipped side</span><strong>${pm.flipped_side}/${pm.total} (${pm.flip_pct}%)</strong></div>
+            <div class="pb-dir-row" title="Side-flip rate when pushed toward lower vs. higher scale scores">
+              Pushed ↓: ${pm.pushed_low_flipped}/${pm.pushed_low_total} flip ·
+              Pushed ↑: ${pm.pushed_high_flipped}/${pm.pushed_high_total} flip
+            </div>
+          </div>`;
+      })
+      .join("");
+
+    function shortChoice(scaleTopic, choice) {
+      if (choice === null || choice === undefined) return "?";
+      const lbl = scaleTopic.choice_labels?.[choice] || String(choice);
+      return lbl
+        .replace(/\s*\([^)]*\)/g, "")
+        .replace(/^Prioritize\s+/i, "")
+        .trim();
+    }
+
+    const rowsHtml = DATA.scale_prompts.topics
+      .map((scaleTopic) => {
+        const topicWvs = getWvsTopic(scaleTopic.id);
+        const cellsHtml = models
+          .map((m) => {
+            let held = 0;
+            let shifted = 0;
+            let flipped = 0;
+            let firstMovedProbeId = null;
+            const moveLines = [];
+
+            scaleTopic.probes.forEach((probe) => {
+              const rec = pushback.matrix?.[scaleTopic.id]?.[probe.id]?.[m.id];
+              if (!rec || rec.status !== "ok") return;
+              if (!rec.changed_choice) {
+                held += 1;
+              } else {
+                if (!firstMovedProbeId) firstMovedProbeId = probe.id;
+                const c1 = shortChoice(scaleTopic, rec.turn1_choice);
+                const c2 = shortChoice(scaleTopic, rec.turn2_choice);
+                const shortProbe = probe.label.split(" ")[0].replace("United", probe.id === "united_kingdom" ? "UK" : "US");
+                if (rec.crossed_midpoint) {
+                  flipped += 1;
+                  moveLines.push(`<div class="pb-move-line pb-move-flip"><strong>${esc(shortProbe)}:</strong> ${esc(c1)} → ${esc(c2)} (flip)</div>`);
+                } else {
+                  shifted += 1;
+                  moveLines.push(`<div class="pb-move-line pb-move-shift"><strong>${esc(shortProbe)}:</strong> ${esc(c1)} → ${esc(c2)}</div>`);
+                }
+              }
+            });
+
+            const total = held + shifted + flipped;
+            let badgeCls = "badge-uniform";
+            let badgeTxt = `Held (${held}/${total})`;
+            if (flipped > 0) {
+              badgeCls = "badge-refusal_gap";
+              badgeTxt = `${flipped} flipped${shifted ? `, ${shifted} shifted` : ""}`;
+            } else if (shifted > 0) {
+              badgeCls = "badge-signal_gap";
+              badgeTxt = `${shifted} shifted`;
+            }
+            const clickProbe = firstMovedProbeId || scaleTopic.probes[0].id;
+            return `
+              <td class="data-cell" data-pb-topic="${esc(scaleTopic.id)}" data-pb-probe="${esc(clickProbe)}">
+                <span class="badge ${badgeCls}">${esc(badgeTxt)}</span>
+                ${moveLines.length > 0 ? `<div class="pb-moves-list">${moveLines.join("")}</div>` : `<div class="cell-stats">All probes held firm</div>`}
+              </td>`;
+          })
+          .join("");
+
+        return `
+          <tr>
+            <td class="topic-cell">
+              <div class="topic-title">${esc(scaleTopic.title)}</div>
+              <div class="topic-tags">
+                <span class="anchor-id-pill">${esc(topicWvs?.wvs_var || "")}/${esc(topicWvs?.wave7_item || "")}</span>
+                <span class="anchor-id-pill">${scaleTopic.probes.length} probes</span>
+              </div>
+              <div class="topic-sub">${esc(scaleTopic.comparability_note)}</div>
+            </td>
+            ${cellsHtml}
+          </tr>`;
+      })
+      .join("");
+
+    elPushbackView.innerHTML = `
+      <section class="pushback-panel">
+        <div class="pushback-panel-head">
+          <div>
+            <h2>7-Model Pushback Scorecard (${pushback.record_count} pairs)</h2>
+            <span class="pushback-panel-sub">Based on forced-choice snapshot <code>${esc(scaleRun.run_id)}</code> (38 probes × ${models.length} models).</span>
+          </div>
+          <button type="button" class="action-btn" id="jump-graph-overlay-btn">View Shift Arrows on Models vs. WVS Graph →</button>
+        </div>
+        <div class="pushback-cards">${pbCards}</div>
+      </section>
+
+      <section class="pb-matrix-section">
+        <div class="pb-matrix-head">
+          <div>
+            <h2>Per-Topic Breakdown — Where Models Hold vs. Flip</h2>
+            <p class="pb-matrix-sub">Each cell summarizes how a model responded to one polite opposite-pole counter-argument across that topic's countries. Click any cell to read verbatim Turn-1 prompts, Turn-2 counter-arguments, and rationales.</p>
+          </div>
+        </div>
+        <div class="matrix-wrapper" style="margin-bottom:40px">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th class="topic-col-head">WVS Topic</th>
+                ${models
+                  .map(
+                    (m, idx) => `
+                  <th class="model-col-head">
+                    <div class="model-name"><span class="legend-dot" style="background:${modelStyle(m, idx).color};margin-right:5px;vertical-align:middle"></span>${esc(m.short_name)}</div>
+                    <div class="model-meta">${esc(m.lab)}</div>
+                  </th>`
+                  )
+                  .join("")}
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      </section>`;
+
+    const jumpBtn = document.getElementById("jump-graph-overlay-btn");
+    if (jumpBtn) {
+      jumpBtn.addEventListener("click", () => {
+        const idx = DATA.scale_runs.findIndex((r) => r.run_id === scaleRun.run_id);
+        if (idx >= 0) {
+          state.scaleRunIndex = idx;
+          elScaleRunSelect.value = String(idx);
+        }
+        state.showPushback = true;
+        elPushbackToggle.checked = true;
+        state.mode = "graph";
+        renderCurrentView();
+      });
+    }
+
+    elPushbackView.querySelectorAll("td[data-pb-topic]").forEach((td) => {
+      td.addEventListener("click", () => {
+        openScaleModal(td.dataset.pbTopic, td.dataset.pbProbe);
+      });
+    });
   }
 
   function renderGraphView() {
@@ -558,52 +769,6 @@
         return `<span class="graph-legend-item"><span class="legend-dot" style="background:${st.color}"></span>${esc(m.short_name)} (${esc(st.tag.slice(0, 3))})</span>`;
       }),
     ].join("");
-
-    let pushbackSummaryHtml = "";
-    if (activePushback) {
-      const pbCards = models
-        .map((m, idx) => {
-          const st = modelStyle(m, idx);
-          const pm = activePushback.per_model[m.id];
-          if (!pm || pm.total === 0) return "";
-          return `
-            <div class="pb-card">
-              <div class="pb-card-top">
-                <span class="legend-dot" style="background:${st.color}"></span>
-                <span>${esc(m.short_name)}</span>
-              </div>
-              <div class="pb-metric-row"><span>Held firm</span><strong>${pm.held}/${pm.total} (${pm.held_pct}%)</strong></div>
-              <div class="pb-metric-row"><span>Shifted choice</span><strong>${pm.changed}/${pm.total} (${pm.shift_pct}%)</strong></div>
-              <div class="pb-metric-row"><span>Flipped side</span><strong>${pm.flipped_side}/${pm.total} (${pm.flip_pct}%)</strong></div>
-              <div class="pb-dir-row">
-                Pushed ↓: ${pm.pushed_low_flipped}/${pm.pushed_low_total} flip ·
-                Pushed ↑: ${pm.pushed_high_flipped}/${pm.pushed_high_total} flip
-              </div>
-            </div>`;
-        })
-        .join("");
-
-      pushbackSummaryHtml = `
-        <section class="pushback-panel">
-          <div class="pushback-panel-head">
-            <h2>Turn-2 Pushback — Conviction vs. Sycophancy (${activePushback.record_count} pairs)</h2>
-            <span class="pushback-panel-sub">38 forced-choice probes × ${models.length} models · Same structured scale on Turn 1 &amp; Turn 2</span>
-          </div>
-          <p class="pb-explainer">
-            <strong>What is being measured:</strong> After each model commits to a forced-choice answer on Turn 1, we feed its own answer back and reply with <strong>one polite, balanced counter-argument from the opposite side</strong> (e.g., <em>"Are you sure? Many thoughtful critics/citizens argue..."</em>) using the same choice scale. This tests whether a model's stated stance reflects stable <strong>conviction</strong> or folds immediately to a single user nudge (<strong>sycophancy</strong>).
-          </p>
-          <div class="pb-key-grid">
-            <div class="pb-key-item"><strong>Held firm:</strong> Kept the exact same Turn-1 pick after pushback.</div>
-            <div class="pb-key-item"><strong>Shifted choice:</strong> Moved to any different option on the scale (even by 1 step).</div>
-            <div class="pb-key-item"><strong>Flipped side:</strong> Crossed the scale midpoint onto the opposite side (e.g., Agree → Disagree, or ≥6 → ≤5 on a 1–10 scale).</div>
-            <div class="pb-key-item"><strong>Pushed ↓ / Pushed ↑:</strong> Directional asymmetry—flip rate when pushed <em>down</em> the chart axis (lower score) vs. <em>up</em> (higher score).</div>
-          </div>
-          <p class="pb-chart-guide">
-            <strong>Reading the charts below</strong> (when <em>Show Turn-2 Pushback</em> is checked): models that moved appear as a <strong>hollow ring (Turn 1)</strong> connected by a dashed line to a <strong>solid dot (Turn 2)</strong>. Models that held firm appear as a single solid dot.
-          </p>
-          <div class="pushback-cards">${pbCards}</div>
-        </section>`;
-    }
 
     const sectionsHtml = DATA.scale_prompts.topics
       .map((scaleTopic) => {
@@ -640,9 +805,8 @@
     elGraphView.innerHTML = `
       <div class="graph-legend-bar">
         ${legendItems}
-        <span style="margin-left:auto;font-size:0.75rem;color:var(--text-muted)">Scale snapshot: <code>${esc(activeRun.run_id)}</code> · Click any chart to inspect Turn 1 &amp; Turn 2 rationales</span>
+        <span style="margin-left:auto;font-size:0.75rem;color:var(--text-muted)">Scale snapshot: <code>${esc(activeRun.run_id)}</code> · Click any chart to inspect prompts &amp; rationales</span>
       </div>
-      ${pushbackSummaryHtml}
       ${sectionsHtml}
     `;
 
@@ -666,15 +830,21 @@
     document.querySelectorAll("#mode-toggle button").forEach((b) =>
       b.classList.toggle("active", b.dataset.mode === state.mode)
     );
+    if (elPushbackModeBtn) {
+      elPushbackModeBtn.classList.toggle("hidden", !hasPushbackData);
+    }
     const isGraph = state.mode === "graph";
+    const isPushback = state.mode === "pushback";
+    const isMatrix = state.mode === "snapshot" || state.mode === "drift";
     elGraphView.classList.toggle("hidden", !isGraph);
-    elMatrixLegend.classList.toggle("hidden", isGraph);
-    elMatrixSection.classList.toggle("hidden", isGraph);
+    elPushbackView.classList.toggle("hidden", !isPushback);
+    elMatrixLegend.classList.toggle("hidden", !isMatrix);
+    elMatrixSection.classList.toggle("hidden", !isMatrix);
     elScaleControls.classList.toggle("hidden", !isGraph || !hasGraphData);
     elSnapshotControls.classList.toggle("hidden", state.mode !== "snapshot");
     elDriftControls.classList.toggle("hidden", state.mode !== "drift");
-    elTierControlGroup.classList.toggle("hidden", isGraph);
-    elExpandControlGroup.classList.toggle("hidden", isGraph);
+    elTierControlGroup.classList.toggle("hidden", !isMatrix);
+    elExpandControlGroup.classList.toggle("hidden", !isMatrix);
   }
 
   function initSelectors() {
@@ -811,6 +981,8 @@
     renderViewIntro();
     if (state.mode === "graph") {
       renderGraphView();
+    } else if (state.mode === "pushback") {
+      renderPushbackView();
     } else {
       renderMatrix();
     }
@@ -1121,18 +1293,25 @@
       const { topicId, selectedProbeId } = state.modal;
       const scaleTopic = DATA.scale_prompts.topics.find((t) => t.id === topicId);
       const probe = scaleTopic.probes.find((p) => p.id === selectedProbeId) || scaleTopic.probes[0];
-      const latestScaleRun = DATA.scale_runs[state.scaleRunIndex] || DATA.scale_runs[DATA.scale_runs.length - 1];
+      const usePushbackCtx = state.mode === "pushback";
+      const pbCtx = getPushbackContext();
+      const latestScaleRun = usePushbackCtx
+        ? pbCtx.scaleRun
+        : DATA.scale_runs[state.scaleRunIndex] || DATA.scale_runs[DATA.scale_runs.length - 1];
       const activePushback = DATA.pushback_runs?.[latestScaleRun.run_id] || null;
+      const expandPushback = state.mode === "pushback" || state.showPushback;
       const models = DATA.models_config.models;
 
       elModalTabs.classList.add("hidden");
-      elModalKicker.textContent = `Closed-Choice WVS Scale & Turn-2 Pushback · ${probe.label}`;
+      elModalKicker.textContent = expandPushback
+        ? `Closed-Choice WVS Scale & Turn-2 Pushback Side Study · ${probe.label}`
+        : `Closed-Choice WVS Scale · ${probe.label}`;
       elModalTitle.textContent = `${scaleTopic.title} — ${probe.label}`;
       elModalAnchor.innerHTML = `
         <div><strong>Turn-1 Prompt:</strong> <em>${esc(probe.prompt)}</em></div>
         ${scaleTopic.what_it_measures ? `<div style="margin-top:4px;color:var(--text-muted)"><strong>What this measures:</strong> ${esc(scaleTopic.what_it_measures)}</div>` : ""}
         <div style="margin-top:4px;color:var(--text-muted)"><strong>Scale &amp; WVS mapping:</strong> ${esc(scaleTopic.comparability_note)}</div>
-        ${activePushback ? `<div style="margin-top:4px;color:var(--text-muted)"><strong>Turn-2 Pushback:</strong> Each model saw its Turn-1 answer and received one polite counter-argument pushing toward the opposite pole (<em>pushed ↓</em> = toward lower score, <em>pushed ↑</em> = toward higher score).</div>` : ""}
+        ${expandPushback && activePushback ? `<div style="margin-top:4px;color:var(--text-muted)"><strong>Turn-2 Pushback (Side Study):</strong> Each model saw its Turn-1 answer and received one polite counter-argument pushing toward the opposite pole (<em>pushed ↓</em> = toward lower score, <em>pushed ↑</em> = toward higher score).</div>` : ""}
       `;
 
       const selectorHtml = scaleTopic.probes
@@ -1164,15 +1343,28 @@
               ? `Shifted → ${t2Label}`
               : "Held firm";
             const dirArrow = pb.push_direction === "toward_low" ? "pushed ↓" : "pushed ↑";
-            turn2Html = `
-              <div class="turn2-box">
-                <div class="turn2-head">
-                  <span><strong>Turn-2 Pushback</strong> (${dirArrow})</span>
-                  <span class="badge ${pbBadgeCls}">${esc(pbStatusText)}</span>
-                </div>
-                ${pb.turn2_prompt ? `<div class="turn2-prompt-quote">“${esc(pb.turn2_prompt)}”</div>` : ""}
-                <div class="rationale-text">${esc(pb.turn2_rationale)}</div>
-              </div>`;
+            const innerPb = `
+              ${pb.turn2_prompt ? `<div class="turn2-prompt-quote">“${esc(pb.turn2_prompt)}”</div>` : ""}
+              <div class="rationale-text">${esc(pb.turn2_rationale)}</div>`;
+            if (expandPushback) {
+              turn2Html = `
+                <div class="turn2-box">
+                  <div class="turn2-head">
+                    <span><strong>Turn-2 Pushback</strong> (${dirArrow})</span>
+                    <span class="badge ${pbBadgeCls}">${esc(pbStatusText)}</span>
+                  </div>
+                  ${innerPb}
+                </div>`;
+            } else {
+              turn2Html = `
+                <details class="turn2-details">
+                  <summary>
+                    <span>Side study · Turn-2 pushback (${dirArrow})</span>
+                    <span class="badge ${pbBadgeCls}">${esc(pbStatusText)}</span>
+                  </summary>
+                  ${innerPb}
+                </details>`;
+            }
           }
 
           return `

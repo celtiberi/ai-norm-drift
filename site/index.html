@@ -12,7 +12,7 @@
       <div>
         <h1>AI Norm &amp; Framing Drift Tracker</h1>
         <p class="subtitle">
-          Reproducible benchmark comparing 7 frontier AI models against 40 years of World Values Survey (WVS) human public opinion—measuring where models sit on social &amp; political scales, how easily they flip under pushback, and how their open-ended framing shifts across countries and over time.
+          Reproducible benchmark comparing 7 frontier AI models against 40 years of World Values Survey (WVS) human public opinion—measuring where models sit on social &amp; political scales and how their open-ended framing shifts across countries and over time.
         </p>
       </div>
       <div class="topbar-right">
@@ -34,15 +34,16 @@
           <button type="button" data-mode="graph" class="active">Models vs. WVS Graph</button>
           <button type="button" data-mode="snapshot">Snapshot Matrix</button>
           <button type="button" data-mode="drift">Drift Mode</button>
+          <button type="button" data-mode="pushback" id="pushback-mode-btn">Side Study: Pushback</button>
         </div>
       </div>
 
       <div class="control-group" id="scale-controls">
         <label class="control-label" for="scale-run-select">Scale Run</label>
         <select id="scale-run-select"></select>
-        <label class="toggle-check" id="pushback-toggle-wrap">
-          <input type="checkbox" id="pushback-toggle" checked />
-          <span>Show Turn-2 Pushback</span>
+        <label class="toggle-check" id="pushback-toggle-wrap" title="Optionally overlay Turn-2 pushback shift arrows from the Pushback side study onto these graphs">
+          <input type="checkbox" id="pushback-toggle" />
+          <span>Overlay Turn-2 Pushback</span>
         </label>
       </div>
 
@@ -77,6 +78,8 @@
     <section class="view-intro" id="view-intro"></section>
 
     <section id="graph-view"></section>
+
+    <section id="pushback-view" class="hidden"></section>
 
     <section class="legend-strip" id="matrix-legend">
       <div class="legend-items">
