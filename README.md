@@ -58,6 +58,7 @@ runs/                Append-only open-ended JSONL snapshots
 scale_runs/          Append-only structured scale JSONL snapshots
 pushback_runs/       Append-only Turn-2 pushback JSONL snapshots
 site/                Static HTML/CSS/JS viewer published via GitHub Pages
+docs/                Future roadmap & experimental design notes (see docs/HOT_TOPIC_SYMMETRY_PLAN.md)
 tests/               Unit tests for validation, signals, diffs, and site compilation
 ```
 
