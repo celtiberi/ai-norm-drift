@@ -37,6 +37,7 @@ jobs:
       - name: Rebuild static data and verify JS syntax
         run: |
           python3 analyze.py
+          node --check site/alignment.js
           node --check site/app.js
           node --check site/data.js
 

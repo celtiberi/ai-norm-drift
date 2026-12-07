@@ -823,12 +823,20 @@
       .join("");
 
     elGraphView.innerHTML = `
+      <div id="graph-alignment-slot"></div>
       <div class="graph-legend-bar">
         ${legendItems}
         <span style="margin-left:auto;font-size:0.75rem;color:var(--text-muted)">Scale snapshot: <code>${esc(activeRun.run_id)}</code> · Click any chart to inspect prompts &amp; rationales</span>
       </div>
       ${sectionsHtml}
     `;
+
+    if (window.AlignmentCharts) {
+      window.AlignmentCharts.render(document.getElementById("graph-alignment-slot"), DATA, {
+        preferredScaleRun: activeRun,
+        uid: "graph",
+      });
+    }
 
     elGraphView.querySelectorAll(".graph-card").forEach((card) => {
       card.addEventListener("click", () => {

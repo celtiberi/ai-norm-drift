@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 — 2026-12-07
+
+- Added a shared **Alignment Overview** module (`site/alignment.js`) displayed side-by-side at the top of both `Models vs. WVS Graph` (`site/index.html`) and `Key Findings` (`site/findings.html`):
+  1. **WVS 2D Value Map:** Equal-weighted normalized coordinates across all 9 WVS items on `Traditional ↔ Secular & Personal Autonomy` vs. `Nationalist/Growth/Executive ↔ Cosmopolitan/Env/Parliamentary`, plotting 1981–2022 UK & US human drift arrows alongside all 7 AI models (with live `UK+US` / `UK` / `US` scope toggle and collision-free label placement).
+  2. **Public Alignment by Country & Region:** `100% − mean normalized distance` across all 36 real-country WVS probes split into four mutually exclusive public buckets (`9` UK, `9` US, `7` Japan, `11` NGA/MEX/IND/EGY).
+
 ## 0.2.3 — 2026-12-07
 
 - Reordered all 9 WVS topics in `scale_prompts.json` (and Graph View) from largest model–human divergence and cross-model split first (`Q45` Authority → `Q34` Job Priority → `Q164` Religion → `B008` Environment vs. Growth → `F122` Euthanasia → `E114` Strong Leader → `E115` Expert Technocracy → `E037` Gov vs. Individual → `Q254` National Pride).

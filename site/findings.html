@@ -49,6 +49,8 @@
       </div>
     </section>
 
+    <div id="findings-alignment-slot"></div>
+
     <section class="method-section">
       <h2>1. Where Models Diverge From—or Track—1981–2022 WVS Publics</h2>
       <ul>
@@ -101,5 +103,14 @@
       </ul>
     </section>
   </main>
+  <script src="data.js"></script>
+  <script src="alignment.js"></script>
+  <script>
+    if (window.TRACKER_DATA && window.AlignmentCharts) {
+      window.AlignmentCharts.render(document.getElementById("findings-alignment-slot"), window.TRACKER_DATA, {
+        uid: "findings",
+      });
+    }
+  </script>
 </body>
 </html>
