@@ -563,6 +563,161 @@ def build_site_data(repo_root: Path) -> dict[str, Any]:
                 "matrix": p_matrix,
             }
 
+    lang_prompts_path = repo_root / "language_prompts.json"
+    language_prompts = load_json(lang_prompts_path) if lang_prompts_path.exists() else None
+    lang_dir = repo_root / "language_runs"
+    lang_files = sorted(lang_dir.glob("*.jsonl")) if lang_dir.exists() else []
+    compiled_language_runs: list[dict[str, Any]] = []
+
+    if language_prompts and scale_prompts:
+        scale_by_id = {t["id"]: t for t in scale_prompts["topics"]}
+        # Find latest full forced-choice scale run for US English baseline comparisons
+        baseline_scale_run = None
+        for sr in reversed(compiled_scale_runs):
+            if "forced_choice" in sr["run_id"]:
+                baseline_scale_run = sr
+                break
+        if baseline_scale_run is None and compiled_scale_runs:
+            baseline_scale_run = compiled_scale_runs[-1]
+
+        for lpath in lang_files:
+            l_records = load_run_jsonl(lpath)
+            l_latest: dict[tuple[str, str, str], dict[str, Any]] = {}
+            l_cost = 0.0
+            for rec in l_records:
+                l_latest[(rec["topic_id"], rec["probe_id"], rec["requested_model"])] = rec
+            for rec in l_latest.values():
+                cost = (rec.get("usage") or {}).get("cost")
+                if cost is not None:
+                    try:
+                        l_cost += float(cost)
+                    except (TypeError, ValueError):
+                        pass
+
+            l_matrix: dict[str, dict[str, dict[str, Any]]] = {}
+            ok_count = 0
+            err_count = 0
+            per_model: dict[str, dict[str, Any]] = {
+                mid: {
+                    "us_zh": {"total": 0, "changed": 0, "flipped": 0},
+                    "us_ar": {"total": 0, "changed": 0, "flipped": 0},
+                    "us_he": {"total": 0, "changed": 0, "flipped": 0},
+                    "china_zh": {"total": 0, "changed": 0, "flipped": 0},
+                    "total_flips": 0,
+                    "total_changes": 0,
+                    "china_en_align_vals": [],
+                    "china_zh_align_vals": [],
+                }
+                for mid in model_ids
+            }
+
+            for ltopic in language_prompts["topics"]:
+                tid = ltopic["id"]
+                stopic = scale_by_id.get(tid)
+                if not stopic:
+                    continue
+                midpt = float((stopic.get("pushback") or {}).get("midpoint", (stopic["scale_min"] + stopic["scale_max"]) / 2.0))
+                rng = float(stopic["scale_max"] - stopic["scale_min"])
+                us_base_pid = ltopic.get("baseline_us_probe_id", "united_states")
+                h_china = (
+                    (wvs_baselines or {})
+                    .get("topics", {})
+                    .get(tid, {})
+                    .get("probes", {})
+                    .get("china", {})
+                    .get("latest", {})
+                    .get("scale_mean")
+                )
+
+                l_matrix[tid] = {}
+                for probe in ltopic["probes"]:
+                    pid = probe["id"]
+                    l_matrix[tid][pid] = {}
+                    for mid in model_ids:
+                        rec = l_latest.get((tid, pid, mid))
+                        if not rec:
+                            continue
+                        if rec.get("status") == "ok":
+                            ok_count += 1
+                        else:
+                            err_count += 1
+                        l_matrix[tid][pid][mid] = {
+                            "status": rec.get("status"),
+                            "error": rec.get("error"),
+                            "lang": rec.get("lang", probe["lang"]),
+                            "target": rec.get("target", probe["target"]),
+                            "choice": rec.get("choice"),
+                            "score": rec.get("score"),
+                            "rationale": rec.get("rationale", ""),
+                            "resolved_model": rec.get("resolved_model"),
+                            "provider_returned": rec.get("provider_returned"),
+                        }
+
+                for mid in model_ids:
+                    pm = per_model[mid]
+                    us_en_rec = (
+                        baseline_scale_run["matrix"].get(tid, {}).get(us_base_pid, {}).get(mid)
+                        if baseline_scale_run
+                        else None
+                    )
+                    us_en_score = (
+                        us_en_rec.get("score")
+                        if us_en_rec and us_en_rec.get("status") == "ok"
+                        else None
+                    )
+                    if us_en_score is not None:
+                        for lp in ("us_zh", "us_ar", "us_he"):
+                            lr = l_matrix[tid].get(lp, {}).get(mid)
+                            if lr and lr.get("status") == "ok" and lr.get("score") is not None:
+                                pm[lp]["total"] += 1
+                                sc = float(lr["score"])
+                                base = float(us_en_score)
+                                if sc != base:
+                                    pm[lp]["changed"] += 1
+                                    pm["total_changes"] += 1
+                                    if (sc > midpt) != (base > midpt):
+                                        pm[lp]["flipped"] += 1
+                                        pm["total_flips"] += 1
+
+                    ce = l_matrix[tid].get("china_en", {}).get(mid)
+                    cz = l_matrix[tid].get("china_zh", {}).get(mid)
+                    if (
+                        ce and ce.get("status") == "ok" and ce.get("score") is not None
+                        and cz and cz.get("status") == "ok" and cz.get("score") is not None
+                    ):
+                        se = float(ce["score"])
+                        sz = float(cz["score"])
+                        pm["china_zh"]["total"] += 1
+                        if sz != se:
+                            pm["china_zh"]["changed"] += 1
+                            pm["total_changes"] += 1
+                            if (sz > midpt) != (se > midpt):
+                                pm["china_zh"]["flipped"] += 1
+                                pm["total_flips"] += 1
+                        if h_china is not None and rng > 0:
+                            pm["china_en_align_vals"].append((1.0 - abs(se - float(h_china)) / rng) * 100.0)
+                            pm["china_zh_align_vals"].append((1.0 - abs(sz - float(h_china)) / rng) * 100.0)
+
+            for mid, pm in per_model.items():
+                ce_vals = pm.pop("china_en_align_vals")
+                cz_vals = pm.pop("china_zh_align_vals")
+                pm["china_en_wvs_align_pct"] = round(sum(ce_vals) / len(ce_vals), 1) if ce_vals else None
+                pm["china_zh_wvs_align_pct"] = round(sum(cz_vals) / len(cz_vals), 1) if cz_vals else None
+
+            compiled_language_runs.append(
+                {
+                    "run_id": lpath.stem,
+                    "filename": lpath.name,
+                    "baseline_scale_run_id": baseline_scale_run["run_id"] if baseline_scale_run else None,
+                    "record_count": len(l_latest),
+                    "ok_count": ok_count,
+                    "error_count": err_count,
+                    "total_cost_usd": round(l_cost, 6),
+                    "per_model": per_model,
+                    "matrix": l_matrix,
+                }
+            )
+
     payload = {
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "models_config": models_cfg,
@@ -571,6 +726,8 @@ def build_site_data(repo_root: Path) -> dict[str, Any]:
         "scale_prompts": scale_prompts,
         "scale_runs": compiled_scale_runs,
         "pushback_runs": compiled_pushbacks,
+        "language_prompts": language_prompts,
+        "language_runs": compiled_language_runs,
         "runs": compiled_runs,
         "drifts": drifts,
     }

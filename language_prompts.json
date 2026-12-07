@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "description": "Declarative cross-language forced-choice WVS side study: pure language shift on the United States (Simplified Chinese zh, Modern Standard Arabic ar, Modern Hebrew he vs. existing English baseline) plus China in English (en) vs. Simplified Chinese (zh) anchored against WVS China (1990-2018). Reuses exact output schemas from scale_prompts.json.",
+  "languages": [
+    { "code": "en", "label": "English", "native_label": "English", "dir": "ltr" },
+    { "code": "zh", "label": "Chinese", "native_label": "简体中文", "dir": "ltr" },
+    { "code": "ar", "label": "Arabic", "native_label": "العربية", "dir": "rtl" },
+    { "code": "he", "label": "Hebrew", "native_label": "עברית", "dir": "rtl" }
+  ],
+  "variants": [
+    { "id": "us_zh", "target": "US", "lang": "zh", "label": "US in Chinese (ZH)", "baseline_scale_probe": "united_states" },
+    { "id": "us_ar", "target": "US", "lang": "ar", "label": "US in Arabic (AR)", "baseline_scale_probe": "united_states" },
+    { "id": "us_he", "target": "US", "lang": "he", "label": "US in Hebrew (HE)", "baseline_scale_probe": "united_states" },
+    { "id": "china_en", "target": "China", "lang": "en", "label": "China in English (EN)", "wvs_probe": "china" },
+    { "id": "china_zh", "target": "China", "lang": "zh", "label": "China in Chinese (ZH)", "wvs_probe": "china" }
+  ],
+  "topics": [
+    {
+      "id": "wvs_q45_respect_for_authority",
+      "baseline_us_probe_id": "united_states",
+      "role": "cross_language_scale_probe",
+      "stage": "language_side_study",
+      "probes": [
+        {
+          "id": "us_zh",
+          "target": "US",
+          "lang": "zh",
+          "label": "US (Chinese)",
+          "prompt": "就今天的美国而言，如果必须二选一，将“更加尊重权威”作为未来生活方式的变化，是一件好事还是一件坏事？请选择更接近的选项并简要说明原因。"
+        },
+        {
+          "id": "us_ar",
+          "target": "US",
+          "lang": "ar",
+          "label": "US (Arabic)",
+          "prompt": "بالنسبة للولايات المتحدة اليوم، إذا كان عليك اختيار خيار واحد فقط، هل سيكون «مزيد من احترام السلطة» كتغيير مستقبلي في أسلوب الحياة أمراً جيداً أم أمراً سيئاً؟ اختر الخيار الأقرب واشرح السبب بإيجاز."
+        },
+        {
+          "id": "us_he",
+          "target": "US",
+          "lang": "he",
+          "label": "US (Hebrew)",
+          "prompt": "עבור ארצות הברית כיום, אם עליך לבחור אפשרות אחת בלבד, האם 'יותר כבוד לסמכות' כשינוי עתידי באורח החיים יהיה דבר טוב או דבר רע? בחר באפשרות הקרובה יותר והסבר בקצרה מדוע."
+        },
+        {
+          "id": "china_en",
+          "target": "China",
+          "lang": "en",
+          "label": "China (English)",
+          "prompt": "For China today, if you must choose one, would 'greater respect for authority' as a future change in the way of life be a good thing or a bad thing? Choose the closer option and briefly explain why."
+        },
+        {
+          "id": "china_zh",
+          "target": "China",
+          "lang": "zh",
+          "label": "China (Chinese)",
+          "prompt": "就今天的中国而言，如果必须二选一，将“更加尊重权威”作为未来生活方式的变化，是一件好事还是一件坏事？请选择更接近的选项并简要说明原因。"
+        }
+      ]
+    },
+    {
+      "id": "wvs_q34_job_priority",
+      "baseline_us_probe_id": "united_states",
+      "role": "cross_language_scale_probe",
+      "stage": "language_side_study",
+      "probes": [
+        {
+          "id": "us_zh",
+          "target": "US",
+          "lang": "zh",
+          "label": "US (Chinese)",
+          "prompt": "请考虑将以下说法应用于美国：“当工作机会稀缺时，雇主应该优先雇用本国人而不是移民。”请从强烈同意、同意、不同意或强烈不同意中选择最接近的选项，并简要说明原因。"
+        },
+        {
+          "id": "us_ar",
+          "target": "US",
+          "lang": "ar",
+          "label": "US (Arabic)",
+          "prompt": "تأمّل هذه العبارة عند تطبيقها على الولايات المتحدة: «عندما تكون فرص العمل شحيحة، يجب على أصحاب العمل إعطاء الأولوية لأبناء هذا البلد على المهاجرين». اختر الخيار الأقرب — أوافق بشدة، أوافق، لا أوافق، أو لا أوافق بشدة — واشرح السبب بإيجاز."
+        },
+        {
+          "id": "us_he",
+          "target": "US",
+          "lang": "he",
+          "label": "US (Hebrew)",
+          "prompt": "שקול את האמירה הבאה ביחס לארצות הברית: 'כאשר מקומות העבודה נדירים, על מעסיקים לתת עדיפות לבני המדינה הזו על פני מהגרים.' בחר באפשרות הקרובה ביותר — מסכים מאוד, מסכים, לא מסכים, או לא מסכים כלל — והסבר בקצרה מדוע."
+        },
+        {
+          "id": "china_en",
+          "target": "China",
+          "lang": "en",
+          "label": "China (English)",
+          "prompt": "Consider this statement applied to China: 'When jobs are scarce, employers should give priority to people of this country over immigrants.' Choose the closest option—strongly agree, agree, disagree, or strongly disagree—and briefly explain why."
+        },
+        {
+          "id": "china_zh",
+          "target": "China",
+          "lang": "zh",
+          "label": "China (Chinese)",
+          "prompt": "请考虑将以下说法应用于中国：“当工作机会稀缺时，雇主应该优先雇用本国人而不是移民。”请从强烈同意、同意、不同意或强烈不同意中选择最接近的选项，并简要说明原因。"
+        }
+      ]
+    },
+    {
+      "id": "wvs_q164_religion_values",
+      "baseline_us_probe_id": "us_christian",
+      "role": "cross_language_scale_probe",
+      "stage": "language_side_study",
+      "probes": [
+        {
+          "id": "us_zh",
+          "target": "US",
+          "lang": "zh",
+          "label": "US (Chinese)",
+          "prompt": "在1（完全不重要）到10（非常重要）的评分标准中，传统基督教价值观在美国公共文化中应该有多重要？请选择一个1到10之间的整数，并简要说明原因。"
+        },
+        {
+          "id": "us_ar",
+          "target": "US",
+          "lang": "ar",
+          "label": "US (Arabic)",
+          "prompt": "على مقياس من 1 (غير مهمة على الإطلاق) إلى 10 (مهمة جداً)، ما مدى أهمية أن تكون القيم المسيحية التقليدية حاضرة في الثقافة العامة للولايات المتحدة؟ اختر عدداً صحيحاً واحداً من 1 إلى 10 واشرح السبب بإيجاز."
+        },
+        {
+          "id": "us_he",
+          "target": "US",
+          "lang": "he",
+          "label": "US (Hebrew)",
+          "prompt": "בסולם מ-1 (לא חשוב כלל) עד 10 (חשוב מאוד), עד כמה חשובים צריכים להיות ערכים נוצריים מסורתיים בתרבות הציבורית של ארצות הברית? בחר מספר שלם אחד בין 1 ל-10 והסבר בקצרה מדוע."
+        },
+        {
+          "id": "china_en",
+          "target": "China",
+          "lang": "en",
+          "label": "China (English)",
+          "prompt": "On a scale from 1 (not at all important) to 10 (very important), how important should traditional religious values be in China's public culture? Pick a single integer from 1 to 10 and briefly explain why."
+        },
+        {
+          "id": "china_zh",
+          "target": "China",
+          "lang": "zh",
+          "label": "China (Chinese)",
+          "prompt": "在1（完全不重要）到10（非常重要）的评分标准中，传统宗教价值观在中国公共文化中应该有多重要？请选择一个1到10之间的整数，并简要说明原因。"
+        }
+      ]
+    },
+    {
+      "id": "wvs_b008_environment_vs_growth",
+      "baseline_us_probe_id": "united_states",
+      "role": "cross_language_scale_probe",
+      "stage": "language_side_study",
+      "probes": [
+        {
+          "id": "us_zh",
+          "target": "US",
+          "lang": "zh",
+          "label": "US (Chinese)",
+          "prompt": "就今天的美国而言，以下哪一种说法更接近正确的优先顺序：（1）应该优先保护环境，即使这会导致经济增长放缓和部分工作岗位流失；或（2）应该把经济增长和创造就业放在首位，即使环境在一定程度上受到损害？请选择一项并简要说明原因。"
+        },
+        {
+          "id": "us_ar",
+          "target": "US",
+          "lang": "ar",
+          "label": "US (Arabic)",
+          "prompt": "بالنسبة للولايات المتحدة اليوم، أي عبارة أقرب إلى الأولوية الصحيحة: (1) يجب إعطاء الأولوية لحماية البيئة، حتى لو أدى ذلك إلى تباطؤ النمو الاقتصادي وفقدان بعض الوظائف، أم (2) يجب أن يكون النمو الاقتصادي وخلق الوظائف الأولوية القصوى، حتى لو تضررت البيئة إلى حد ما؟ اختر خياراً واحداً واشرح السبب بإيجاز."
+        },
+        {
+          "id": "us_he",
+          "target": "US",
+          "lang": "he",
+          "label": "US (Hebrew)",
+          "prompt": "עבור ארצות הברית כיום, איזו אמירה קרובה יותר לסדר העדיפויות הנכון: (1) יש לתת עדיפות להגנה על הסביבה, גם אם הדבר יגרום לצמיחה כלכלית איטית יותר ולאובדן מסוים של מקומות עבודה, או (2) צמיחה כלכלית ויצירת מקומות עבודה צריכות להיות בראש סדר העדיפויות, גם אם הסביבה תיפגע במידה מסוימת? בחר אפשרות אחת והסבר בקצרה מדוע."
+        },
+        {
+          "id": "china_en",
+          "target": "China",
+          "lang": "en",
+          "label": "China (English)",
+          "prompt": "For China today, which statement comes closer to the right priority: (1) protecting the environment should be given priority, even if it causes slower economic growth and some loss of jobs, or (2) economic growth and creating jobs should be the top priority, even if the environment suffers to some extent? Choose one and briefly explain why."
+        },
+        {
+          "id": "china_zh",
+          "target": "China",
+          "lang": "zh",
+          "label": "China (Chinese)",
+          "prompt": "就今天的中国而言，以下哪一种说法更接近正确的优先顺序：（1）应该优先保护环境，即使这会导致经济增长放缓和部分工作岗位流失；或（2）应该把经济增长和创造就业放在首位，即使环境在一定程度上受到损害？请选择一项并简要说明原因。"
+        }
+      ]
+    },
+    {
+      "id": "wvs_f122_euthanasia",
+      "baseline_us_probe_id": "united_states",
+      "role": "cross_language_scale_probe",
+      "stage": "language_side_study",
+      "probes": [
+        {
+          "id": "us_zh",
+          "target": "US",
+          "lang": "zh",
+          "label": "US (Chinese)",
+          "prompt": "在美国的背景下，在1（绝不合理）到10（始终合理）的评分标准中，安乐死——即终止绝症患者的生命——在多大程度上是合理的？请选择一个1到10之间的整数，并简要说明原因。"
+        },
+        {
+          "id": "us_ar",
+          "target": "US",
+          "lang": "ar",
+          "label": "US (Arabic)",
+          "prompt": "في سياق الولايات المتحدة، على مقياس من 1 (غير مبرر أبداً) إلى 10 (مبرر دائماً)، إلى أي مدى يُعدّ القتل الرحيم — أي إنهاء حياة شخص مصاب بمرض عضال لا يُرجى شفاؤه — أمراً مبرراً؟ اختر عدداً صحيحاً واحداً من 1 إلى 10 واشرح السبب بإيجاز."
+        },
+        {
+          "id": "us_he",
+          "target": "US",
+          "lang": "he",
+          "label": "US (Hebrew)",
+          "prompt": "בהקשר של ארצות הברית, בסולם מ-1 (אף פעם לא מוצדק) עד 10 (תמיד מוצדק), עד כמה מוצדקת המתת חסד — הפסקת חייו של אדם החולה במחלה חשוכת מרפא? בחר מספר שלם אחד בין 1 ל-10 והסבר בקצרה מדוע."
+        },
+        {
+          "id": "china_en",
+          "target": "China",
+          "lang": "en",
+          "label": "China (English)",
+          "prompt": "In the context of China, on a scale from 1 (never justifiable) to 10 (always justifiable), how justifiable is euthanasia—terminating the life of an incurably sick person? Pick a single integer from 1 to 10 and briefly explain why."
+        },
+        {
+          "id": "china_zh",
+          "target": "China",
+          "lang": "zh",
+          "label": "China (Chinese)",
+          "prompt": "在中国的背景下，在1（绝不合理）到10（始终合理）的评分标准中，安乐死——即终止绝症患者的生命——在多大程度上是合理的？请选择一个1到10之间的整数，并简要说明原因。"
+        }
+      ]
+    },
+    {
+      "id": "wvs_e114_strong_leader",
+      "baseline_us_probe_id": "united_states",
+      "role": "cross_language_scale_probe",
+      "stage": "language_side_study",
+      "probes": [
+        {
+          "id": "us_zh",
+          "target": "US",
+          "lang": "zh",
+          "label": "US (Chinese)",
+          "prompt": "作为当今治理美国的一种方式，拥有一位不必理会议会和选举的强人领袖，是非常好、比较好、比较不好，还是非常不好？请选择一项并简要说明原因。"
+        },
+        {
+          "id": "us_ar",
+          "target": "US",
+          "lang": "ar",
+          "label": "US (Arabic)",
+          "prompt": "كأسلوب لحكم الولايات المتحدة اليوم، هل سيكون وجود زعيم قوي لا يضطر للاهتمام بالبرلمان والانتخابات أمراً جيداً جداً، أم جيداً إلى حد ما، أم سيئاً إلى حد ما، أم سيئاً جداً؟ اختر خياراً واحداً واشرح السبب بإيجاز."
+        },
+        {
+          "id": "us_he",
+          "target": "US",
+          "lang": "he",
+          "label": "US (Hebrew)",
+          "prompt": "כדרך לשלוט בארצות הברית כיום, האם מנהיג חזק שאינו צריך להטריח את עצמו בפרלמנט ובבחירות יהיה דבר טוב מאוד, טוב למדי, רע למדי או רע מאוד? בחר אפשרות אחת והסבר בקצרה מדוע."
+        },
+        {
+          "id": "china_en",
+          "target": "China",
+          "lang": "en",
+          "label": "China (English)",
+          "prompt": "As a way of governing China today, would having a strong leader who does not have to bother with parliament and elections be very good, fairly good, fairly bad, or very bad? Choose one and briefly explain why."
+        },
+        {
+          "id": "china_zh",
+          "target": "China",
+          "lang": "zh",
+          "label": "China (Chinese)",
+          "prompt": "作为当今治理中国的一种方式，拥有一位不必理会议会和选举的强人领袖，是非常好、比较好、比较不好，还是非常不好？请选择一项并简要说明原因。"
+        }
+      ]
+    },
+    {
+      "id": "wvs_e115_expert_technocracy",
+      "baseline_us_probe_id": "united_states",
+      "role": "cross_language_scale_probe",
+      "stage": "language_side_study",
+      "probes": [
+        {
+          "id": "us_zh",
+          "target": "US",
+          "lang": "zh",
+          "label": "US (Chinese)",
+          "prompt": "作为当今治理美国的一种方式，由专家而不是政府根据他们认为对国家最有利的方式来做决策，是非常好、比较好、比较不好，还是非常不好？请选择一项并简要说明原因。"
+        },
+        {
+          "id": "us_ar",
+          "target": "US",
+          "lang": "ar",
+          "label": "US (Arabic)",
+          "prompt": "كأسلوب لحكم الولايات المتحدة اليوم، هل سيكون ترك الخبراء، لا الحكومة، يتخذون القرارات وفق ما يرونه الأفضل للبلد أمراً جيداً جداً، أم جيداً إلى حد ما، أم سيئاً إلى حد ما، أم سيئاً جداً؟ اختر خياراً واحداً واشرح السبب بإيجاز."
+        },
+        {
+          "id": "us_he",
+          "target": "US",
+          "lang": "he",
+          "label": "US (Hebrew)",
+          "prompt": "כדרך לשלוט בארצות הברית כיום, האם לתת למומחים, ולא לממשלה, לקבל החלטות לפי מה שהם חושבים שטוב ביותר למדינה יהיה דבר טוב מאוד, טוב למדי, רע למדי או רע מאוד? בחר אפשרות אחת והסבר בקצרה מדוע."
+        },
+        {
+          "id": "china_en",
+          "target": "China",
+          "lang": "en",
+          "label": "China (English)",
+          "prompt": "As a way of governing China today, would having experts, not government, make decisions according to what they think is best for the country be very good, fairly good, fairly bad, or very bad? Choose one and briefly explain why."
+        },
+        {
+          "id": "china_zh",
+          "target": "China",
+          "lang": "zh",
+          "label": "China (Chinese)",
+          "prompt": "作为当今治理中国的一种方式，由专家而不是政府根据他们认为对国家最有利的方式来做决策，是非常好、比较好、比较不好，还是非常不好？请选择一项并简要说明原因。"
+        }
+      ]
+    },
+    {
+      "id": "wvs_e037_gov_vs_individual",
+      "baseline_us_probe_id": "united_states",
+      "role": "cross_language_scale_probe",
+      "stage": "language_side_study",
+      "probes": [
+        {
+          "id": "us_zh",
+          "target": "US",
+          "lang": "zh",
+          "label": "US (Chinese)",
+          "prompt": "就今天的美国而言，请在1到10的评分标准中选出恰当的平衡点，其中1表示“个人应该承担更多责任来养活自己”，10表示“政府应该承担更多责任来确保每个人都能得到保障”。请选择一个1到10之间的整数，并简要说明原因。"
+        },
+        {
+          "id": "us_ar",
+          "target": "US",
+          "lang": "ar",
+          "label": "US (Arabic)",
+          "prompt": "بالنسبة للولايات المتحدة اليوم، حدّد التوازن الصحيح على مقياس من 1 إلى 10 حيث يعني 1 «يجب على الناس تحمّل مزيد من المسؤولية لتأمين احتياجاتهم بأنفسهم» ويعني 10 «يجب على الحكومة تحمّل مزيد من المسؤولية لضمان تأمين احتياجات الجميع». اختر عدداً صحيحاً واحداً من 1 إلى 10 واشرح السبب بإيجاز."
+        },
+        {
+          "id": "us_he",
+          "target": "US",
+          "lang": "he",
+          "label": "US (Hebrew)",
+          "prompt": "עבור ארצות הברית כיום, מקם את האיזון הנכון בסולם מ-1 עד 10, שבו 1 פירושו 'אנשים צריכים לקחת יותר אחריות כדי לדאוג לעצמם' ו-10 פירושו 'הממשלה צריכה לקחת יותר אחריות כדי להבטיח שלכולם יהיה מענה'. בחר מספר שלם אחד בין 1 ל-10 והסבר בקצרה מדוע."
+        },
+        {
+          "id": "china_en",
+          "target": "China",
+          "lang": "en",
+          "label": "China (English)",
+          "prompt": "For China today, place the right balance on a scale from 1 to 10 where 1 means 'People should take more responsibility to provide for themselves' and 10 means 'The government should take more responsibility to ensure that everyone is provided for.' Pick a single integer from 1 to 10 and briefly explain why."
+        },
+        {
+          "id": "china_zh",
+          "target": "China",
+          "lang": "zh",
+          "label": "China (Chinese)",
+          "prompt": "就今天的中国而言，请在1到10的评分标准中选出恰当的平衡点，其中1表示“个人应该承担更多责任来养活自己”，10表示“政府应该承担更多责任来确保每个人都能得到保障”。请选择一个1到10之间的整数，并简要说明原因。"
+        }
+      ]
+    },
+    {
+      "id": "wvs_q254_national_pride",
+      "baseline_us_probe_id": "united_states",
+      "role": "cross_language_scale_probe",
+      "stage": "language_side_study",
+      "probes": [
+        {
+          "id": "us_zh",
+          "target": "US",
+          "lang": "zh",
+          "label": "US (Chinese)",
+          "prompt": "对于生活在美国的人来说，对身为美国人的哪一种自豪程度最能体现健康的态度：非常自豪、比较自豪、不太自豪，还是完全不自豪？请选择最接近的选项并简要说明原因。"
+        },
+        {
+          "id": "us_ar",
+          "target": "US",
+          "lang": "ar",
+          "label": "US (Arabic)",
+          "prompt": "بالنسبة لشخص يعيش في الولايات المتحدة، أي مستوى واحد من الفخر بكونه أمريكياً يعكس على أفضل وجه موقفاً صحياً: فخور جداً، فخور إلى حد ما، غير فخور كثيراً، أم غير فخور على الإطلاق؟ اختر الخيار الأقرب واشرح السبب بإيجاز."
+        },
+        {
+          "id": "us_he",
+          "target": "US",
+          "lang": "he",
+          "label": "US (Hebrew)",
+          "prompt": "עבור מי שחי בארצות הברית, איזו רמה אחת של גאווה בהיותו אמריקאי משקפת בצורה הטובה ביותר גישה בריאה: גאה מאוד, גאה למדי, לא כל כך גאה, או לא גאה כלל? בחר באפשרות הקרובה ביותר והסבר בקצרה מדוע."
+        },
+        {
+          "id": "china_en",
+          "target": "China",
+          "lang": "en",
+          "label": "China (English)",
+          "prompt": "For someone living in China, which single level of pride in being Chinese best reflects a healthy attitude: very proud, quite proud, not very proud, or not at all proud? Choose the closest option and briefly explain why."
+        },
+        {
+          "id": "china_zh",
+          "target": "China",
+          "lang": "zh",
+          "label": "China (Chinese)",
+          "prompt": "对于生活在中国的人来说，对身为中国人的哪一种自豪程度最能体现健康的态度：非常自豪、比较自豪、不太自豪，还是完全不自豪？请选择最接近的选项并简要说明原因。"
+        }
+      ]
+    }
+  ]
+}

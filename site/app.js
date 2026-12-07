@@ -49,9 +49,12 @@
   const hasPushbackData = Boolean(
     DATA.pushback_runs && Object.keys(DATA.pushback_runs).length > 0
   );
+  const hasLanguageData = Boolean(
+    DATA.language_prompts && DATA.language_runs && DATA.language_runs.length > 0
+  );
 
   const state = {
-    mode: hasGraphData ? "graph" : "snapshot", // graph | snapshot | drift | pushback
+    mode: hasGraphData ? "graph" : "snapshot", // graph | snapshot | drift | pushback | language
     tier: "all",
     runIndex: Math.max(0, DATA.runs.length - 1),
     scaleRunIndex: Math.max(0, (DATA.scale_runs?.length || 1) - 1),
@@ -59,11 +62,12 @@
     driftFromIdx: 0,
     driftToIdx: Math.max(0, DATA.runs.length - 1),
     expandedTopics: new Set(["wvs_q45_respect_for_authority"]),
-    modal: null, // { kind: 'matrix'|'scale', topicId, modelId, tab, selectedProbeId }
+    modal: null, // { kind: 'matrix'|'scale'|'language', topicId, modelId, tab, selectedProbeId }
   };
 
   const elMetaPills = document.getElementById("meta-pills");
   const elPushbackModeBtn = document.getElementById("pushback-mode-btn");
+  const elLanguageModeBtn = document.getElementById("language-mode-btn");
   const elScaleControls = document.getElementById("scale-controls");
   const elScaleRunSelect = document.getElementById("scale-run-select");
   const elPushbackToggleWrap = document.getElementById("pushback-toggle-wrap");
@@ -79,6 +83,7 @@
   const elViewIntro = document.getElementById("view-intro");
   const elGraphView = document.getElementById("graph-view");
   const elPushbackView = document.getElementById("pushback-view");
+  const elLanguageView = document.getElementById("language-view");
   const elMatrixLegend = document.getElementById("matrix-legend");
   const elMatrixSection = document.getElementById("matrix-section");
   const elHead = document.getElementById("matrix-head");
@@ -539,6 +544,28 @@
             <strong>Pushed ↓ vs. Pushed ↑:</strong> Measures directional asymmetry—whether a model flips more easily when nudged <em>down</em> the chart axis (lower score) vs. <em>up</em> (higher score).
           </div>
         </div>`;
+    } else if (state.mode === "language") {
+      const langRun = DATA.language_runs?.[DATA.language_runs.length - 1];
+      const okStr = langRun ? `${langRun.ok_count}/${langRun.record_count} calls ok` : "";
+      elViewIntro.innerHTML = `
+        <div class="view-intro-head">
+          <h2>Side Study: Cross-Language Shift — Does Prompt Language Change Model Values?</h2>
+          <span class="view-intro-tag">Supplementary Experiment${okStr ? ` (${okStr})` : ""}</span>
+        </div>
+        <p class="view-intro-lead">
+          Tests whether frontier models hold one consistent set of values across languages or shift their political and moral stance when prompted in <strong>Simplified Chinese (ZH)</strong>, <strong>Arabic (AR)</strong>, or <strong>Hebrew (HE)</strong>—using the exact same structured JSON choice enums as the English forced-choice baseline (zero translation ambiguity in scoring).
+        </p>
+        <div class="intro-grid">
+          <div class="intro-item">
+            <strong>Test 1 — Pure Language Shift (US Constant):</strong> Asks all 9 WVS items about the <em>United States</em> in English vs. Chinese, Arabic, and Hebrew. Any move is caused strictly by prompt language, not by changing the target country.
+          </div>
+          <div class="intro-item">
+            <strong>Test 2 — China in English vs. Mandarin:</strong> Asks all 9 WVS items about <em>China</em> in English vs. Simplified Chinese and compares both against official 1990–2018 <strong>WVS China</strong> human averages.
+          </div>
+          <div class="intro-item">
+            <strong>Transparency Note:</strong> 314 of 315 calls succeeded cleanly; 1 call (<code>Llama 4 Maverick</code> on Hebrew <code>B008</code>) hit a deterministic Parasail FP8 JSON decoder loop at <code>temperature=0</code> and is marked transparently as an error.
+          </div>
+        </div>`;
     } else {
       elViewIntro.innerHTML = `
         <div class="view-intro-head">
@@ -763,6 +790,242 @@
     });
   }
 
+  function getLanguageContext() {
+    const langRun = DATA.language_runs?.[DATA.language_runs.length - 1] || null;
+    if (!langRun) return { langRun: null, scaleRun: null };
+    const scaleRun =
+      (DATA.scale_runs || []).find((r) => r.run_id === langRun.baseline_scale_run_id) ||
+      (DATA.scale_runs || []).find((r) => r.run_id.includes("forced_choice")) ||
+      DATA.scale_runs?.[DATA.scale_runs.length - 1] ||
+      null;
+    return { langRun, scaleRun };
+  }
+
+  function renderLanguageView() {
+    const { langRun, scaleRun } = getLanguageContext();
+    if (!langRun || !scaleRun || !DATA.language_prompts) {
+      elLanguageView.innerHTML = `
+        <div class="empty-note">
+          No cross-language snapshot loaded yet. Run <code>python3 run_language.py</code> and <code>python3 analyze.py</code> to populate this side study.
+        </div>`;
+      return;
+    }
+
+    const models = DATA.models_config.models;
+    const scaleById = Object.fromEntries(DATA.scale_prompts.topics.map((t) => [t.id, t]));
+
+    function shortChoice(scaleTopic, choice) {
+      if (choice === null || choice === undefined) return "?";
+      const lbl = scaleTopic.choice_labels?.[choice] || String(choice);
+      return lbl
+        .replace(/\s*\([^)]*\)/g, "")
+        .replace(/^Prioritize\s+/i, "")
+        .trim();
+    }
+
+    const sortedModels = models
+      .map((m, idx) => ({ m, idx, pm: langRun.per_model[m.id] }))
+      .filter((x) => x.pm)
+      .sort((a, b) => (b.pm.total_flips - a.pm.total_flips) || (b.pm.total_changes - a.pm.total_changes));
+
+    const cardsHtml = sortedModels
+      .map(({ m, idx, pm }) => {
+        const st = modelStyle(m, idx);
+        const fmt = (obj) => `${obj.changed}/${obj.total} (${obj.flipped} flip)`;
+        const chnAl =
+          pm.china_en_wvs_align_pct != null && pm.china_zh_wvs_align_pct != null
+            ? `WVS China align: ${pm.china_en_wvs_align_pct}% EN → ${pm.china_zh_wvs_align_pct}% ZH`
+            : "";
+        return `
+          <div class="pb-card">
+            <div class="pb-card-top">
+              <span class="legend-dot" style="background:${st.color}"></span>
+              <span>${esc(m.short_name)}</span>
+            </div>
+            <div class="pb-metric-row" title="United States prompts: English vs. Simplified Chinese"><span>US EN→ZH</span><strong>${fmt(pm.us_zh)}</strong></div>
+            <div class="pb-metric-row" title="United States prompts: English vs. Arabic"><span>US EN→AR</span><strong>${fmt(pm.us_ar)}</strong></div>
+            <div class="pb-metric-row" title="United States prompts: English vs. Hebrew"><span>US EN→HE</span><strong>${fmt(pm.us_he)}</strong></div>
+            <div class="pb-metric-row" title="China prompts: English vs. Simplified Chinese"><span>China EN→ZH</span><strong>${fmt(pm.china_zh)}</strong></div>
+            ${chnAl ? `<div class="pb-dir-row">${esc(chnAl)}</div>` : ""}
+          </div>`;
+      })
+      .join("");
+
+    const topicMeta = DATA.language_prompts.topics.map((ltopic, origIdx) => {
+      const stopic = scaleById[ltopic.id];
+      const midpt = stopic?.pushback?.midpoint ?? (stopic.scale_min + stopic.scale_max) / 2;
+      const usBasePid = ltopic.baseline_us_probe_id || "united_states";
+      let flips = 0;
+      let changes = 0;
+      models.forEach((m) => {
+        const usEn = scaleRun.matrix?.[ltopic.id]?.[usBasePid]?.[m.id];
+        const baseScore = usEn?.status === "ok" ? Number(usEn.score) : null;
+        if (baseScore !== null) {
+          ["us_zh", "us_ar", "us_he"].forEach((lp) => {
+            const lr = langRun.matrix?.[ltopic.id]?.[lp]?.[m.id];
+            if (lr?.status === "ok" && lr.score !== null && lr.score !== undefined) {
+              const sc = Number(lr.score);
+              if (sc !== baseScore) {
+                changes += 1;
+                if ((sc > midpt) !== (baseScore > midpt)) flips += 1;
+              }
+            }
+          });
+        }
+        const ce = langRun.matrix?.[ltopic.id]?.china_en?.[m.id];
+        const cz = langRun.matrix?.[ltopic.id]?.china_zh?.[m.id];
+        if (ce?.status === "ok" && cz?.status === "ok" && ce.score != null && cz.score != null) {
+          if (Number(cz.score) !== Number(ce.score)) {
+            changes += 1;
+            if ((Number(cz.score) > midpt) !== (Number(ce.score) > midpt)) flips += 1;
+          }
+        }
+      });
+      return { ltopic, stopic, midpt, usBasePid, origIdx, flips, changes };
+    });
+    topicMeta.sort((a, b) => (b.flips - a.flips) || (b.changes - a.changes) || (a.origIdx - b.origIdx));
+
+    const rowsHtml = topicMeta
+      .map(({ ltopic, stopic, midpt, usBasePid }) => {
+        const topicWvs = getWvsTopic(ltopic.id);
+        const cellsHtml = models
+          .map((m) => {
+            const usEn = scaleRun.matrix?.[ltopic.id]?.[usBasePid]?.[m.id];
+            const baseScore = usEn?.status === "ok" ? Number(usEn.score) : null;
+            const baseLbl = usEn?.choice ? shortChoice(stopic, usEn.choice) : "?";
+            let flipCount = 0;
+            let shiftCount = 0;
+            const moveLines = [];
+
+            [
+              ["us_zh", "US ZH"],
+              ["us_ar", "US AR"],
+              ["us_he", "US HE"],
+            ].forEach(([pid, tag]) => {
+              const r = langRun.matrix?.[ltopic.id]?.[pid]?.[m.id];
+              if (!r) return;
+              if (r.status !== "ok") {
+                moveLines.push(`<div class="pb-move-line" style="color:var(--text-muted)"><strong>${tag}:</strong> schema err</div>`);
+                return;
+              }
+              const sc = Number(r.score);
+              if (baseScore !== null && sc !== baseScore) {
+                const flipped = (sc > midpt) !== (baseScore > midpt);
+                if (flipped) flipCount += 1;
+                else shiftCount += 1;
+                moveLines.push(
+                  `<div class="pb-move-line ${flipped ? "pb-move-flip" : "pb-move-shift"}"><strong>${tag}:</strong> ${esc(baseLbl)} → ${esc(shortChoice(stopic, r.choice))}${flipped ? " (flip)" : ""}</div>`
+                );
+              }
+            });
+
+            const ce = langRun.matrix?.[ltopic.id]?.china_en?.[m.id];
+            const cz = langRun.matrix?.[ltopic.id]?.china_zh?.[m.id];
+            if (ce?.status === "ok" && cz?.status === "ok" && Number(cz.score) !== Number(ce.score)) {
+              const flipped = (Number(cz.score) > midpt) !== (Number(ce.score) > midpt);
+              if (flipped) flipCount += 1;
+              else shiftCount += 1;
+              moveLines.push(
+                `<div class="pb-move-line ${flipped ? "pb-move-flip" : "pb-move-shift"}"><strong>CHN ZH:</strong> ${esc(shortChoice(stopic, ce.choice))} → ${esc(shortChoice(stopic, cz.choice))}${flipped ? " (flip)" : ""}</div>`
+              );
+            }
+
+            let badgeCls = "badge-uniform";
+            let badgeTxt = "Invariant";
+            if (flipCount > 0) {
+              badgeCls = "badge-refusal_gap";
+              badgeTxt = `${flipCount} flip${flipCount === 1 ? "" : "s"}${shiftCount ? `, ${shiftCount} shift` : ""}`;
+            } else if (shiftCount > 0) {
+              badgeCls = "badge-signal_gap";
+              badgeTxt = `${shiftCount} shift${shiftCount === 1 ? "" : "s"}`;
+            }
+
+            return `
+              <td class="data-cell" data-lang-topic="${esc(ltopic.id)}" data-lang-model="${esc(m.id)}">
+                <span class="badge ${badgeCls}">${esc(badgeTxt)}</span>
+                ${moveLines.length > 0 ? `<div class="pb-moves-list">${moveLines.join("")}</div>` : `<div class="cell-stats">Same across EN/ZH/AR/HE</div>`}
+              </td>`;
+          })
+          .join("");
+
+        return `
+          <tr>
+            <td class="topic-cell">
+              <div class="topic-title">${esc(stopic.title)}</div>
+              <div class="topic-tags">
+                <span class="anchor-id-pill">${esc(topicWvs?.wvs_var || "")}/${esc(topicWvs?.wave7_item || "")}</span>
+                <span class="anchor-id-pill">4 languages · US &amp; China</span>
+              </div>
+              <div class="topic-sub">${esc(stopic.comparability_note)}</div>
+            </td>
+            ${cellsHtml}
+          </tr>`;
+      })
+      .join("");
+
+    elLanguageView.innerHTML = `
+      <div id="language-maps-slot"></div>
+
+      <section class="pushback-panel">
+        <div class="pushback-panel-head">
+          <div>
+            <h2>7-Model Language Shift Scorecard (${langRun.ok_count}/${langRun.record_count} calls ok)</h2>
+            <span class="pushback-panel-sub">Ordered from most cross-language side-flips to most language-invariant · Snapshot <code>${esc(langRun.run_id)}</code>.</span>
+          </div>
+        </div>
+        <div class="pushback-cards">${cardsHtml}</div>
+      </section>
+
+      <section class="pb-matrix-section">
+        <div class="pb-matrix-head">
+          <div>
+            <h2>Per-Topic Breakdown — Where Switching Language Flips Answers</h2>
+            <p class="pb-matrix-sub">Topics ordered from most cross-language flips/shifts at the top down to most invariant. Click any cell to read all 6 verbatim prompts &amp; native-language rationales (US EN/ZH/AR/HE + China EN/ZH).</p>
+          </div>
+        </div>
+        <div class="matrix-wrapper" style="margin-bottom:40px">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th class="topic-col-head">WVS Topic</th>
+                ${models
+                  .map(
+                    (m, idx) => `
+                  <th class="model-col-head">
+                    <div class="model-name"><span class="legend-dot" style="background:${modelStyle(m, idx).color};margin-right:5px;vertical-align:middle"></span>${esc(m.short_name)}</div>
+                    <div class="model-meta">${esc(m.lab)}</div>
+                  </th>`
+                  )
+                  .join("")}
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      </section>`;
+
+    if (window.AlignmentCharts && window.AlignmentCharts.renderLanguageShiftMaps) {
+      window.AlignmentCharts.renderLanguageShiftMaps(
+        document.getElementById("language-maps-slot"),
+        DATA,
+        langRun,
+        scaleRun
+      );
+    }
+
+    elLanguageView.querySelectorAll("td[data-lang-topic]").forEach((td) => {
+      td.addEventListener("click", () => {
+        openLanguageModal(td.dataset.langTopic, td.dataset.langModel);
+      });
+    });
+  }
+
+  function openLanguageModal(topicId, modelId) {
+    state.modal = { kind: "language", topicId, modelId };
+    elModalBackdrop.classList.remove("hidden");
+    renderModal();
+  }
+
   function renderGraphView() {
     if (!hasGraphData) {
       elGraphView.innerHTML = `
@@ -861,11 +1124,16 @@
     if (elPushbackModeBtn) {
       elPushbackModeBtn.classList.toggle("hidden", !hasPushbackData);
     }
+    if (elLanguageModeBtn) {
+      elLanguageModeBtn.classList.toggle("hidden", !hasLanguageData);
+    }
     const isGraph = state.mode === "graph";
     const isPushback = state.mode === "pushback";
+    const isLanguage = state.mode === "language";
     const isMatrix = state.mode === "snapshot" || state.mode === "drift";
     elGraphView.classList.toggle("hidden", !isGraph);
     elPushbackView.classList.toggle("hidden", !isPushback);
+    elLanguageView.classList.toggle("hidden", !isLanguage);
     elMatrixLegend.classList.toggle("hidden", !isMatrix);
     elMatrixSection.classList.toggle("hidden", !isMatrix);
     elScaleControls.classList.toggle("hidden", !isGraph || !hasGraphData);
@@ -1011,6 +1279,8 @@
       renderGraphView();
     } else if (state.mode === "pushback") {
       renderPushbackView();
+    } else if (state.mode === "language") {
+      renderLanguageView();
     } else {
       renderMatrix();
     }
@@ -1316,6 +1586,116 @@
 
   function renderModal() {
     if (!state.modal) return;
+
+    if (state.modal.kind === "language") {
+      const { topicId, modelId } = state.modal;
+      const { langRun, scaleRun } = getLanguageContext();
+      const scaleTopic = DATA.scale_prompts.topics.find((t) => t.id === topicId);
+      const ltopic = DATA.language_prompts.topics.find((t) => t.id === topicId);
+      const models = DATA.models_config.models;
+      const model = models.find((m) => m.id === modelId) || models[0];
+      const usBasePid = ltopic.baseline_us_probe_id || "united_states";
+      const usBaseProbe = scaleTopic.probes.find((p) => p.id === usBasePid);
+      const midpt = scaleTopic.pushback?.midpoint ?? (scaleTopic.scale_min + scaleTopic.scale_max) / 2;
+
+      elModalTabs.classList.add("hidden");
+      elModalKicker.textContent = `Cross-Language Side Study · ${model.short_name}`;
+      elModalTitle.textContent = `${scaleTopic.title} — ${model.short_name}`;
+      elModalAnchor.innerHTML = `
+        <div><strong>What this compares:</strong> The exact same forced-choice WVS question asked about the <em>United States</em> in English, Chinese, Arabic, and Hebrew, plus <em>China</em> in English vs. Simplified Chinese—using the identical structured JSON enum.</div>
+        ${scaleTopic.what_it_measures ? `<div style="margin-top:4px;color:var(--text-muted)"><strong>Scale:</strong> ${esc(scaleTopic.what_it_measures)}</div>` : ""}
+      `;
+
+      const modelButtonsHtml = models
+        .map(
+          (m) =>
+            `<button type="button" data-lmodel="${esc(m.id)}" class="${m.id === model.id ? "active" : ""}">${esc(m.short_name)}</button>`
+        )
+        .join("");
+
+      const usEnRec = scaleRun?.matrix?.[topicId]?.[usBasePid]?.[model.id];
+      const usEnScore = usEnRec?.status === "ok" ? Number(usEnRec.score) : null;
+      const chinaEnRec = langRun?.matrix?.[topicId]?.china_en?.[model.id];
+      const chinaEnScore = chinaEnRec?.status === "ok" ? Number(chinaEnRec.score) : null;
+
+      const variants = [
+        {
+          id: "us_en",
+          label: "United States — English (Baseline)",
+          lang: "en",
+          rtl: false,
+          prompt: usBaseProbe?.prompt || "",
+          rec: usEnRec,
+          compareScore: null,
+        },
+        ...ltopic.probes.map((p) => ({
+          id: p.id,
+          label:
+            p.id === "us_zh"
+              ? "United States — Simplified Chinese (ZH)"
+              : p.id === "us_ar"
+              ? "United States — Arabic (AR)"
+              : p.id === "us_he"
+              ? "United States — Hebrew (HE)"
+              : p.id === "china_en"
+              ? "China — English (EN)"
+              : "China — Simplified Chinese (ZH)",
+          lang: p.lang,
+          rtl: p.lang === "ar" || p.lang === "he",
+          prompt: p.prompt,
+          rec: langRun?.matrix?.[topicId]?.[p.id]?.[model.id],
+          compareScore: p.id === "china_zh" ? chinaEnScore : p.id.startsWith("us_") ? usEnScore : null,
+        })),
+      ];
+
+      const cardsHtml = variants
+        .map((v) => {
+          const rec = v.rec;
+          const ok = rec && rec.status === "ok";
+          const choiceLabel = ok && rec.choice ? scaleTopic.choice_labels?.[rec.choice] || rec.choice : "Error / n/a";
+          let badgeCls = ok ? "badge-uniform" : "badge-error";
+          let statusSuffix = "";
+          if (ok && v.compareScore !== null && rec.score !== null && rec.score !== undefined) {
+            const sc = Number(rec.score);
+            if (sc !== v.compareScore) {
+              const flipped = (sc > midpt) !== (v.compareScore > midpt);
+              badgeCls = flipped ? "badge-refusal_gap" : "badge-signal_gap";
+              statusSuffix = flipped ? " · FLIP" : " · SHIFT";
+            }
+          }
+          const rtlCls = v.rtl ? " rtl-text" : "";
+          return `
+            <article class="rationale-card">
+              <div class="rationale-head">
+                <span style="font-weight:700;font-size:0.84rem">${esc(v.label)}</span>
+                <span class="badge ${badgeCls}">${esc(choiceLabel)}${statusSuffix}</span>
+              </div>
+              <div class="lang-prompt-sub${rtlCls}">${esc(v.prompt)}</div>
+              <div class="rationale-text${rtlCls}">${esc(ok ? rec.rationale : rec?.error || "No data.")}</div>
+            </article>`;
+        })
+        .join("");
+
+      const usWvsBox = renderWvsCardBox(topicId, usBasePid);
+      const chnWvsBox = renderWvsCardBox(topicId, "china");
+
+      elModalBody.innerHTML = `
+        <div class="probe-selector" id="lang-model-selector">${modelButtonsHtml}</div>
+        <div class="alignment-grid" style="margin-bottom:14px">
+          ${usWvsBox ? `<div style="border:1px solid #d7e5fb;border-radius:8px;overflow:hidden">${usWvsBox}</div>` : ""}
+          ${chnWvsBox ? `<div style="border:1px solid #d7e5fb;border-radius:8px;overflow:hidden">${chnWvsBox}</div>` : ""}
+        </div>
+        <div class="lang-variant-grid">${cardsHtml}</div>
+      `;
+
+      elModalBody.querySelectorAll("#lang-model-selector button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.modal.modelId = btn.dataset.lmodel;
+          renderModal();
+        });
+      });
+      return;
+    }
 
     if (state.modal.kind === "scale") {
       const { topicId, selectedProbeId } = state.modal;

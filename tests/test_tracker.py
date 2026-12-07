@@ -211,6 +211,15 @@ class TestTracker(unittest.TestCase):
             if pb_runs:
                 first_pb = next(iter(pb_runs.values()))
                 self.assertEqual(first_pb["record_count"], 266)
+            lang_path = REPO_ROOT / "language_prompts.json"
+            if lang_path.exists():
+                from run_language import validate_language_config
+                lang_cfg = load_json(lang_path)
+                self.assertEqual(validate_language_config(lang_cfg, load_json(scale_path)), [])
+                self.assertEqual(len(lang_cfg["topics"]), 9)
+                lang_runs = compiled.get("language_runs") or []
+                self.assertGreaterEqual(len(lang_runs), 1)
+                self.assertGreaterEqual(lang_runs[-1]["ok_count"], 314)
 
 
 if __name__ == "__main__":

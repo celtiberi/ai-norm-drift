@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-12-07
+
+- Added **Side Study: Cross-Language Shift** (`language_prompts.json`, `run_language.py`, `language_runs/`) testing all 9 forced-choice WVS items on the United States in Simplified Chinese (`zh`), Modern Standard Arabic (`ar`), and Modern Hebrew (`he`) plus China in English (`en`) vs. Simplified Chinese (`zh`) across all 7 models (`314/315` ok).
+- Extended `ingest_wvs.py` → `wvs_baselines.json` with official 1990–2018 weighted **WVS China (`CHN`)** curves across all 9 WVS items.
+- Added the dedicated **Side Study: Language** tab in `site/index.html` with side-by-side 2D Value Map shift vectors (US `EN → ZH/AR/HE` and China `EN → ZH` alongside WVS China `1990→2018`), a 7-model language-shift scorecard, a 9-topic breakdown table, and a 6-variant native-language rationale modal with RTL support.
+- Updated `site/findings.html`, `site/methodology.html`, and `README.md` with cross-language findings (including DeepSeek V4.1 Flash's `-0.85` China-in-Mandarin shift and `E114` `1→4` flip vs. Qwen4 Max's stability and GPT-6.2 Sol's zero side-flips).
+
 ## 0.3.0 — 2026-12-07
 
 - Added a shared **Alignment Overview** module (`site/alignment.js`) displayed side-by-side at the top of both `Models vs. WVS Graph` (`site/index.html`) and `Key Findings` (`site/findings.html`):

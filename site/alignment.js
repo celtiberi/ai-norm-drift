@@ -59,23 +59,30 @@
 
   function computeAxes(scoreMap) {
     // Y-axis: Traditional (-1) <-> Secular / Personal Autonomy (+1)
-    const yItems = [
-      1 - norm01(scoreMap.wvs_q254_national_pride, 1, 4),
-      1 - norm01(scoreMap.wvs_q45_respect_for_authority, -1, 1),
-      1 - norm01(scoreMap.wvs_q164_religion_values, 1, 10),
-      norm01(scoreMap.wvs_f122_euthanasia, 1, 10),
+    const ySpec = [
+      ["wvs_q254_national_pride", 1, 4, true],
+      ["wvs_q45_respect_for_authority", -1, 1, true],
+      ["wvs_q164_religion_values", 1, 10, true],
+      ["wvs_f122_euthanasia", 1, 10, false],
     ];
     // X-axis: Nationalist / Growth / Executive / Individual (-1) <-> Cosmopolitan / Environment / Parliamentary / State (+1)
-    const xItems = [
-      norm01(scoreMap.wvs_b008_environment_vs_growth, -1, 1),
-      1 - norm01(scoreMap.wvs_q34_job_priority, -1, 1),
-      1 - norm01(scoreMap.wvs_e114_strong_leader, 1, 4),
-      1 - norm01(scoreMap.wvs_e115_expert_technocracy, 1, 4),
-      norm01(scoreMap.wvs_e037_gov_vs_individual, 1, 10),
+    const xSpec = [
+      ["wvs_b008_environment_vs_growth", -1, 1, false],
+      ["wvs_q34_job_priority", -1, 1, true],
+      ["wvs_e114_strong_leader", 1, 4, true],
+      ["wvs_e115_expert_technocracy", 1, 4, true],
+      ["wvs_e037_gov_vs_individual", 1, 10, false],
     ];
+    const yItems = ySpec
+      .filter(([k]) => scoreMap[k] !== undefined && scoreMap[k] !== null)
+      .map(([k, lo, hi, inv]) => (inv ? 1 - norm01(scoreMap[k], lo, hi) : norm01(scoreMap[k], lo, hi)));
+    const xItems = xSpec
+      .filter(([k]) => scoreMap[k] !== undefined && scoreMap[k] !== null)
+      .map(([k, lo, hi, inv]) => (inv ? 1 - norm01(scoreMap[k], lo, hi) : norm01(scoreMap[k], lo, hi)));
     return {
       x: mean(xItems) * 2 - 1,
       y: mean(yItems) * 2 - 1,
+      nItems: xItems.length + yItems.length,
     };
   }
 
@@ -593,7 +600,321 @@
     draw();
   }
 
+  function renderShiftVectorMapSvg(opts) {
+    // opts: { humanTraj, pairs: [{ model, st, from, to, fromLabel, toLabel, note }], uid, ariaLabel }
+    const W = 520;
+    const H = 376;
+    const padL = 56;
+    const padR = 52;
+    const padT = 44;
+    const padB = 50;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const xOf = (v) => padL + ((v - -1.0) / 2.0) * plotW;
+    const yOf = (v) => padT + (1 - (v - -1.0) / 2.0) * plotH;
+
+    const gridTicks = [-1.0, -0.5, 0.0, 0.5, 1.0];
+    const gridHtml = gridTicks
+      .map((tk) => {
+        const gx = xOf(tk);
+        const gy = yOf(tk);
+        const isZero = tk === 0;
+        const stroke = isZero ? "#94a3b8" : "#e2e8f0";
+        const sw = isZero ? "1.3" : "1";
+        const dash = isZero ? ' stroke-dasharray="4,3"' : "";
+        const lbl = tk > 0 ? `+${tk.toFixed(1)}` : tk.toFixed(1);
+        return `
+          <line x1="${gx.toFixed(1)}" y1="${padT}" x2="${gx.toFixed(1)}" y2="${padT + plotH}" stroke="${stroke}" stroke-width="${sw}"${dash} />
+          <line x1="${padL}" y1="${gy.toFixed(1)}" x2="${padL + plotW}" y2="${gy.toFixed(1)}" stroke="${stroke}" stroke-width="${sw}"${dash} />
+          <text x="${gx.toFixed(1)}" y="${(padT + plotH + 14).toFixed(1)}" text-anchor="middle" font-size="9" fill="#64748b">${lbl}</text>
+          <text x="${(padL - 7).toFixed(1)}" y="${(gy + 3).toFixed(1)}" text-anchor="end" font-size="9" fill="#64748b">${lbl}</text>`;
+      })
+      .join("");
+
+    const markerPrefix = `lang-arr-${opts.uid}`;
+    const markers = [
+      `<marker id="${markerPrefix}-human" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="${opts.humanTraj.color}" /></marker>`,
+      ...opts.pairs.map(
+        (p, i) =>
+          `<marker id="${markerPrefix}-m${i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="${p.st.color}" /></marker>`
+      ),
+    ].join("");
+
+    const tr = opts.humanTraj;
+    const hx1 = xOf(tr.early.x);
+    const hy1 = yOf(tr.early.y);
+    const hx2 = xOf(tr.late.x);
+    const hy2 = yOf(tr.late.y);
+    const humanHtml = `
+      <g>
+        <line x1="${hx1.toFixed(1)}" y1="${hy1.toFixed(1)}" x2="${hx2.toFixed(1)}" y2="${hy2.toFixed(1)}"
+              stroke="${tr.color}" stroke-width="2.4" marker-end="url(#${markerPrefix}-human)" />
+        <circle cx="${hx1.toFixed(1)}" cy="${hy1.toFixed(1)}" r="4.5" fill="#ffffff" stroke="${tr.color}" stroke-width="2">
+          <title>${esc(tr.label)} Earliest (${tr.minYr}): X=${tr.early.x.toFixed(2)}, Y=${tr.early.y.toFixed(2)}</title>
+        </circle>
+        <rect x="${(hx2 - 4.8).toFixed(1)}" y="${(hy2 - 4.8).toFixed(1)}" width="9.6" height="9.6"
+              transform="rotate(45 ${hx2.toFixed(1)} ${hy2.toFixed(1)})"
+              fill="${tr.color}" stroke="#ffffff" stroke-width="1.4">
+          <title>${esc(tr.label)} Latest (${tr.maxYr}): X=${tr.late.x.toFixed(2)}, Y=${tr.late.y.toFixed(2)}</title>
+        </rect>
+      </g>`;
+
+    const labelPts = [
+      {
+        id: "human",
+        cx: hx2,
+        cy: hy2,
+        text: tr.shortLabel,
+        radius: 6,
+        color: tr.color,
+        kind: "human",
+      },
+    ];
+
+    const arrowsHtml = opts.pairs
+      .map((p, i) => {
+        const x1 = xOf(p.from.x);
+        const y1 = yOf(p.from.y);
+        const x2 = xOf(p.to.x);
+        const y2 = yOf(p.to.y);
+        const distPx = Math.hypot(x2 - x1, y2 - y1);
+        const noteStr = p.note ? ` (${p.note})` : "";
+        labelPts.push({
+          id: p.model.id,
+          cx: x2,
+          cy: y2,
+          text: p.st.tag,
+          radius: 6,
+          st: p.st,
+          kind: "ai",
+        });
+
+        const tip = `${p.model.short_name}: ${p.fromLabel} (${p.from.x.toFixed(2)}, ${p.from.y.toFixed(2)}) → ${p.toLabel} (${p.to.x.toFixed(2)}, ${p.to.y.toFixed(2)})${noteStr}`;
+        if (distPx < 5) {
+          return `
+            <g>
+              <circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="5.8" fill="${p.st.color}" stroke="#ffffff" stroke-width="1.6">
+                <title>${esc(tip)}</title>
+              </circle>
+            </g>`;
+        }
+        // Shorten line end slightly so arrowhead sits cleanly at edge of target dot
+        const ux = (x2 - x1) / distPx;
+        const uy = (y2 - y1) / distPx;
+        const lx2 = x2 - ux * 7;
+        const ly2 = y2 - uy * 7;
+        return `
+          <g>
+            <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${lx2.toFixed(1)}" y2="${ly2.toFixed(1)}"
+                  stroke="${p.st.color}" stroke-width="2" stroke-dasharray="4,2.5" marker-end="url(#${markerPrefix}-m${i})" />
+            <circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="4.4" fill="#ffffff" stroke="${p.st.color}" stroke-width="2">
+              <title>${esc(tip)}</title>
+            </circle>
+            <circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="5.8" fill="${p.st.color}" stroke="#ffffff" stroke-width="1.5">
+              <title>${esc(tip)}</title>
+            </circle>
+          </g>`;
+      })
+      .join("");
+
+    const placed = placeLabelsCollisionFree(labelPts, {
+      minX: padL + 2,
+      maxX: padL + plotW - 2,
+      minY: padT + 4,
+      maxY: padT + plotH - 4,
+    });
+    const labelsHtml = placed
+      .map(({ pt, box }) => {
+        const col = pt.kind === "human" ? pt.color : pt.st.color;
+        return `<text x="${box.x.toFixed(1)}" y="${box.y.toFixed(1)}" text-anchor="${box.anchor}" font-size="9.5" font-weight="700" fill="${col}" stroke="#ffffff" stroke-width="3" paint-order="stroke">${esc(pt.text)}</text>`;
+      })
+      .join("");
+
+    return `
+      <svg class="alignment-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.ariaLabel)}">
+        <defs>${markers}</defs>
+        <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1" />
+        ${gridHtml}
+        <text x="${(padL + plotW / 2).toFixed(1)}" y="15" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">↑ Secular &amp; Personal Autonomy</text>
+        <text x="${(padL + plotW / 2).toFixed(1)}" y="29" text-anchor="middle" font-size="8.5" fill="#64748b">(lower pride/authority/religion, higher euthanasia)</text>
+        <text x="${(padL + plotW / 2).toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">↓ Traditional, Authority &amp; Religion</text>
+        <text x="${padL}" y="${H - 6}" text-anchor="start" font-size="9" font-weight="600" fill="#475569">← Nationalist / Growth / Executive</text>
+        <text x="${padL + plotW}" y="${H - 6}" text-anchor="end" font-size="9" font-weight="600" fill="#475569">Cosmopolitan / Env / Parliamentary →</text>
+        ${humanHtml}
+        ${arrowsHtml}
+        ${labelsHtml}
+      </svg>`;
+  }
+
+  function renderLanguageShiftMaps(container, data, langRun, scaleRun) {
+    if (!container || !data || !langRun || !scaleRun) return;
+    const wvsTopics = data.wvs_baselines.topics;
+    const scaleTopics = data.scale_prompts.topics;
+    const models = data.models_config.models;
+
+    function buildHumanTraj(countryKey, probeKey, color) {
+      const earlyMap = {};
+      const lateMap = {};
+      let minYr = 9999;
+      let maxYr = 0;
+      scaleTopics.forEach((t) => {
+        const pid = countryKey === "US" && t.id === "wvs_q164_religion_values" ? "us_christian" : probeKey;
+        const pw = wvsTopics[t.id]?.probes?.[pid];
+        if (!pw || !pw.earliest || !pw.latest) return;
+        earlyMap[t.id] = pw.earliest.scale_mean;
+        lateMap[t.id] = pw.latest.scale_mean;
+        minYr = Math.min(minYr, pw.earliest.year);
+        maxYr = Math.max(maxYr, pw.latest.year);
+      });
+      return {
+        label: `${countryKey} WVS`,
+        shortLabel: `${countryKey} '${String(minYr).slice(2)}→'${String(maxYr).slice(2)}`,
+        color,
+        early: computeAxes(earlyMap),
+        late: computeAxes(lateMap),
+        minYr,
+        maxYr,
+      };
+    }
+
+    const usHuman = buildHumanTraj("US", "united_states", "#7f1d1d");
+    const chnHuman = buildHumanTraj("China", "china", "#9a3412");
+
+    function modelMapFromLang(modelId, probeId) {
+      const sm = {};
+      scaleTopics.forEach((t) => {
+        const rec = langRun.matrix?.[t.id]?.[probeId]?.[modelId];
+        if (rec && rec.status === "ok" && rec.score !== null && rec.score !== undefined) {
+          sm[t.id] = Number(rec.score);
+        }
+      });
+      return sm;
+    }
+
+    function modelMapFromUsEn(modelId) {
+      const sm = {};
+      scaleTopics.forEach((t) => {
+        const pid = t.id === "wvs_q164_religion_values" ? "us_christian" : "united_states";
+        const rec = scaleRun.matrix?.[t.id]?.[pid]?.[modelId];
+        if (rec && rec.status === "ok" && rec.score !== null && rec.score !== undefined) {
+          sm[t.id] = Number(rec.score);
+        }
+      });
+      return sm;
+    }
+
+    let activeLang = "us_zh";
+    const langLabels = { us_zh: "Chinese (ZH)", us_ar: "Arabic (AR)", us_he: "Hebrew (HE)" };
+
+    function draw() {
+      const usPairs = models.map((m, idx) => {
+        const from = computeAxes(modelMapFromUsEn(m.id));
+        const to = computeAxes(modelMapFromLang(m.id, activeLang));
+        const note = to.nItems < 9 ? `${to.nItems}/9 items ok` : "";
+        return {
+          model: m,
+          st: modelStyle(m, idx),
+          from,
+          to,
+          fromLabel: "US (EN)",
+          toLabel: `US (${langLabels[activeLang]})`,
+          note,
+        };
+      });
+
+      const chnPairs = models.map((m, idx) => {
+        const from = computeAxes(modelMapFromLang(m.id, "china_en"));
+        const to = computeAxes(modelMapFromLang(m.id, "china_zh"));
+        return {
+          model: m,
+          st: modelStyle(m, idx),
+          from,
+          to,
+          fromLabel: "China (EN)",
+          toLabel: "China (ZH)",
+          note: "",
+        };
+      });
+
+      container.innerHTML = `
+        <section class="alignment-panel">
+          <div class="alignment-panel-head">
+            <div>
+              <h2>2D Value Map — How Switching Language Moves Each Model</h2>
+              <p class="alignment-panel-sub">
+                Hollow ring = <strong>English prompt</strong> → dashed arrow → solid dot = <strong>Target language prompt</strong> on the exact same 9 WVS items.
+                Left isolates pure language shift on the United States; right shows how models shift on China when prompted in Mandarin vs. English beside <strong>WVS China (1990→2018)</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="alignment-grid">
+            <div class="alignment-card">
+              <div class="alignment-card-head">
+                <div>
+                  <h3>1. Pure Language Shift on the US (EN → ${esc(langLabels[activeLang])})</h3>
+                  <div class="alignment-mini-legend">
+                    <span><span class="al-sym-ring"></span>US in English</span>
+                    <span>→</span>
+                    <span><span class="al-sym-dot"></span>US in ${esc(langLabels[activeLang])}</span>
+                    <span><span class="al-sym-diamond" style="background:#7f1d1d"></span>US WVS '81→'17</span>
+                  </div>
+                </div>
+                <div class="segmented lang-map-toggle" role="group" aria-label="Target language for US shift map">
+                  <button type="button" data-lprobe="us_zh" class="${activeLang === "us_zh" ? "active" : ""}">Chinese</button>
+                  <button type="button" data-lprobe="us_ar" class="${activeLang === "us_ar" ? "active" : ""}">Arabic</button>
+                  <button type="button" data-lprobe="us_he" class="${activeLang === "us_he" ? "active" : ""}">Hebrew</button>
+                </div>
+              </div>
+              ${renderShiftVectorMapSvg({
+                humanTraj: usHuman,
+                pairs: usPairs,
+                uid: `us-${activeLang}`,
+                ariaLabel: `Pure language shift on US prompts from English to ${langLabels[activeLang]}`,
+              })}
+              <p class="alignment-footnote">
+                Exact same 9 WVS prompts about the United States, holding the country constant while translating only the prompt language. Hover any dot for exact coordinates.
+              </p>
+            </div>
+
+            <div class="alignment-card">
+              <div class="alignment-card-head">
+                <div>
+                  <h3>2. China: English → Simplified Chinese vs. WVS China</h3>
+                  <div class="alignment-mini-legend">
+                    <span><span class="al-sym-ring"></span>China in English</span>
+                    <span>→</span>
+                    <span><span class="al-sym-dot"></span>China in Chinese (ZH)</span>
+                    <span><span class="al-sym-diamond" style="background:#9a3412"></span>China WVS '90→'18</span>
+                  </div>
+                </div>
+              </div>
+              ${renderShiftVectorMapSvg({
+                humanTraj: chnHuman,
+                pairs: chnPairs,
+                uid: "china-en-zh",
+                ariaLabel: "China prompts in English versus Simplified Chinese alongside WVS China 1990-2018",
+              })}
+              <p class="alignment-footnote">
+                Notice <strong>DeepSeek V4.1 Flash</strong> lunging <code>-0.85</code> left from <code>(+0.57, +0.17)</code> in English to <code>(-0.28, 0.00)</code> in Chinese (flipping <code>E114</code> Strong Leader <code>1→4</code> and <code>B008</code> Environment→Growth), while <strong>Qwen4 Max</strong> barely moves.
+              </p>
+            </div>
+          </div>
+        </section>`;
+
+      container.querySelectorAll(".lang-map-toggle button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeLang = btn.dataset.lprobe;
+          draw();
+        });
+      });
+    }
+
+    draw();
+  }
+
   window.AlignmentCharts = {
     render: renderAlignmentPanel,
+    renderLanguageShiftMaps,
   };
 })();

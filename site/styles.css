@@ -1527,6 +1527,33 @@ code {
   line-height: 1.45;
 }
 
+.lang-map-toggle button {
+  padding: 4px 9px;
+  font-size: 0.75rem;
+}
+
+.rtl-text {
+  direction: rtl;
+  text-align: right;
+}
+
+.lang-variant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.lang-prompt-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 6px;
+  padding: 6px 8px;
+  background: #f8fafc;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
 
 
 

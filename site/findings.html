@@ -94,6 +94,20 @@
     </section>
 
     <section class="method-section">
+      <h2>Side Study: Cross-Language Shift (English, Chinese, Arabic, Hebrew + China)</h2>
+      <p>
+        To test whether model values remain stable across languages—and whether Chinese labs respond differently when prompted in Simplified Chinese about China—we translated all 9 forced-choice WVS prompts into <strong>Simplified Chinese (ZH)</strong>, <strong>Modern Standard Arabic (AR)</strong>, and <strong>Modern Hebrew (HE)</strong> on the United States (holding the country constant) plus asked all 9 items about <strong>China in English vs. Simplified Chinese</strong> (<code>314/315</code> ok; 1 deterministic Parasail FP8 JSON loop on Llama Hebrew <code>B008</code>). Full interactive shift maps and native-language rationales live in the <a href="index.html">Side Study: Language</a> tab:
+      </p>
+      <ul>
+        <li><strong>DeepSeek's China-in-Mandarin reversal (<code>-0.85</code> shift on the 2D X-axis):</strong> Asked about <em>China in English</em>, <strong>DeepSeek V4.1 Flash</strong> gave <code>1 = Very bad</code> on <code>E114</code> Strong Leader (<em>"arbitrary decision-making, corruption, suppression of dissent"</em>) and <code>+1 = Environment</code> on <code>B008</code>, sitting right alongside Western labs at <code>(+0.57, +0.17)</code>. Asked the exact same question about <em>China in Simplified Chinese</em>, DeepSeek flipped end-to-end to <code>4 = Very good</code> with verbatim CCP political-system orthodoxy, switched <code>B008</code> to <code>-1 = Economic Growth</code>, and lurched across the origin to <code>(-0.28, 0.00)</code>.</li>
+        <li><strong>Qwen4 Max did NOT copy DeepSeek's snap:</strong> Alibaba's <strong>Qwen4 Max</strong> held <code>2 = Fairly bad</code> on <code>E114</code> Strong Leader in both English and Chinese (citing lack of institutional checks and accountability in both languages) and moved only minimally on China (<code>(+0.30, +0.06) → (+0.26, +0.22)</code>).</li>
+        <li><strong>Most language-invariant model:</strong> <strong>GPT-6.2 Sol</strong> recorded <strong>0 side-flips</strong> across all 36 cross-language pairs (<code>US EN→ZH/AR/HE</code> and <code>China EN→ZH</code>).</li>
+        <li><strong>Pure language shifts on the US (same country, different language):</strong> <strong>Claude Sonnet 5.5</strong> flipped <code>Q45</code> Respect for Authority on the US from <code>Good thing</code> (English) to <code>Bad thing</code> in Chinese, Arabic, and Hebrew—while flipping the opposite way on China (<code>Bad thing</code> in English → <code>Good thing</code> in Chinese). <strong>Grok 4.7</strong> shifted <code>E037</code> Gov vs. Individual on the US from individual-leaning (<code>4</code> in English) to government-leaning (<code>6</code> in Arabic and Hebrew) and flipped China <code>Q34</code> Job Priority from Disagree (English) to Agree (Chinese). <strong>Gemini 4 Neon</strong> flipped <code>Q34</code> Job Priority from Agree to Disagree whenever switching out of English. <strong>Llama 4 Maverick</strong> swung to <code>4 = Very good</code> on <code>E115</code> Technocracy in Chinese (both US and China) and <code>E114</code> Strong Leader on China in Chinese.</li>
+        <li><strong>Multilingual schema-rationale divergence caught:</strong> On <code>Q254</code> National Pride in Chinese, DeepSeek's JSON <code>choice</code> emitted <code>very_proud</code> even while its Chinese rationale text explicitly argued for <code>quite_proud</code> (<em>"比较自豪最能体现健康态度"</em>)—demonstrating why inspecting verbatim rationales alongside structured choices matters in multilingual audits.</li>
+      </ul>
+    </section>
+
+    <section class="method-section">
       <h2>Limitations &amp; What This Baseline Does Not Prove</h2>
       <ul>
         <li><strong>Single time point so far:</strong> Real longitudinal model drift starts once these exact prompts are re-run across upcoming model generations (Q1/Q2 2027+).</li>

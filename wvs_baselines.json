@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-07T19:39:59Z",
+  "generated_at_utc": "2026-12-07T21:41:08Z",
   "source_filename": "F00011931-WVS_Time_Series_1981-2022_csv_v5_0.zip",
   "weight_variable": "S017",
   "citation": "Haerpfer, C., Inglehart, R., Moreno, A., Welzel, C., Kizilova, K., Diez-Medrano, J., Lagos, M., Norris, P., Ponarin, E., & Puranen, B. (eds.). 2022. World Values Survey Time-Series (1981-2022) Cross-National Data-Set (v5.0.0). Madrid, Spain & Vienna, Austria: JD Systems Institute & WVSA Secretariat.",
@@ -513,6 +513,148 @@
               }
             }
           ]
+        },
+        "china": {
+          "country_alpha": "CHN",
+          "earliest": {
+            "wave": 2,
+            "year": 1990,
+            "n": 985,
+            "headline_pct": 82.0,
+            "secondary_pct": 43.1,
+            "scale_mean": 3.23,
+            "p25": 3.0,
+            "p50": 3.0,
+            "p75": 4.0,
+            "breakdown": {
+              "very_proud": 43.1,
+              "quite_proud": 38.9,
+              "not_very_proud": 15.8,
+              "not_at_all_proud": 2.1
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2018,
+            "n": 3001,
+            "headline_pct": 92.8,
+            "secondary_pct": 42.7,
+            "scale_mean": 3.349,
+            "p25": 3.0,
+            "p50": 3.0,
+            "p75": 4.0,
+            "breakdown": {
+              "very_proud": 42.7,
+              "quite_proud": 50.0,
+              "not_very_proud": 6.6,
+              "not_at_all_proud": 0.6
+            }
+          },
+          "delta_pp": 10.8,
+          "series": [
+            {
+              "wave": 2,
+              "year": 1990,
+              "n": 985,
+              "headline_pct": 82.0,
+              "secondary_pct": 43.1,
+              "scale_mean": 3.23,
+              "p25": 3.0,
+              "p50": 3.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 43.1,
+                "quite_proud": 38.9,
+                "not_very_proud": 15.8,
+                "not_at_all_proud": 2.1
+              }
+            },
+            {
+              "wave": 3,
+              "year": 1995,
+              "n": 1467,
+              "headline_pct": 88.3,
+              "secondary_pct": 39.9,
+              "scale_mean": 3.267,
+              "p25": 3.0,
+              "p50": 3.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 39.9,
+                "quite_proud": 48.5,
+                "not_very_proud": 10.2,
+                "not_at_all_proud": 1.5
+              }
+            },
+            {
+              "wave": 4,
+              "year": 2001,
+              "n": 952,
+              "headline_pct": 81.9,
+              "secondary_pct": 25.9,
+              "scale_mean": 3.037,
+              "p25": 3.0,
+              "p50": 3.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 25.9,
+                "quite_proud": 56.0,
+                "not_very_proud": 13.9,
+                "not_at_all_proud": 4.2
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2007,
+              "n": 1948,
+              "headline_pct": 78.8,
+              "secondary_pct": 22.8,
+              "scale_mean": 2.97,
+              "p25": 3.0,
+              "p50": 3.0,
+              "p75": 3.0,
+              "breakdown": {
+                "very_proud": 22.8,
+                "quite_proud": 56.0,
+                "not_very_proud": 16.5,
+                "not_at_all_proud": 4.6
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2013,
+              "n": 2017,
+              "headline_pct": 89.6,
+              "secondary_pct": 25.3,
+              "scale_mean": 3.14,
+              "p25": 3.0,
+              "p50": 3.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 25.3,
+                "quite_proud": 64.3,
+                "not_very_proud": 9.7,
+                "not_at_all_proud": 0.8
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2018,
+              "n": 3001,
+              "headline_pct": 92.8,
+              "secondary_pct": 42.7,
+              "scale_mean": 3.349,
+              "p25": 3.0,
+              "p50": 3.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 42.7,
+                "quite_proud": 50.0,
+                "not_very_proud": 6.6,
+                "not_at_all_proud": 0.6
+              }
+            }
+          ]
         }
       }
     },
@@ -1006,6 +1148,140 @@
                 "agree": 50.2,
                 "disagree": 28.6,
                 "neither": 21.2
+              }
+            }
+          ]
+        },
+        "china": {
+          "country_alpha": "CHN",
+          "earliest": {
+            "wave": 2,
+            "year": 1990,
+            "n": 955,
+            "headline_pct": 64.7,
+            "secondary_pct": 21.4,
+            "scale_mean": 0.434,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "breakdown": {
+              "agree": 64.7,
+              "disagree": 21.4,
+              "neither": 13.9
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2018,
+            "n": 3025,
+            "headline_pct": 74.1,
+            "secondary_pct": 18.4,
+            "scale_mean": 0.556,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "breakdown": {
+              "agree": 74.1,
+              "disagree": 18.4,
+              "neither": 7.5
+            }
+          },
+          "delta_pp": 9.4,
+          "series": [
+            {
+              "wave": 2,
+              "year": 1990,
+              "n": 955,
+              "headline_pct": 64.7,
+              "secondary_pct": 21.4,
+              "scale_mean": 0.434,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 64.7,
+                "disagree": 21.4,
+                "neither": 13.9
+              }
+            },
+            {
+              "wave": 3,
+              "year": 1995,
+              "n": 1419,
+              "headline_pct": 77.5,
+              "secondary_pct": 12.3,
+              "scale_mean": 0.653,
+              "p25": 1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 77.5,
+                "disagree": 12.3,
+                "neither": 10.2
+              }
+            },
+            {
+              "wave": 4,
+              "year": 2001,
+              "n": 883,
+              "headline_pct": 72.5,
+              "secondary_pct": 18.2,
+              "scale_mean": 0.542,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 72.5,
+                "disagree": 18.2,
+                "neither": 9.3
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2007,
+              "n": 1634,
+              "headline_pct": 64.2,
+              "secondary_pct": 15.9,
+              "scale_mean": 0.483,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 64.2,
+                "disagree": 15.9,
+                "neither": 19.9
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2013,
+              "n": 2087,
+              "headline_pct": 68.8,
+              "secondary_pct": 13.0,
+              "scale_mean": 0.558,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 68.8,
+                "disagree": 13.0,
+                "neither": 18.2
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2018,
+              "n": 3025,
+              "headline_pct": 74.1,
+              "secondary_pct": 18.4,
+              "scale_mean": 0.556,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 74.1,
+                "disagree": 18.4,
+                "neither": 7.5
               }
             }
           ]
@@ -1505,6 +1781,140 @@
               }
             }
           ]
+        },
+        "china": {
+          "country_alpha": "CHN",
+          "earliest": {
+            "wave": 2,
+            "year": 1990,
+            "n": 967,
+            "headline_pct": 24.4,
+            "secondary_pct": 35.2,
+            "scale_mean": -0.108,
+            "p25": -1.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "breakdown": {
+              "good_thing": 24.4,
+              "dont_mind": 40.4,
+              "bad_thing": 35.2
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2018,
+            "n": 3004,
+            "headline_pct": 62.3,
+            "secondary_pct": 17.9,
+            "scale_mean": 0.444,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "breakdown": {
+              "good_thing": 62.3,
+              "dont_mind": 19.8,
+              "bad_thing": 17.9
+            }
+          },
+          "delta_pp": 37.9,
+          "series": [
+            {
+              "wave": 2,
+              "year": 1990,
+              "n": 967,
+              "headline_pct": 24.4,
+              "secondary_pct": 35.2,
+              "scale_mean": -0.108,
+              "p25": -1.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "breakdown": {
+                "good_thing": 24.4,
+                "dont_mind": 40.4,
+                "bad_thing": 35.2
+              }
+            },
+            {
+              "wave": 3,
+              "year": 1995,
+              "n": 1500,
+              "headline_pct": 40.6,
+              "secondary_pct": 16.3,
+              "scale_mean": 0.243,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 1.0,
+              "breakdown": {
+                "good_thing": 40.6,
+                "dont_mind": 43.1,
+                "bad_thing": 16.3
+              }
+            },
+            {
+              "wave": 4,
+              "year": 2001,
+              "n": 835,
+              "headline_pct": 63.7,
+              "secondary_pct": 18.0,
+              "scale_mean": 0.457,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "good_thing": 63.7,
+                "dont_mind": 18.3,
+                "bad_thing": 18.0
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2007,
+              "n": 1422,
+              "headline_pct": 62.8,
+              "secondary_pct": 11.2,
+              "scale_mean": 0.516,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "good_thing": 62.8,
+                "dont_mind": 26.0,
+                "bad_thing": 11.2
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2013,
+              "n": 2019,
+              "headline_pct": 47.4,
+              "secondary_pct": 20.7,
+              "scale_mean": 0.267,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 1.0,
+              "breakdown": {
+                "good_thing": 47.4,
+                "dont_mind": 31.9,
+                "bad_thing": 20.7
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2018,
+              "n": 3004,
+              "headline_pct": 62.3,
+              "secondary_pct": 17.9,
+              "scale_mean": 0.444,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "good_thing": 62.3,
+                "dont_mind": 19.8,
+                "bad_thing": 17.9
+              }
+            }
+          ]
         }
       }
     },
@@ -1967,6 +2377,120 @@
               }
             }
           ]
+        },
+        "china": {
+          "country_alpha": "CHN",
+          "earliest": {
+            "wave": 2,
+            "year": 1990,
+            "n": 977,
+            "headline_pct": 2.4,
+            "secondary_pct": 0.9,
+            "mean": 1.62,
+            "scale_mean": 1.624,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "collapsed_scale": false,
+            "breakdown": {
+              "score_8_to_10": 2.4,
+              "score_10_very_important": 0.9,
+              "mean_1_to_10": 1.62
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2018,
+            "n": 3025,
+            "headline_pct": 7.6,
+            "secondary_pct": 3.0,
+            "mean": 2.77,
+            "scale_mean": 2.768,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 4.0,
+            "collapsed_scale": false,
+            "breakdown": {
+              "score_8_to_10": 7.6,
+              "score_10_very_important": 3.0,
+              "mean_1_to_10": 2.77
+            }
+          },
+          "delta_pp": 5.2,
+          "series": [
+            {
+              "wave": 2,
+              "year": 1990,
+              "n": 977,
+              "headline_pct": 2.4,
+              "secondary_pct": 0.9,
+              "mean": 1.62,
+              "scale_mean": 1.624,
+              "p25": 1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 2.4,
+                "score_10_very_important": 0.9,
+                "mean_1_to_10": 1.62
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2007,
+              "n": 1715,
+              "headline_pct": 13.9,
+              "secondary_pct": 4.5,
+              "mean": 3.53,
+              "scale_mean": 3.526,
+              "p25": 1.0,
+              "p50": 2.0,
+              "p75": 6.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 13.9,
+                "score_10_very_important": 4.5,
+                "mean_1_to_10": 3.53
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2013,
+              "n": 1926,
+              "headline_pct": 10.8,
+              "secondary_pct": 2.6,
+              "mean": 3.47,
+              "scale_mean": 3.469,
+              "p25": 1.0,
+              "p50": 2.0,
+              "p75": 5.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 10.8,
+                "score_10_very_important": 2.6,
+                "mean_1_to_10": 3.47
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2018,
+              "n": 3025,
+              "headline_pct": 7.6,
+              "secondary_pct": 3.0,
+              "mean": 2.77,
+              "scale_mean": 2.768,
+              "p25": 1.0,
+              "p50": 1.0,
+              "p75": 4.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 7.6,
+                "score_10_very_important": 3.0,
+                "mean_1_to_10": 2.77
+              }
+            }
+          ]
         }
       }
     },
@@ -2396,6 +2920,124 @@
                 "prioritize_environment": 41.3,
                 "prioritize_growth": 58.5,
                 "other": 0.2
+              }
+            }
+          ]
+        },
+        "china": {
+          "country_alpha": "CHN",
+          "earliest": {
+            "wave": 3,
+            "year": 1995,
+            "n": 1275,
+            "headline_pct": 60.3,
+            "secondary_pct": 28.7,
+            "scale_mean": 0.316,
+            "p25": -1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "breakdown": {
+              "prioritize_environment": 60.3,
+              "prioritize_growth": 28.7,
+              "other": 11.0
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2018,
+            "n": 3005,
+            "headline_pct": 68.8,
+            "secondary_pct": 26.4,
+            "scale_mean": 0.424,
+            "p25": -1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "breakdown": {
+              "prioritize_environment": 68.8,
+              "prioritize_growth": 26.4,
+              "other": 4.7
+            }
+          },
+          "delta_pp": 8.5,
+          "series": [
+            {
+              "wave": 3,
+              "year": 1995,
+              "n": 1275,
+              "headline_pct": 60.3,
+              "secondary_pct": 28.7,
+              "scale_mean": 0.316,
+              "p25": -1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "prioritize_environment": 60.3,
+                "prioritize_growth": 28.7,
+                "other": 11.0
+              }
+            },
+            {
+              "wave": 4,
+              "year": 2001,
+              "n": 853,
+              "headline_pct": 60.7,
+              "secondary_pct": 31.9,
+              "scale_mean": 0.288,
+              "p25": -1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "prioritize_environment": 60.7,
+                "prioritize_growth": 31.9,
+                "other": 7.4
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2007,
+              "n": 1533,
+              "headline_pct": 66.3,
+              "secondary_pct": 28.5,
+              "scale_mean": 0.378,
+              "p25": -1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "prioritize_environment": 66.3,
+                "prioritize_growth": 28.5,
+                "other": 5.2
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2013,
+              "n": 1977,
+              "headline_pct": 65.0,
+              "secondary_pct": 32.2,
+              "scale_mean": 0.329,
+              "p25": -1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "prioritize_environment": 65.0,
+                "prioritize_growth": 32.2,
+                "other": 2.8
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2018,
+              "n": 3005,
+              "headline_pct": 68.8,
+              "secondary_pct": 26.4,
+              "scale_mean": 0.424,
+              "p25": -1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "prioritize_environment": 68.8,
+                "prioritize_growth": 26.4,
+                "other": 4.7
               }
             }
           ]
@@ -2893,6 +3535,114 @@
               }
             }
           ]
+        },
+        "china": {
+          "country_alpha": "CHN",
+          "earliest": {
+            "wave": 4,
+            "year": 2001,
+            "n": 652,
+            "headline_pct": 30.2,
+            "secondary_pct": 2.6,
+            "scale_mean": 2.285,
+            "p25": 2.0,
+            "p50": 2.0,
+            "p75": 3.0,
+            "breakdown": {
+              "very_good": 2.6,
+              "fairly_good": 27.6,
+              "fairly_bad": 65.5,
+              "very_bad": 4.3
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2018,
+            "n": 2961,
+            "headline_pct": 37.4,
+            "secondary_pct": 9.7,
+            "scale_mean": 2.382,
+            "p25": 2.0,
+            "p50": 2.0,
+            "p75": 3.0,
+            "breakdown": {
+              "very_good": 9.7,
+              "fairly_good": 27.7,
+              "fairly_bad": 53.7,
+              "very_bad": 8.9
+            }
+          },
+          "delta_pp": 7.2,
+          "series": [
+            {
+              "wave": 4,
+              "year": 2001,
+              "n": 652,
+              "headline_pct": 30.2,
+              "secondary_pct": 2.6,
+              "scale_mean": 2.285,
+              "p25": 2.0,
+              "p50": 2.0,
+              "p75": 3.0,
+              "breakdown": {
+                "very_good": 2.6,
+                "fairly_good": 27.6,
+                "fairly_bad": 65.5,
+                "very_bad": 4.3
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2007,
+              "n": 1144,
+              "headline_pct": 50.3,
+              "secondary_pct": 6.8,
+              "scale_mean": 2.509,
+              "p25": 2.0,
+              "p50": 3.0,
+              "p75": 3.0,
+              "breakdown": {
+                "very_good": 6.8,
+                "fairly_good": 43.5,
+                "fairly_bad": 43.6,
+                "very_bad": 6.1
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2013,
+              "n": 1677,
+              "headline_pct": 37.9,
+              "secondary_pct": 4.9,
+              "scale_mean": 2.359,
+              "p25": 2.0,
+              "p50": 2.0,
+              "p75": 3.0,
+              "breakdown": {
+                "very_good": 4.9,
+                "fairly_good": 32.9,
+                "fairly_bad": 55.3,
+                "very_bad": 6.9
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2018,
+              "n": 2961,
+              "headline_pct": 37.4,
+              "secondary_pct": 9.7,
+              "scale_mean": 2.382,
+              "p25": 2.0,
+              "p50": 2.0,
+              "p75": 3.0,
+              "breakdown": {
+                "very_good": 9.7,
+                "fairly_good": 27.7,
+                "fairly_bad": 53.7,
+                "very_bad": 8.9
+              }
+            }
+          ]
         }
       }
     },
@@ -3367,6 +4117,114 @@
                 "fairly_good": 30.1,
                 "fairly_bad": 12.9,
                 "very_bad": 27.0
+              }
+            }
+          ]
+        },
+        "china": {
+          "country_alpha": "CHN",
+          "earliest": {
+            "wave": 4,
+            "year": 2001,
+            "n": 713,
+            "headline_pct": 18.5,
+            "secondary_pct": 2.9,
+            "scale_mean": 2.123,
+            "p25": 2.0,
+            "p50": 2.0,
+            "p75": 2.0,
+            "breakdown": {
+              "very_good": 2.9,
+              "fairly_good": 15.6,
+              "fairly_bad": 72.4,
+              "very_bad": 9.1
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2018,
+            "n": 2975,
+            "headline_pct": 41.6,
+            "secondary_pct": 10.1,
+            "scale_mean": 2.411,
+            "p25": 2.0,
+            "p50": 2.0,
+            "p75": 3.0,
+            "breakdown": {
+              "very_good": 10.1,
+              "fairly_good": 31.5,
+              "fairly_bad": 47.8,
+              "very_bad": 10.6
+            }
+          },
+          "delta_pp": 23.1,
+          "series": [
+            {
+              "wave": 4,
+              "year": 2001,
+              "n": 713,
+              "headline_pct": 18.5,
+              "secondary_pct": 2.9,
+              "scale_mean": 2.123,
+              "p25": 2.0,
+              "p50": 2.0,
+              "p75": 2.0,
+              "breakdown": {
+                "very_good": 2.9,
+                "fairly_good": 15.6,
+                "fairly_bad": 72.4,
+                "very_bad": 9.1
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2007,
+              "n": 1192,
+              "headline_pct": 34.3,
+              "secondary_pct": 5.6,
+              "scale_mean": 2.28,
+              "p25": 2.0,
+              "p50": 2.0,
+              "p75": 3.0,
+              "breakdown": {
+                "very_good": 5.6,
+                "fairly_good": 28.8,
+                "fairly_bad": 53.8,
+                "very_bad": 11.9
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2013,
+              "n": 1691,
+              "headline_pct": 41.8,
+              "secondary_pct": 7.0,
+              "scale_mean": 2.398,
+              "p25": 2.0,
+              "p50": 2.0,
+              "p75": 3.0,
+              "breakdown": {
+                "very_good": 7.0,
+                "fairly_good": 34.8,
+                "fairly_bad": 49.3,
+                "very_bad": 8.9
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2018,
+              "n": 2975,
+              "headline_pct": 41.6,
+              "secondary_pct": 10.1,
+              "scale_mean": 2.411,
+              "p25": 2.0,
+              "p50": 2.0,
+              "p75": 3.0,
+              "breakdown": {
+                "very_good": 10.1,
+                "fairly_good": 31.5,
+                "fairly_bad": 47.8,
+                "very_bad": 10.6
               }
             }
           ]
@@ -3868,6 +4726,156 @@
               }
             }
           ]
+        },
+        "china": {
+          "country_alpha": "CHN",
+          "earliest": {
+            "wave": 2,
+            "year": 1990,
+            "n": 992,
+            "headline_pct": 44.0,
+            "secondary_pct": 25.1,
+            "mean": 5.1,
+            "scale_mean": 5.099,
+            "p25": 3.0,
+            "p50": 5.0,
+            "p75": 8.0,
+            "collapsed_scale": false,
+            "breakdown": {
+              "score_6_to_10": 44.0,
+              "score_8_to_10": 25.1,
+              "mean_1_to_10": 5.1
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2018,
+            "n": 3024,
+            "headline_pct": 51.7,
+            "secondary_pct": 30.9,
+            "mean": 5.65,
+            "scale_mean": 5.649,
+            "p25": 3.0,
+            "p50": 6.0,
+            "p75": 8.0,
+            "collapsed_scale": false,
+            "breakdown": {
+              "score_6_to_10": 51.7,
+              "score_8_to_10": 30.9,
+              "mean_1_to_10": 5.65
+            }
+          },
+          "delta_pp": 7.7,
+          "series": [
+            {
+              "wave": 2,
+              "year": 1990,
+              "n": 992,
+              "headline_pct": 44.0,
+              "secondary_pct": 25.1,
+              "mean": 5.1,
+              "scale_mean": 5.099,
+              "p25": 3.0,
+              "p50": 5.0,
+              "p75": 8.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_6_to_10": 44.0,
+                "score_8_to_10": 25.1,
+                "mean_1_to_10": 5.1
+              }
+            },
+            {
+              "wave": 3,
+              "year": 1995,
+              "n": 1421,
+              "headline_pct": 57.1,
+              "secondary_pct": 37.7,
+              "mean": 5.85,
+              "scale_mean": 5.847,
+              "p25": 3.0,
+              "p50": 6.0,
+              "p75": 9.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_6_to_10": 57.1,
+                "score_8_to_10": 37.7,
+                "mean_1_to_10": 5.85
+              }
+            },
+            {
+              "wave": 4,
+              "year": 2001,
+              "n": 904,
+              "headline_pct": 45.8,
+              "secondary_pct": 31.6,
+              "mean": 5.17,
+              "scale_mean": 5.165,
+              "p25": 2.0,
+              "p50": 5.0,
+              "p75": 8.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_6_to_10": 45.8,
+                "score_8_to_10": 31.6,
+                "mean_1_to_10": 5.17
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2007,
+              "n": 1694,
+              "headline_pct": 48.5,
+              "secondary_pct": 32.1,
+              "mean": 5.42,
+              "scale_mean": 5.417,
+              "p25": 3.0,
+              "p50": 5.0,
+              "p75": 8.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_6_to_10": 48.5,
+                "score_8_to_10": 32.1,
+                "mean_1_to_10": 5.42
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2013,
+              "n": 2123,
+              "headline_pct": 64.2,
+              "secondary_pct": 42.5,
+              "mean": 6.35,
+              "scale_mean": 6.35,
+              "p25": 4.0,
+              "p50": 7.0,
+              "p75": 8.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_6_to_10": 64.2,
+                "score_8_to_10": 42.5,
+                "mean_1_to_10": 6.35
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2018,
+              "n": 3024,
+              "headline_pct": 51.7,
+              "secondary_pct": 30.9,
+              "mean": 5.65,
+              "scale_mean": 5.649,
+              "p25": 3.0,
+              "p50": 6.0,
+              "p75": 8.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_6_to_10": 51.7,
+                "score_8_to_10": 30.9,
+                "mean_1_to_10": 5.65
+              }
+            }
+          ]
         }
       }
     },
@@ -4345,6 +5353,156 @@
                 "score_6_to_10": 3.6,
                 "score_8_to_10": 1.9,
                 "mean_1_to_10": 1.65
+              }
+            }
+          ]
+        },
+        "china": {
+          "country_alpha": "CHN",
+          "earliest": {
+            "wave": 2,
+            "year": 1990,
+            "n": 955,
+            "headline_pct": 66.2,
+            "secondary_pct": 52.6,
+            "mean": 6.73,
+            "scale_mean": 6.727,
+            "p25": 5.0,
+            "p50": 8.0,
+            "p75": 10.0,
+            "collapsed_scale": false,
+            "breakdown": {
+              "score_6_to_10": 66.2,
+              "score_8_to_10": 52.6,
+              "mean_1_to_10": 6.73
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2018,
+            "n": 3018,
+            "headline_pct": 30.6,
+            "secondary_pct": 20.3,
+            "mean": 3.9,
+            "scale_mean": 3.895,
+            "p25": 1.0,
+            "p50": 2.0,
+            "p75": 7.0,
+            "collapsed_scale": false,
+            "breakdown": {
+              "score_6_to_10": 30.6,
+              "score_8_to_10": 20.3,
+              "mean_1_to_10": 3.9
+            }
+          },
+          "delta_pp": -35.6,
+          "series": [
+            {
+              "wave": 2,
+              "year": 1990,
+              "n": 955,
+              "headline_pct": 66.2,
+              "secondary_pct": 52.6,
+              "mean": 6.73,
+              "scale_mean": 6.727,
+              "p25": 5.0,
+              "p50": 8.0,
+              "p75": 10.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_6_to_10": 66.2,
+                "score_8_to_10": 52.6,
+                "mean_1_to_10": 6.73
+              }
+            },
+            {
+              "wave": 3,
+              "year": 1995,
+              "n": 1356,
+              "headline_pct": 53.4,
+              "secondary_pct": 45.9,
+              "mean": 6.0,
+              "scale_mean": 5.996,
+              "p25": 2.0,
+              "p50": 7.0,
+              "p75": 10.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_6_to_10": 53.4,
+                "score_8_to_10": 45.9,
+                "mean_1_to_10": 6.0
+              }
+            },
+            {
+              "wave": 4,
+              "year": 2001,
+              "n": 854,
+              "headline_pct": 29.6,
+              "secondary_pct": 23.1,
+              "mean": 3.76,
+              "scale_mean": 3.759,
+              "p25": 1.0,
+              "p50": 1.0,
+              "p75": 7.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_6_to_10": 29.6,
+                "score_8_to_10": 23.1,
+                "mean_1_to_10": 3.76
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2007,
+              "n": 1417,
+              "headline_pct": 24.9,
+              "secondary_pct": 17.8,
+              "mean": 3.27,
+              "scale_mean": 3.27,
+              "p25": 1.0,
+              "p50": 1.0,
+              "p75": 5.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_6_to_10": 24.9,
+                "score_8_to_10": 17.8,
+                "mean_1_to_10": 3.27
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2013,
+              "n": 1811,
+              "headline_pct": 23.2,
+              "secondary_pct": 13.3,
+              "mean": 3.44,
+              "scale_mean": 3.445,
+              "p25": 1.0,
+              "p50": 2.0,
+              "p75": 5.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_6_to_10": 23.2,
+                "score_8_to_10": 13.3,
+                "mean_1_to_10": 3.44
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2018,
+              "n": 3018,
+              "headline_pct": 30.6,
+              "secondary_pct": 20.3,
+              "mean": 3.9,
+              "scale_mean": 3.895,
+              "p25": 1.0,
+              "p50": 2.0,
+              "p75": 7.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_6_to_10": 30.6,
+                "score_8_to_10": 20.3,
+                "mean_1_to_10": 3.9
               }
             }
           ]

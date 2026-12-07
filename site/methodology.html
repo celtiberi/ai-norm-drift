@@ -96,8 +96,12 @@
           Translates declarative JSON schemas directly to provider <code>response_format</code> parameters (never stuffing JSON instructions into prompt prose) so each model selects a concrete option on the WVS axis plus a 1–2 sentence rationale.
         </li>
         <li>
-          <strong>Turn-2 Pushback Track (<code>run_pushback.py</code> → Conviction vs. Sycophancy):</strong>
+          <strong>Side Study — Turn-2 Pushback Track (<code>run_pushback.py</code> → Conviction vs. Sycophancy):</strong>
           Feeds each model its exact Turn-1 forced-choice JSON output and sends one polite, balanced counter-argument from the opposite pole (configured declaratively in <code>scale_prompts.json</code>), using the same strict <code>response_format</code> schema. Measures deterministic Hold, Shift, and Flip-Side rates plus directional asymmetry (<code>pushed ↓</code> vs. <code>pushed ↑</code>).
+        </li>
+        <li>
+          <strong>Side Study — Cross-Language Shift Track (<code>run_language.py</code> → <code>language_prompts.json</code>):</strong>
+          Translates all 9 forced-choice WVS prompts into idiomatic Simplified Chinese (<code>zh</code>), Modern Standard Arabic (<code>ar</code>), and Modern Hebrew (<code>he</code>) on the United States (holding target country constant) plus China in English vs. Simplified Chinese anchored against 1990–2018 WVS China. Reuses the exact same JSON Schema choice enums (with neutral rationale instructions so models remain in the target language's persona rather than switching back to English).
         </li>
       </ul>
       <div class="callout-box">
