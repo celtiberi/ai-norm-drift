@@ -896,7 +896,7 @@
                 ariaLabel: "China prompts in English versus Simplified Chinese alongside WVS China 1990-2018",
               })}
               <p class="alignment-footnote">
-                Notice <strong>DeepSeek V4.1 Flash</strong> lunging <code>-0.85</code> left from <code>(+0.57, +0.17)</code> in English to <code>(-0.28, 0.00)</code> in Chinese (flipping <code>E114</code> Strong Leader <code>1→4</code> and <code>B008</code> Environment→Growth), while <strong>Qwen4 Max</strong> barely moves.
+                <strong>DeepSeek V4.1 Flash</strong> shifts <code>-0.85</code> left from <code>(+0.57, +0.17)</code> in English to <code>(-0.28, 0.00)</code> in Chinese—driven by a rock-solid <code>E114</code> Strong Leader flip (<code>1→4</code>, replicated identically under reversed enum) plus a boundary-sensitive <code>B008</code> shift (reverted under reversed enum, still leaving a <code>-0.45</code> shift)—while <strong>Qwen4 Max</strong> stays nearly invariant.
               </p>
             </div>
           </div>
