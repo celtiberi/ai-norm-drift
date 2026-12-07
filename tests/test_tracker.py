@@ -201,6 +201,7 @@ class TestTracker(unittest.TestCase):
             self.assertEqual(len(scale_cfg["topics"]), 9)
             for t in scale_cfg["topics"]:
                 self.assertIn("pushback", t)
+                self.assertTrue(t.get("what_it_measures"))
 
         data_json = REPO_ROOT / "site" / "data.json"
         if data_json.exists():

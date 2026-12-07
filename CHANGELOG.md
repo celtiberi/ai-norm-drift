@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — 2026-12-07
+
+- Added plain-English view intro panels explaining what is measured in `Models vs. WVS Graph`, `Snapshot Matrix`, and `Drift Mode`.
+- Expanded the **Turn-2 Pushback — Conviction vs. Sycophancy** panel with clear definitions for `Held firm`, `Shifted choice`, `Flipped side`, `Pushed ↓ / Pushed ↑`, and how to read Turn-1 hollow rings vs. Turn-2 solid dots on charts.
+- Added declarative `what_it_measures` descriptions to all 9 WVS topics in `scale_prompts.json`, friendly snapshot labels in dropdowns, and exact verbatim Turn-2 pushback prompt quotes inside the chart rationale modal.
+- Cleaned up duplicate Turn-2 bullets and expanded exact-scale documentation in `site/methodology.html`.
+
 ## 0.2.0 — 2026-12-07
 
 - Expanded WVS coverage from 4 to **9 multi-wave hot topics** (`B008` Environment vs. Growth, `E115` Expert Technocracy, `E114` Strong Leader, `E037` Gov vs. Individual Responsibility, `F122` Euthanasia) with weighted 1981–2022 human means and 25th–75th percentile bands.
