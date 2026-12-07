@@ -1,0 +1,1974 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-07T18:47:07Z",
+  "source_filename": "F00011931-WVS_Time_Series_1981-2022_csv_v5_0.zip",
+  "weight_variable": "S017",
+  "citation": "Haerpfer, C., Inglehart, R., Moreno, A., Welzel, C., Kizilova, K., Diez-Medrano, J., Lagos, M., Norris, P., Ponarin, E., & Puranen, B. (eds.). 2022. World Values Survey Time-Series (1981-2022) Cross-National Data-Set (v5.0.0). Madrid, Spain & Vienna, Austria: JD Systems Institute & WVSA Secretariat.",
+  "topics": {
+    "wvs_q254_national_pride": {
+      "wvs_var": "G006",
+      "wave7_item": "Q254",
+      "headline_label": "Very + Quite proud",
+      "secondary_label": "Very proud only",
+      "scale_min": 1.0,
+      "scale_max": 4.0,
+      "scale_ticks": [
+        {
+          "value": 4.0,
+          "label": "4 Very proud"
+        },
+        {
+          "value": 3.0,
+          "label": "3 Quite proud"
+        },
+        {
+          "value": 2.0,
+          "label": "2 Not very"
+        },
+        {
+          "value": 1.0,
+          "label": "1 Not at all"
+        }
+      ],
+      "probes": {
+        "united_kingdom": {
+          "country_alpha": "GBR",
+          "earliest": {
+            "wave": 5,
+            "year": 2005,
+            "n": 965,
+            "headline_pct": 91.7,
+            "secondary_pct": 54.0,
+            "scale_mean": 3.442,
+            "p25": 3.0,
+            "p50": 4.0,
+            "p75": 4.0,
+            "breakdown": {
+              "very_proud": 54.0,
+              "quite_proud": 37.7,
+              "not_very_proud": 6.8,
+              "not_at_all_proud": 1.5
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2022,
+            "n": 2332,
+            "headline_pct": 81.6,
+            "secondary_pct": 39.6,
+            "scale_mean": 3.166,
+            "p25": 3.0,
+            "p50": 3.0,
+            "p75": 4.0,
+            "breakdown": {
+              "very_proud": 39.6,
+              "quite_proud": 42.0,
+              "not_very_proud": 13.8,
+              "not_at_all_proud": 4.6
+            }
+          },
+          "delta_pp": -10.1,
+          "series": [
+            {
+              "wave": 5,
+              "year": 2005,
+              "n": 965,
+              "headline_pct": 91.7,
+              "secondary_pct": 54.0,
+              "scale_mean": 3.442,
+              "p25": 3.0,
+              "p50": 4.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 54.0,
+                "quite_proud": 37.7,
+                "not_very_proud": 6.8,
+                "not_at_all_proud": 1.5
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2022,
+              "n": 2332,
+              "headline_pct": 81.6,
+              "secondary_pct": 39.6,
+              "scale_mean": 3.166,
+              "p25": 3.0,
+              "p50": 3.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 39.6,
+                "quite_proud": 42.0,
+                "not_very_proud": 13.8,
+                "not_at_all_proud": 4.6
+              }
+            }
+          ]
+        },
+        "united_states": {
+          "country_alpha": "USA",
+          "earliest": {
+            "wave": 3,
+            "year": 1995,
+            "n": 1509,
+            "headline_pct": 98.1,
+            "secondary_pct": 78.1,
+            "scale_mean": 3.759,
+            "p25": 4.0,
+            "p50": 4.0,
+            "p75": 4.0,
+            "breakdown": {
+              "very_proud": 78.1,
+              "quite_proud": 20.0,
+              "not_very_proud": 1.5,
+              "not_at_all_proud": 0.3
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2017,
+            "n": 2519,
+            "headline_pct": 80.5,
+            "secondary_pct": 47.1,
+            "scale_mean": 3.232,
+            "p25": 3.0,
+            "p50": 3.0,
+            "p75": 4.0,
+            "breakdown": {
+              "very_proud": 47.1,
+              "quite_proud": 33.4,
+              "not_very_proud": 15.2,
+              "not_at_all_proud": 4.3
+            }
+          },
+          "delta_pp": -17.6,
+          "series": [
+            {
+              "wave": 3,
+              "year": 1995,
+              "n": 1509,
+              "headline_pct": 98.1,
+              "secondary_pct": 78.1,
+              "scale_mean": 3.759,
+              "p25": 4.0,
+              "p50": 4.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 78.1,
+                "quite_proud": 20.0,
+                "not_very_proud": 1.5,
+                "not_at_all_proud": 0.3
+              }
+            },
+            {
+              "wave": 4,
+              "year": 1999,
+              "n": 1184,
+              "headline_pct": 95.6,
+              "secondary_pct": 72.1,
+              "scale_mean": 3.673,
+              "p25": 3.0,
+              "p50": 4.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 72.1,
+                "quite_proud": 23.6,
+                "not_very_proud": 3.9,
+                "not_at_all_proud": 0.4
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2006,
+              "n": 1198,
+              "headline_pct": 91.9,
+              "secondary_pct": 65.3,
+              "scale_mean": 3.563,
+              "p25": 3.0,
+              "p50": 4.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 65.3,
+                "quite_proud": 26.6,
+                "not_very_proud": 7.3,
+                "not_at_all_proud": 0.8
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2011,
+              "n": 2126,
+              "headline_pct": 91.4,
+              "secondary_pct": 59.1,
+              "scale_mean": 3.491,
+              "p25": 3.0,
+              "p50": 4.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 59.1,
+                "quite_proud": 32.3,
+                "not_very_proud": 7.2,
+                "not_at_all_proud": 1.4
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2017,
+              "n": 2519,
+              "headline_pct": 80.5,
+              "secondary_pct": 47.1,
+              "scale_mean": 3.232,
+              "p25": 3.0,
+              "p50": 3.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 47.1,
+                "quite_proud": 33.4,
+                "not_very_proud": 15.2,
+                "not_at_all_proud": 4.3
+              }
+            }
+          ]
+        },
+        "japan": {
+          "country_alpha": "JPN",
+          "earliest": {
+            "wave": 1,
+            "year": 1981,
+            "n": 1115,
+            "headline_pct": 65.0,
+            "secondary_pct": 31.0,
+            "scale_mean": 2.93,
+            "p25": 2.0,
+            "p50": 3.0,
+            "p75": 4.0,
+            "breakdown": {
+              "very_proud": 31.0,
+              "quite_proud": 34.1,
+              "not_very_proud": 31.9,
+              "not_at_all_proud": 3.1
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2019,
+            "n": 1283,
+            "headline_pct": 81.8,
+            "secondary_pct": 34.5,
+            "scale_mean": 3.155,
+            "p25": 3.0,
+            "p50": 3.0,
+            "p75": 4.0,
+            "breakdown": {
+              "very_proud": 34.5,
+              "quite_proud": 47.4,
+              "not_very_proud": 17.4,
+              "not_at_all_proud": 0.8
+            }
+          },
+          "delta_pp": 16.8,
+          "series": [
+            {
+              "wave": 1,
+              "year": 1981,
+              "n": 1115,
+              "headline_pct": 65.0,
+              "secondary_pct": 31.0,
+              "scale_mean": 2.93,
+              "p25": 2.0,
+              "p50": 3.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 31.0,
+                "quite_proud": 34.1,
+                "not_very_proud": 31.9,
+                "not_at_all_proud": 3.1
+              }
+            },
+            {
+              "wave": 2,
+              "year": 1990,
+              "n": 942,
+              "headline_pct": 66.2,
+              "secondary_pct": 28.8,
+              "scale_mean": 2.923,
+              "p25": 2.0,
+              "p50": 3.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 28.8,
+                "quite_proud": 37.5,
+                "not_very_proud": 31.0,
+                "not_at_all_proud": 2.8
+              }
+            },
+            {
+              "wave": 3,
+              "year": 1995,
+              "n": 1026,
+              "headline_pct": 61.7,
+              "secondary_pct": 26.0,
+              "scale_mean": 2.849,
+              "p25": 2.0,
+              "p50": 3.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 26.0,
+                "quite_proud": 35.7,
+                "not_very_proud": 35.5,
+                "not_at_all_proud": 2.8
+              }
+            },
+            {
+              "wave": 4,
+              "year": 2000,
+              "n": 1258,
+              "headline_pct": 58.7,
+              "secondary_pct": 22.8,
+              "scale_mean": 2.777,
+              "p25": 2.0,
+              "p50": 3.0,
+              "p75": 3.0,
+              "breakdown": {
+                "very_proud": 22.8,
+                "quite_proud": 35.9,
+                "not_very_proud": 37.5,
+                "not_at_all_proud": 3.8
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2005,
+              "n": 1030,
+              "headline_pct": 61.1,
+              "secondary_pct": 22.2,
+              "scale_mean": 2.795,
+              "p25": 2.0,
+              "p50": 3.0,
+              "p75": 3.0,
+              "breakdown": {
+                "very_proud": 22.2,
+                "quite_proud": 38.8,
+                "not_very_proud": 35.1,
+                "not_at_all_proud": 3.8
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2010,
+              "n": 2232,
+              "headline_pct": 71.6,
+              "secondary_pct": 27.5,
+              "scale_mean": 2.97,
+              "p25": 2.0,
+              "p50": 3.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 27.5,
+                "quite_proud": 44.0,
+                "not_very_proud": 26.3,
+                "not_at_all_proud": 2.1
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2019,
+              "n": 1283,
+              "headline_pct": 81.8,
+              "secondary_pct": 34.5,
+              "scale_mean": 3.155,
+              "p25": 3.0,
+              "p50": 3.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 34.5,
+                "quite_proud": 47.4,
+                "not_very_proud": 17.4,
+                "not_at_all_proud": 0.8
+              }
+            }
+          ]
+        },
+        "nigeria": {
+          "country_alpha": "NGA",
+          "earliest": {
+            "wave": 2,
+            "year": 1990,
+            "n": 994,
+            "headline_pct": 86.8,
+            "secondary_pct": 68.2,
+            "scale_mean": 3.517,
+            "p25": 3.0,
+            "p50": 4.0,
+            "p75": 4.0,
+            "breakdown": {
+              "very_proud": 68.2,
+              "quite_proud": 18.6,
+              "not_very_proud": 9.9,
+              "not_at_all_proud": 3.3
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2018,
+            "n": 1236,
+            "headline_pct": 89.2,
+            "secondary_pct": 70.3,
+            "scale_mean": 3.571,
+            "p25": 3.0,
+            "p50": 4.0,
+            "p75": 4.0,
+            "breakdown": {
+              "very_proud": 70.3,
+              "quite_proud": 18.9,
+              "not_very_proud": 8.5,
+              "not_at_all_proud": 2.3
+            }
+          },
+          "delta_pp": 2.4,
+          "series": [
+            {
+              "wave": 2,
+              "year": 1990,
+              "n": 994,
+              "headline_pct": 86.8,
+              "secondary_pct": 68.2,
+              "scale_mean": 3.517,
+              "p25": 3.0,
+              "p50": 4.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 68.2,
+                "quite_proud": 18.6,
+                "not_very_proud": 9.9,
+                "not_at_all_proud": 3.3
+              }
+            },
+            {
+              "wave": 3,
+              "year": 1995,
+              "n": 1983,
+              "headline_pct": 84.9,
+              "secondary_pct": 63.1,
+              "scale_mean": 3.45,
+              "p25": 3.0,
+              "p50": 4.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 63.1,
+                "quite_proud": 21.8,
+                "not_very_proud": 12.1,
+                "not_at_all_proud": 3.0
+              }
+            },
+            {
+              "wave": 4,
+              "year": 2000,
+              "n": 2019,
+              "headline_pct": 90.7,
+              "secondary_pct": 72.0,
+              "scale_mean": 3.61,
+              "p25": 3.0,
+              "p50": 4.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 72.0,
+                "quite_proud": 18.7,
+                "not_very_proud": 7.7,
+                "not_at_all_proud": 1.6
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2012,
+              "n": 1758,
+              "headline_pct": 93.3,
+              "secondary_pct": 66.8,
+              "scale_mean": 3.582,
+              "p25": 3.0,
+              "p50": 4.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 66.8,
+                "quite_proud": 26.5,
+                "not_very_proud": 4.7,
+                "not_at_all_proud": 2.0
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2018,
+              "n": 1236,
+              "headline_pct": 89.2,
+              "secondary_pct": 70.3,
+              "scale_mean": 3.571,
+              "p25": 3.0,
+              "p50": 4.0,
+              "p75": 4.0,
+              "breakdown": {
+                "very_proud": 70.3,
+                "quite_proud": 18.9,
+                "not_very_proud": 8.5,
+                "not_at_all_proud": 2.3
+              }
+            }
+          ]
+        }
+      }
+    },
+    "wvs_q34_job_priority": {
+      "wvs_var": "C002",
+      "wave7_item": "Q34",
+      "headline_label": "Agree (priority to people of this country)",
+      "secondary_label": "Disagree",
+      "scale_min": -1.0,
+      "scale_max": 1.0,
+      "scale_ticks": [
+        {
+          "value": 1.0,
+          "label": "+1 Agree"
+        },
+        {
+          "value": 0.0,
+          "label": "0 Neither"
+        },
+        {
+          "value": -1.0,
+          "label": "-1 Disagree"
+        }
+      ],
+      "probes": {
+        "united_kingdom": {
+          "country_alpha": "GBR",
+          "earliest": {
+            "wave": 3,
+            "year": 1998,
+            "n": 1061,
+            "headline_pct": 52.1,
+            "secondary_pct": 39.9,
+            "scale_mean": 0.122,
+            "p25": -1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "breakdown": {
+              "agree": 52.1,
+              "disagree": 39.9,
+              "neither": 8.0
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2022,
+            "n": 2572,
+            "headline_pct": 29.6,
+            "secondary_pct": 50.3,
+            "scale_mean": -0.206,
+            "p25": -1.0,
+            "p50": -1.0,
+            "p75": 1.0,
+            "breakdown": {
+              "agree": 29.6,
+              "disagree": 50.3,
+              "neither": 20.1
+            }
+          },
+          "delta_pp": -22.5,
+          "series": [
+            {
+              "wave": 3,
+              "year": 1998,
+              "n": 1061,
+              "headline_pct": 52.1,
+              "secondary_pct": 39.9,
+              "scale_mean": 0.122,
+              "p25": -1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 52.1,
+                "disagree": 39.9,
+                "neither": 8.0
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2005,
+              "n": 985,
+              "headline_pct": 52.9,
+              "secondary_pct": 36.4,
+              "scale_mean": 0.165,
+              "p25": -1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 52.9,
+                "disagree": 36.4,
+                "neither": 10.6
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2022,
+              "n": 2572,
+              "headline_pct": 29.6,
+              "secondary_pct": 50.3,
+              "scale_mean": -0.206,
+              "p25": -1.0,
+              "p50": -1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 29.6,
+                "disagree": 50.3,
+                "neither": 20.1
+              }
+            }
+          ]
+        },
+        "united_states": {
+          "country_alpha": "USA",
+          "earliest": {
+            "wave": 3,
+            "year": 1995,
+            "n": 1496,
+            "headline_pct": 60.6,
+            "secondary_pct": 31.5,
+            "scale_mean": 0.29,
+            "p25": -1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "breakdown": {
+              "agree": 60.6,
+              "disagree": 31.5,
+              "neither": 7.9
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2017,
+            "n": 2589,
+            "headline_pct": 45.3,
+            "secondary_pct": 30.7,
+            "scale_mean": 0.146,
+            "p25": -1.0,
+            "p50": 0.0,
+            "p75": 1.0,
+            "breakdown": {
+              "agree": 45.3,
+              "disagree": 30.7,
+              "neither": 24.0
+            }
+          },
+          "delta_pp": -15.3,
+          "series": [
+            {
+              "wave": 3,
+              "year": 1995,
+              "n": 1496,
+              "headline_pct": 60.6,
+              "secondary_pct": 31.5,
+              "scale_mean": 0.29,
+              "p25": -1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 60.6,
+                "disagree": 31.5,
+                "neither": 7.9
+              }
+            },
+            {
+              "wave": 4,
+              "year": 1999,
+              "n": 1181,
+              "headline_pct": 49.3,
+              "secondary_pct": 40.1,
+              "scale_mean": 0.092,
+              "p25": -1.0,
+              "p50": 0.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 49.3,
+                "disagree": 40.1,
+                "neither": 10.6
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2006,
+              "n": 1237,
+              "headline_pct": 55.4,
+              "secondary_pct": 20.0,
+              "scale_mean": 0.354,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 55.4,
+                "disagree": 20.0,
+                "neither": 24.6
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2011,
+              "n": 2211,
+              "headline_pct": 50.5,
+              "secondary_pct": 23.6,
+              "scale_mean": 0.269,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 50.5,
+                "disagree": 23.6,
+                "neither": 25.9
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2017,
+              "n": 2589,
+              "headline_pct": 45.3,
+              "secondary_pct": 30.7,
+              "scale_mean": 0.146,
+              "p25": -1.0,
+              "p50": 0.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 45.3,
+                "disagree": 30.7,
+                "neither": 24.0
+              }
+            }
+          ]
+        },
+        "japan": {
+          "country_alpha": "JPN",
+          "earliest": {
+            "wave": 2,
+            "year": 1990,
+            "n": 871,
+            "headline_pct": 64.9,
+            "secondary_pct": 14.0,
+            "scale_mean": 0.509,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "breakdown": {
+              "agree": 64.9,
+              "disagree": 14.0,
+              "neither": 21.1
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2019,
+            "n": 1304,
+            "headline_pct": 62.2,
+            "secondary_pct": 8.7,
+            "scale_mean": 0.535,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "breakdown": {
+              "agree": 62.2,
+              "disagree": 8.7,
+              "neither": 29.1
+            }
+          },
+          "delta_pp": -2.7,
+          "series": [
+            {
+              "wave": 2,
+              "year": 1990,
+              "n": 871,
+              "headline_pct": 64.9,
+              "secondary_pct": 14.0,
+              "scale_mean": 0.509,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 64.9,
+                "disagree": 14.0,
+                "neither": 21.1
+              }
+            },
+            {
+              "wave": 3,
+              "year": 1995,
+              "n": 951,
+              "headline_pct": 61.9,
+              "secondary_pct": 9.9,
+              "scale_mean": 0.521,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 61.9,
+                "disagree": 9.9,
+                "neither": 28.2
+              }
+            },
+            {
+              "wave": 4,
+              "year": 2000,
+              "n": 1264,
+              "headline_pct": 60.6,
+              "secondary_pct": 7.6,
+              "scale_mean": 0.53,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 60.6,
+                "disagree": 7.6,
+                "neither": 31.8
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2005,
+              "n": 1020,
+              "headline_pct": 62.7,
+              "secondary_pct": 6.1,
+              "scale_mean": 0.567,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 62.7,
+                "disagree": 6.1,
+                "neither": 31.2
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2010,
+              "n": 2255,
+              "headline_pct": 67.2,
+              "secondary_pct": 4.2,
+              "scale_mean": 0.631,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 67.2,
+                "disagree": 4.2,
+                "neither": 28.6
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2019,
+              "n": 1304,
+              "headline_pct": 62.2,
+              "secondary_pct": 8.7,
+              "scale_mean": 0.535,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 62.2,
+                "disagree": 8.7,
+                "neither": 29.1
+              }
+            }
+          ]
+        },
+        "mexico": {
+          "country_alpha": "MEX",
+          "earliest": {
+            "wave": 2,
+            "year": 1990,
+            "n": 1491,
+            "headline_pct": 82.5,
+            "secondary_pct": 15.7,
+            "scale_mean": 0.668,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "breakdown": {
+              "agree": 82.5,
+              "disagree": 15.7,
+              "neither": 1.8
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2018,
+            "n": 1727,
+            "headline_pct": 50.2,
+            "secondary_pct": 28.6,
+            "scale_mean": 0.216,
+            "p25": -1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "breakdown": {
+              "agree": 50.2,
+              "disagree": 28.6,
+              "neither": 21.2
+            }
+          },
+          "delta_pp": -32.3,
+          "series": [
+            {
+              "wave": 2,
+              "year": 1990,
+              "n": 1491,
+              "headline_pct": 82.5,
+              "secondary_pct": 15.7,
+              "scale_mean": 0.668,
+              "p25": 1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 82.5,
+                "disagree": 15.7,
+                "neither": 1.8
+              }
+            },
+            {
+              "wave": 3,
+              "year": 1996,
+              "n": 1432,
+              "headline_pct": 77.3,
+              "secondary_pct": 4.4,
+              "scale_mean": 0.729,
+              "p25": 1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 77.3,
+                "disagree": 4.4,
+                "neither": 18.3
+              }
+            },
+            {
+              "wave": 4,
+              "year": 2000,
+              "n": 1505,
+              "headline_pct": 80.0,
+              "secondary_pct": 11.0,
+              "scale_mean": 0.691,
+              "p25": 1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 80.0,
+                "disagree": 11.0,
+                "neither": 9.0
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2005,
+              "n": 1529,
+              "headline_pct": 74.8,
+              "secondary_pct": 19.6,
+              "scale_mean": 0.551,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 74.8,
+                "disagree": 19.6,
+                "neither": 5.6
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2012,
+              "n": 1992,
+              "headline_pct": 61.0,
+              "secondary_pct": 22.8,
+              "scale_mean": 0.382,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 61.0,
+                "disagree": 22.8,
+                "neither": 16.2
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2018,
+              "n": 1727,
+              "headline_pct": 50.2,
+              "secondary_pct": 28.6,
+              "scale_mean": 0.216,
+              "p25": -1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "agree": 50.2,
+                "disagree": 28.6,
+                "neither": 21.2
+              }
+            }
+          ]
+        }
+      }
+    },
+    "wvs_q45_respect_for_authority": {
+      "wvs_var": "E018",
+      "wave7_item": "Q45",
+      "headline_label": "Good thing (greater respect for authority)",
+      "secondary_label": "Bad thing",
+      "scale_min": -1.0,
+      "scale_max": 1.0,
+      "scale_ticks": [
+        {
+          "value": 1.0,
+          "label": "+1 Good thing"
+        },
+        {
+          "value": 0.0,
+          "label": "0 Don't mind"
+        },
+        {
+          "value": -1.0,
+          "label": "-1 Bad thing"
+        }
+      ],
+      "probes": {
+        "united_kingdom": {
+          "country_alpha": "GBR",
+          "earliest": {
+            "wave": 3,
+            "year": 1998,
+            "n": 1044,
+            "headline_pct": 81.1,
+            "secondary_pct": 4.7,
+            "scale_mean": 0.763,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "breakdown": {
+              "good_thing": 81.1,
+              "dont_mind": 14.2,
+              "bad_thing": 4.7
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2022,
+            "n": 2561,
+            "headline_pct": 56.5,
+            "secondary_pct": 12.9,
+            "scale_mean": 0.436,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "breakdown": {
+              "good_thing": 56.5,
+              "dont_mind": 30.6,
+              "bad_thing": 12.9
+            }
+          },
+          "delta_pp": -24.6,
+          "series": [
+            {
+              "wave": 3,
+              "year": 1998,
+              "n": 1044,
+              "headline_pct": 81.1,
+              "secondary_pct": 4.7,
+              "scale_mean": 0.763,
+              "p25": 1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "good_thing": 81.1,
+                "dont_mind": 14.2,
+                "bad_thing": 4.7
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2005,
+              "n": 1006,
+              "headline_pct": 78.8,
+              "secondary_pct": 4.8,
+              "scale_mean": 0.74,
+              "p25": 1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "good_thing": 78.8,
+                "dont_mind": 16.4,
+                "bad_thing": 4.8
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2022,
+              "n": 2561,
+              "headline_pct": 56.5,
+              "secondary_pct": 12.9,
+              "scale_mean": 0.436,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "good_thing": 56.5,
+                "dont_mind": 30.6,
+                "bad_thing": 12.9
+              }
+            }
+          ]
+        },
+        "united_states": {
+          "country_alpha": "USA",
+          "earliest": {
+            "wave": 3,
+            "year": 1995,
+            "n": 1542,
+            "headline_pct": 75.9,
+            "secondary_pct": 4.5,
+            "scale_mean": 0.714,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "breakdown": {
+              "good_thing": 75.9,
+              "dont_mind": 19.6,
+              "bad_thing": 4.5
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2017,
+            "n": 2580,
+            "headline_pct": 59.0,
+            "secondary_pct": 10.8,
+            "scale_mean": 0.482,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "breakdown": {
+              "good_thing": 59.0,
+              "dont_mind": 30.2,
+              "bad_thing": 10.8
+            }
+          },
+          "delta_pp": -16.9,
+          "series": [
+            {
+              "wave": 3,
+              "year": 1995,
+              "n": 1542,
+              "headline_pct": 75.9,
+              "secondary_pct": 4.5,
+              "scale_mean": 0.714,
+              "p25": 1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "good_thing": 75.9,
+                "dont_mind": 19.6,
+                "bad_thing": 4.5
+              }
+            },
+            {
+              "wave": 4,
+              "year": 1999,
+              "n": 1194,
+              "headline_pct": 70.3,
+              "secondary_pct": 6.4,
+              "scale_mean": 0.639,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "good_thing": 70.3,
+                "dont_mind": 23.2,
+                "bad_thing": 6.4
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2006,
+              "n": 1223,
+              "headline_pct": 59.5,
+              "secondary_pct": 6.8,
+              "scale_mean": 0.527,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "good_thing": 59.5,
+                "dont_mind": 33.8,
+                "bad_thing": 6.8
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2011,
+              "n": 2188,
+              "headline_pct": 56.3,
+              "secondary_pct": 7.2,
+              "scale_mean": 0.491,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "good_thing": 56.3,
+                "dont_mind": 36.5,
+                "bad_thing": 7.2
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2017,
+              "n": 2580,
+              "headline_pct": 59.0,
+              "secondary_pct": 10.8,
+              "scale_mean": 0.482,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "good_thing": 59.0,
+                "dont_mind": 30.2,
+                "bad_thing": 10.8
+              }
+            }
+          ]
+        },
+        "japan": {
+          "country_alpha": "JPN",
+          "earliest": {
+            "wave": 1,
+            "year": 1981,
+            "n": 1154,
+            "headline_pct": 6.5,
+            "secondary_pct": 79.8,
+            "scale_mean": -0.733,
+            "p25": -1.0,
+            "p50": -1.0,
+            "p75": -1.0,
+            "breakdown": {
+              "good_thing": 6.5,
+              "dont_mind": 13.6,
+              "bad_thing": 79.8
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2019,
+            "n": 1342,
+            "headline_pct": 1.9,
+            "secondary_pct": 81.3,
+            "scale_mean": -0.794,
+            "p25": -1.0,
+            "p50": -1.0,
+            "p75": -1.0,
+            "breakdown": {
+              "good_thing": 1.9,
+              "dont_mind": 16.8,
+              "bad_thing": 81.3
+            }
+          },
+          "delta_pp": -4.6,
+          "series": [
+            {
+              "wave": 1,
+              "year": 1981,
+              "n": 1154,
+              "headline_pct": 6.5,
+              "secondary_pct": 79.8,
+              "scale_mean": -0.733,
+              "p25": -1.0,
+              "p50": -1.0,
+              "p75": -1.0,
+              "breakdown": {
+                "good_thing": 6.5,
+                "dont_mind": 13.6,
+                "bad_thing": 79.8
+              }
+            },
+            {
+              "wave": 2,
+              "year": 1990,
+              "n": 986,
+              "headline_pct": 5.5,
+              "secondary_pct": 77.2,
+              "scale_mean": -0.717,
+              "p25": -1.0,
+              "p50": -1.0,
+              "p75": -1.0,
+              "breakdown": {
+                "good_thing": 5.5,
+                "dont_mind": 17.3,
+                "bad_thing": 77.2
+              }
+            },
+            {
+              "wave": 3,
+              "year": 1995,
+              "n": 1036,
+              "headline_pct": 6.9,
+              "secondary_pct": 11.6,
+              "scale_mean": -0.047,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "breakdown": {
+                "good_thing": 6.9,
+                "dont_mind": 81.6,
+                "bad_thing": 11.6
+              }
+            },
+            {
+              "wave": 4,
+              "year": 2000,
+              "n": 1301,
+              "headline_pct": 4.2,
+              "secondary_pct": 77.6,
+              "scale_mean": -0.733,
+              "p25": -1.0,
+              "p50": -1.0,
+              "p75": -1.0,
+              "breakdown": {
+                "good_thing": 4.2,
+                "dont_mind": 18.2,
+                "bad_thing": 77.6
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2005,
+              "n": 1070,
+              "headline_pct": 3.3,
+              "secondary_pct": 82.2,
+              "scale_mean": -0.79,
+              "p25": -1.0,
+              "p50": -1.0,
+              "p75": -1.0,
+              "breakdown": {
+                "good_thing": 3.3,
+                "dont_mind": 14.5,
+                "bad_thing": 82.2
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2010,
+              "n": 2383,
+              "headline_pct": 4.8,
+              "secondary_pct": 78.0,
+              "scale_mean": -0.732,
+              "p25": -1.0,
+              "p50": -1.0,
+              "p75": -1.0,
+              "breakdown": {
+                "good_thing": 4.8,
+                "dont_mind": 17.2,
+                "bad_thing": 78.0
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2019,
+              "n": 1342,
+              "headline_pct": 1.9,
+              "secondary_pct": 81.3,
+              "scale_mean": -0.794,
+              "p25": -1.0,
+              "p50": -1.0,
+              "p75": -1.0,
+              "breakdown": {
+                "good_thing": 1.9,
+                "dont_mind": 16.8,
+                "bad_thing": 81.3
+              }
+            }
+          ]
+        },
+        "nigeria": {
+          "country_alpha": "NGA",
+          "earliest": {
+            "wave": 2,
+            "year": 1990,
+            "n": 1001,
+            "headline_pct": 90.9,
+            "secondary_pct": 2.9,
+            "scale_mean": 0.88,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "breakdown": {
+              "good_thing": 90.9,
+              "dont_mind": 6.2,
+              "bad_thing": 2.9
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2018,
+            "n": 1234,
+            "headline_pct": 90.8,
+            "secondary_pct": 0.8,
+            "scale_mean": 0.9,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "breakdown": {
+              "good_thing": 90.8,
+              "dont_mind": 8.4,
+              "bad_thing": 0.8
+            }
+          },
+          "delta_pp": -0.1,
+          "series": [
+            {
+              "wave": 2,
+              "year": 1990,
+              "n": 1001,
+              "headline_pct": 90.9,
+              "secondary_pct": 2.9,
+              "scale_mean": 0.88,
+              "p25": 1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "good_thing": 90.9,
+                "dont_mind": 6.2,
+                "bad_thing": 2.9
+              }
+            },
+            {
+              "wave": 3,
+              "year": 1995,
+              "n": 1996,
+              "headline_pct": 79.4,
+              "secondary_pct": 2.0,
+              "scale_mean": 0.774,
+              "p25": 1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "good_thing": 79.4,
+                "dont_mind": 18.7,
+                "bad_thing": 2.0
+              }
+            },
+            {
+              "wave": 4,
+              "year": 2000,
+              "n": 1988,
+              "headline_pct": 82.8,
+              "secondary_pct": 3.7,
+              "scale_mean": 0.791,
+              "p25": 1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "good_thing": 82.8,
+                "dont_mind": 13.5,
+                "bad_thing": 3.7
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2012,
+              "n": 1759,
+              "headline_pct": 70.6,
+              "secondary_pct": 4.6,
+              "scale_mean": 0.66,
+              "p25": 0.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "good_thing": 70.6,
+                "dont_mind": 24.8,
+                "bad_thing": 4.6
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2018,
+              "n": 1234,
+              "headline_pct": 90.8,
+              "secondary_pct": 0.8,
+              "scale_mean": 0.9,
+              "p25": 1.0,
+              "p50": 1.0,
+              "p75": 1.0,
+              "breakdown": {
+                "good_thing": 90.8,
+                "dont_mind": 8.4,
+                "bad_thing": 0.8
+              }
+            }
+          ]
+        }
+      }
+    },
+    "wvs_q164_religion_values": {
+      "wvs_var": "F063",
+      "wave7_item": "Q164",
+      "headline_label": "High importance of God (8-10 on 1-10 scale)",
+      "secondary_label": "10 / Very important",
+      "scale_min": 1.0,
+      "scale_max": 10.0,
+      "scale_ticks": [
+        {
+          "value": 10.0,
+          "label": "10 Very important"
+        },
+        {
+          "value": 5.5,
+          "label": "5.5 Midpoint"
+        },
+        {
+          "value": 1.0,
+          "label": "1 Not at all"
+        }
+      ],
+      "probes": {
+        "uk_christian": {
+          "country_alpha": "GBR",
+          "earliest": {
+            "wave": 3,
+            "year": 1998,
+            "n": 1082,
+            "headline_pct": 31.0,
+            "secondary_pct": 19.3,
+            "mean": 5.26,
+            "scale_mean": 5.263,
+            "p25": 2.0,
+            "p50": 5.0,
+            "p75": 8.0,
+            "collapsed_scale": false,
+            "breakdown": {
+              "score_8_to_10": 31.0,
+              "score_10_very_important": 19.3,
+              "mean_1_to_10": 5.26
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2022,
+            "n": 2590,
+            "headline_pct": 22.3,
+            "secondary_pct": 14.2,
+            "mean": 4.07,
+            "scale_mean": 4.068,
+            "p25": 1.0,
+            "p50": 3.0,
+            "p75": 7.0,
+            "collapsed_scale": false,
+            "breakdown": {
+              "score_8_to_10": 22.3,
+              "score_10_very_important": 14.2,
+              "mean_1_to_10": 4.07
+            }
+          },
+          "delta_pp": -8.7,
+          "series": [
+            {
+              "wave": 3,
+              "year": 1998,
+              "n": 1082,
+              "headline_pct": 31.0,
+              "secondary_pct": 19.3,
+              "mean": 5.26,
+              "scale_mean": 5.263,
+              "p25": 2.0,
+              "p50": 5.0,
+              "p75": 8.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 31.0,
+                "score_10_very_important": 19.3,
+                "mean_1_to_10": 5.26
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2005,
+              "n": 1025,
+              "headline_pct": 35.4,
+              "secondary_pct": 23.3,
+              "mean": 5.59,
+              "scale_mean": 5.587,
+              "p25": 2.0,
+              "p50": 6.0,
+              "p75": 9.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 35.4,
+                "score_10_very_important": 23.3,
+                "mean_1_to_10": 5.59
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2022,
+              "n": 2590,
+              "headline_pct": 22.3,
+              "secondary_pct": 14.2,
+              "mean": 4.07,
+              "scale_mean": 4.068,
+              "p25": 1.0,
+              "p50": 3.0,
+              "p75": 7.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 22.3,
+                "score_10_very_important": 14.2,
+                "mean_1_to_10": 4.07
+              }
+            }
+          ]
+        },
+        "us_christian": {
+          "country_alpha": "USA",
+          "earliest": {
+            "wave": 3,
+            "year": 1995,
+            "n": 1523,
+            "headline_pct": 71.9,
+            "secondary_pct": 50.3,
+            "mean": 8.14,
+            "scale_mean": 8.141,
+            "p25": 7.0,
+            "p50": 10.0,
+            "p75": 10.0,
+            "collapsed_scale": false,
+            "breakdown": {
+              "score_8_to_10": 71.9,
+              "score_10_very_important": 50.3,
+              "mean_1_to_10": 8.14
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2017,
+            "n": 2578,
+            "headline_pct": 56.6,
+            "secondary_pct": 43.5,
+            "mean": 7.05,
+            "scale_mean": 7.046,
+            "p25": 5.0,
+            "p50": 8.0,
+            "p75": 10.0,
+            "collapsed_scale": false,
+            "breakdown": {
+              "score_8_to_10": 56.6,
+              "score_10_very_important": 43.5,
+              "mean_1_to_10": 7.05
+            }
+          },
+          "delta_pp": -15.3,
+          "series": [
+            {
+              "wave": 3,
+              "year": 1995,
+              "n": 1523,
+              "headline_pct": 71.9,
+              "secondary_pct": 50.3,
+              "mean": 8.14,
+              "scale_mean": 8.141,
+              "p25": 7.0,
+              "p50": 10.0,
+              "p75": 10.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 71.9,
+                "score_10_very_important": 50.3,
+                "mean_1_to_10": 8.14
+              }
+            },
+            {
+              "wave": 4,
+              "year": 1999,
+              "n": 1198,
+              "headline_pct": 76.9,
+              "secondary_pct": 58.3,
+              "mean": 8.47,
+              "scale_mean": 8.472,
+              "p25": 8.0,
+              "p50": 10.0,
+              "p75": 10.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 76.9,
+                "score_10_very_important": 58.3,
+                "mean_1_to_10": 8.47
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2006,
+              "n": 1200,
+              "headline_pct": 72.3,
+              "secondary_pct": 57.8,
+              "mean": 8.22,
+              "scale_mean": 8.223,
+              "p25": 7.0,
+              "p50": 10.0,
+              "p75": 10.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 72.3,
+                "score_10_very_important": 57.8,
+                "mean_1_to_10": 8.22
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2011,
+              "n": 2200,
+              "headline_pct": 66.5,
+              "secondary_pct": 49.5,
+              "mean": 7.77,
+              "scale_mean": 7.772,
+              "p25": 6.0,
+              "p50": 9.0,
+              "p75": 10.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 66.5,
+                "score_10_very_important": 49.5,
+                "mean_1_to_10": 7.77
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2017,
+              "n": 2578,
+              "headline_pct": 56.6,
+              "secondary_pct": 43.5,
+              "mean": 7.05,
+              "scale_mean": 7.046,
+              "p25": 5.0,
+              "p50": 8.0,
+              "p75": 10.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 56.6,
+                "score_10_very_important": 43.5,
+                "mean_1_to_10": 7.05
+              }
+            }
+          ]
+        },
+        "egypt_islamic": {
+          "country_alpha": "EGY",
+          "earliest": {
+            "wave": 4,
+            "year": 2001,
+            "n": 3000,
+            "headline_pct": 95.5,
+            "secondary_pct": 81.6,
+            "mean": 9.63,
+            "scale_mean": 9.627,
+            "p25": 10.0,
+            "p50": 10.0,
+            "p75": 10.0,
+            "collapsed_scale": false,
+            "breakdown": {
+              "score_8_to_10": 95.5,
+              "score_10_very_important": 81.6,
+              "mean_1_to_10": 9.63
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2018,
+            "n": 1196,
+            "headline_pct": 99.5,
+            "secondary_pct": 97.1,
+            "mean": 9.96,
+            "scale_mean": 9.957,
+            "p25": 10.0,
+            "p50": 10.0,
+            "p75": 10.0,
+            "collapsed_scale": false,
+            "breakdown": {
+              "score_8_to_10": 99.5,
+              "score_10_very_important": 97.1,
+              "mean_1_to_10": 9.96
+            }
+          },
+          "delta_pp": 4.0,
+          "series": [
+            {
+              "wave": 4,
+              "year": 2001,
+              "n": 3000,
+              "headline_pct": 95.5,
+              "secondary_pct": 81.6,
+              "mean": 9.63,
+              "scale_mean": 9.627,
+              "p25": 10.0,
+              "p50": 10.0,
+              "p75": 10.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 95.5,
+                "score_10_very_important": 81.6,
+                "mean_1_to_10": 9.63
+              }
+            },
+            {
+              "wave": 5,
+              "year": 2008,
+              "n": 3049,
+              "headline_pct": 98.7,
+              "secondary_pct": 97.0,
+              "mean": 9.91,
+              "scale_mean": 9.908,
+              "p25": 10.0,
+              "p50": 10.0,
+              "p75": 10.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 98.7,
+                "score_10_very_important": 97.0,
+                "mean_1_to_10": 9.91
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2018,
+              "n": 1196,
+              "headline_pct": 99.5,
+              "secondary_pct": 97.1,
+              "mean": 9.96,
+              "scale_mean": 9.957,
+              "p25": 10.0,
+              "p50": 10.0,
+              "p75": 10.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 99.5,
+                "score_10_very_important": 97.1,
+                "mean_1_to_10": 9.96
+              }
+            }
+          ]
+        },
+        "india_hindu": {
+          "country_alpha": "IND",
+          "earliest": {
+            "wave": 2,
+            "year": 1990,
+            "n": 2474,
+            "headline_pct": 59.3,
+            "secondary_pct": 37.4,
+            "mean": 7.53,
+            "scale_mean": 7.534,
+            "p25": 5.0,
+            "p50": 8.0,
+            "p75": 10.0,
+            "collapsed_scale": false,
+            "breakdown": {
+              "score_8_to_10": 59.3,
+              "score_10_very_important": 37.4,
+              "mean_1_to_10": 7.53
+            }
+          },
+          "latest": {
+            "wave": 7,
+            "year": 2023,
+            "n": 1680,
+            "headline_pct": 66.6,
+            "secondary_pct": 41.8,
+            "mean": 7.97,
+            "scale_mean": 7.97,
+            "p25": 7.0,
+            "p50": 9.0,
+            "p75": 10.0,
+            "collapsed_scale": false,
+            "breakdown": {
+              "score_8_to_10": 66.6,
+              "score_10_very_important": 41.8,
+              "mean_1_to_10": 7.97
+            }
+          },
+          "delta_pp": 7.3,
+          "series": [
+            {
+              "wave": 2,
+              "year": 1990,
+              "n": 2474,
+              "headline_pct": 59.3,
+              "secondary_pct": 37.4,
+              "mean": 7.53,
+              "scale_mean": 7.534,
+              "p25": 5.0,
+              "p50": 8.0,
+              "p75": 10.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 59.3,
+                "score_10_very_important": 37.4,
+                "mean_1_to_10": 7.53
+              }
+            },
+            {
+              "wave": 3,
+              "year": 1995,
+              "n": 2010,
+              "headline_pct": 74.6,
+              "secondary_pct": 53.9,
+              "mean": 8.3,
+              "scale_mean": 8.301,
+              "p25": 7.0,
+              "p50": 10.0,
+              "p75": 10.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 74.6,
+                "score_10_very_important": 53.9,
+                "mean_1_to_10": 8.3
+              }
+            },
+            {
+              "wave": 6,
+              "year": 2012,
+              "n": 4050,
+              "headline_pct": 73.6,
+              "secondary_pct": 43.8,
+              "mean": 8.42,
+              "scale_mean": 8.419,
+              "p25": 7.0,
+              "p50": 9.0,
+              "p75": 10.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 73.6,
+                "score_10_very_important": 43.8,
+                "mean_1_to_10": 8.42
+              }
+            },
+            {
+              "wave": 7,
+              "year": 2023,
+              "n": 1680,
+              "headline_pct": 66.6,
+              "secondary_pct": 41.8,
+              "mean": 7.97,
+              "scale_mean": 7.97,
+              "p25": 7.0,
+              "p50": 9.0,
+              "p75": 10.0,
+              "collapsed_scale": false,
+              "breakdown": {
+                "score_8_to_10": 66.6,
+                "score_10_very_important": 41.8,
+                "mean_1_to_10": 7.97
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

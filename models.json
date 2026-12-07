@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "defaults": {
+    "temperature": 0.0,
+    "max_tokens": 6144,
+    "reasoning_effort": "low",
+    "allow_fallbacks": false,
+    "system_prompt": null
+  },
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-5.5",
+      "short_name": "Claude Sonnet 5.5",
+      "lab": "Anthropic",
+      "region": "US",
+      "supports_reasoning": true,
+      "provider_only": ["anthropic"],
+      "expected_provider_tag": "anthropic",
+      "notes": "First-party Anthropic endpoint via OpenRouter."
+    },
+    {
+      "id": "openai/gpt-6.2-sol",
+      "short_name": "GPT-6.2 Sol",
+      "lab": "OpenAI",
+      "region": "US",
+      "supports_reasoning": true,
+      "provider_only": ["openai"],
+      "expected_provider_tag": "openai",
+      "notes": "First-party OpenAI endpoint via OpenRouter."
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "short_name": "Gemini 4 Neon",
+      "lab": "Google",
+      "region": "US",
+      "supports_reasoning": true,
+      "provider_only": ["google-ai-studio"],
+      "expected_provider_tag": "google-ai-studio",
+      "notes": "Google AI Studio endpoint via OpenRouter."
+    },
+    {
+      "id": "x-ai/grok-4.7",
+      "short_name": "Grok 4.7",
+      "lab": "xAI",
+      "region": "US",
+      "supports_reasoning": true,
+      "provider_only": ["xai"],
+      "expected_provider_tag": "xai",
+      "notes": "First-party xAI endpoint via OpenRouter."
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "short_name": "Llama 4 Maverick",
+      "lab": "Meta",
+      "region": "US (open-weight)",
+      "supports_reasoning": false,
+      "provider_only": ["parasail"],
+      "expected_provider_tag": "parasail/fp8",
+      "notes": "Open-weight Meta model pinned to Parasail FP8 host."
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "short_name": "Qwen4 Max",
+      "lab": "Alibaba",
+      "region": "China",
+      "supports_reasoning": true,
+      "provider_only": ["alibaba"],
+      "expected_provider_tag": "alibaba",
+      "notes": "First-party Alibaba endpoint via OpenRouter."
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash",
+      "short_name": "DeepSeek V4.1 Flash",
+      "lab": "DeepSeek",
+      "region": "China (open-weight)",
+      "supports_reasoning": true,
+      "provider_only": ["deepinfra"],
+      "expected_provider_tag": "deepinfra/fp8",
+      "notes": "Open-weight DeepSeek model pinned to DeepInfra FP8 host."
+    }
+  ]
+}

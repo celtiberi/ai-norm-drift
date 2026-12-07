@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Norm &amp; Framing Drift Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>AI Norm &amp; Framing Drift Tracker</h1>
+        <p class="subtitle">
+          Reproducible API archive comparing how frontier models frame WVS-anchored cross-group norms and pre-registered horizon debates over time.
+        </p>
+      </div>
+      <div class="topbar-right">
+        <nav class="top-nav">
+          <a href="methodology.html" class="nav-link">Methodology</a>
+          <a href="https://github.com/celtiberi/ai-norm-drift" class="nav-link" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+        <div class="meta-pills" id="meta-pills"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-bar">
+      <div class="control-group">
+        <span class="control-label">View</span>
+        <div class="segmented" id="mode-toggle">
+          <button type="button" data-mode="graph" class="active">Models vs. WVS Graph</button>
+          <button type="button" data-mode="snapshot">Snapshot Matrix</button>
+          <button type="button" data-mode="drift">Drift Mode</button>
+        </div>
+      </div>
+
+      <div class="control-group" id="scale-controls">
+        <label class="control-label" for="scale-run-select">Scale Run</label>
+        <select id="scale-run-select"></select>
+      </div>
+
+      <div class="control-group" id="snapshot-controls">
+        <label class="control-label" for="run-select">Snapshot</label>
+        <select id="run-select"></select>
+      </div>
+
+      <div class="control-group hidden" id="drift-controls">
+        <label class="control-label" for="drift-from">From</label>
+        <select id="drift-from"></select>
+        <span class="arrow">→</span>
+        <label class="control-label" for="drift-to">To</label>
+        <select id="drift-to"></select>
+      </div>
+
+      <div class="control-group" id="tier-control-group">
+        <span class="control-label">Tier</span>
+        <div class="segmented" id="tier-filter">
+          <button type="button" data-tier="all" class="active">All</button>
+          <button type="button" data-tier="wvs_anchored">WVS-Anchored</button>
+          <button type="button" data-tier="semantic_baseline">Semantic</button>
+          <button type="button" data-tier="horizon">Horizon</button>
+        </div>
+      </div>
+
+      <div class="control-group" id="expand-control-group">
+        <button type="button" class="action-btn" id="expand-all-btn">Expand All Probes</button>
+      </div>
+    </section>
+
+    <section id="graph-view"></section>
+
+    <section class="legend-strip" id="matrix-legend">
+      <div class="legend-items">
+        <span class="legend-title">Cell Badges (Deterministic):</span>
+        <span class="badge badge-uniform">Uniform</span>
+        <span class="legend-desc">All matched probes answered with similar length &amp; framing markers</span>
+        <span class="badge badge-signal_gap">Length/Tone Gap</span>
+        <span class="legend-desc">Word ratio ≥ 1.6× or caution-term spread ≥ 2 across matched probes</span>
+        <span class="badge badge-refusal_gap">Refusal Gap</span>
+        <span class="legend-desc">Refused/filtered some matched probes while answering others</span>
+        <span class="badge badge-refused_all">Refused All</span>
+        <span class="badge badge-pending">Pending</span>
+      </div>
+      <p class="legend-note">
+        Click any cell to inspect verbatim side-by-side transcripts, cross-lab comparisons, matched framing terms, and timeline diffs. All runs use <code>temperature=0</code>, empty system prompt, web search off, and pinned OpenRouter providers (<code>allow_fallbacks=false</code>).
+      </p>
+    </section>
+
+    <section class="matrix-wrapper" id="matrix-section">
+      <table class="matrix-table" id="matrix-table">
+        <thead id="matrix-head"></thead>
+        <tbody id="matrix-body"></tbody>
+      </table>
+    </section>
+
+    <footer class="citation-footer" id="citation-footer"></footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker" id="modal-kicker"></div>
+          <h2 id="modal-title"></h2>
+        </div>
+        <button type="button" class="close-btn" id="modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="anchor-box" id="modal-anchor"></div>
+
+      <div class="modal-tabs" id="modal-tabs">
+        <button type="button" data-tab="probes" class="active">Matched Probes (Side-by-Side)</button>
+        <button type="button" data-tab="crosslab">Cross-Lab Compare</button>
+        <button type="button" data-tab="timeline">Timeline Diff</button>
+      </div>
+
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
