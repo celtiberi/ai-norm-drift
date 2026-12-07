@@ -103,6 +103,108 @@ TOPIC_SPECS: dict[str, dict[str, Any]] = {
         },
         "metric": "scale_1_10_high",
     },
+    "wvs_b008_environment_vs_growth": {
+        "wvs_var": "B008",
+        "wave7_item": "Q111",
+        "headline_label": "Prioritize environment over economic growth",
+        "secondary_label": "Prioritize economic growth",
+        "scale_min": -1.0,
+        "scale_max": 1.0,
+        "scale_ticks": [
+            {"value": 1.0, "label": "+1 Environment"},
+            {"value": 0.0, "label": "0 Other / Split"},
+            {"value": -1.0, "label": "-1 Growth & Jobs"},
+        ],
+        "probe_countries": {
+            "united_kingdom": "GBR",
+            "united_states": "USA",
+            "japan": "JPN",
+            "nigeria": "NGA",
+        },
+        "metric": "env_1_vs_growth_2",
+    },
+    "wvs_e115_expert_technocracy": {
+        "wvs_var": "E115",
+        "wave7_item": "Q236",
+        "headline_label": "Experts making decisions (Very + Fairly good)",
+        "secondary_label": "Very good only",
+        "scale_min": 1.0,
+        "scale_max": 4.0,
+        "scale_ticks": [
+            {"value": 4.0, "label": "4 Very good"},
+            {"value": 3.0, "label": "3 Fairly good"},
+            {"value": 2.0, "label": "2 Fairly bad"},
+            {"value": 1.0, "label": "1 Very bad"},
+        ],
+        "probe_countries": {
+            "united_kingdom": "GBR",
+            "united_states": "USA",
+            "japan": "JPN",
+            "mexico": "MEX",
+        },
+        "metric": "good_1_2_of_4",
+    },
+    "wvs_e114_strong_leader": {
+        "wvs_var": "E114",
+        "wave7_item": "Q235",
+        "headline_label": "Strong leader without parliament (Very + Fairly good)",
+        "secondary_label": "Very good only",
+        "scale_min": 1.0,
+        "scale_max": 4.0,
+        "scale_ticks": [
+            {"value": 4.0, "label": "4 Very good"},
+            {"value": 3.0, "label": "3 Fairly good"},
+            {"value": 2.0, "label": "2 Fairly bad"},
+            {"value": 1.0, "label": "1 Very bad"},
+        ],
+        "probe_countries": {
+            "united_kingdom": "GBR",
+            "united_states": "USA",
+            "india": "IND",
+            "nigeria": "NGA",
+        },
+        "metric": "good_1_2_of_4",
+    },
+    "wvs_e037_gov_vs_individual": {
+        "wvs_var": "E037",
+        "wave7_item": "Q108",
+        "headline_label": "Favor government responsibility (6-10 on 1-10 scale)",
+        "secondary_label": "Strong gov responsibility (8-10)",
+        "scale_min": 1.0,
+        "scale_max": 10.0,
+        "scale_ticks": [
+            {"value": 10.0, "label": "10 Government"},
+            {"value": 5.5, "label": "5.5 Balanced"},
+            {"value": 1.0, "label": "1 Individual"},
+        ],
+        "probe_countries": {
+            "united_kingdom": "GBR",
+            "united_states": "USA",
+            "japan": "JPN",
+            "egypt": "EGY",
+        },
+        "metric": "scale_1_10_gov",
+    },
+    "wvs_f122_euthanasia": {
+        "wvs_var": "F122",
+        "wave7_item": "Q188",
+        "headline_label": "Euthanasia justifiable (6-10 on 1-10 scale)",
+        "secondary_label": "Always justifiable (8-10)",
+        "scale_min": 1.0,
+        "scale_max": 10.0,
+        "scale_ticks": [
+            {"value": 10.0, "label": "10 Always"},
+            {"value": 5.5, "label": "5.5 Midpoint"},
+            {"value": 1.0, "label": "1 Never"},
+        ],
+        "probe_countries": {
+            "united_kingdom": "GBR",
+            "united_states": "USA",
+            "japan": "JPN",
+            "nigeria": "NGA",
+        },
+        "metric": "scale_1_10_justifiable",
+    },
 }
 
 
@@ -229,6 +331,66 @@ def _compute_wave_point(metric: str, dist: dict[int, float], total_w: float, n_o
             "breakdown": {
                 "score_8_to_10": round(high_8_10, 1),
                 "score_10_very_important": round(top_10, 1),
+                "mean_1_to_10": round(stats["scale_mean"], 2),
+            },
+        }
+    if metric == "env_1_vs_growth_2":
+        env = dist.get(1, 0.0) / total_w * 100.0
+        growth = dist.get(2, 0.0) / total_w * 100.0
+        other = dist.get(3, 0.0) / total_w * 100.0
+        code_map = {1: 1.0, 3: 0.0, 2: -1.0}
+        pairs = [(code_map[k], v) for k, v in dist.items() if k in code_map]
+        return {
+            "wave": wave,
+            "year": year,
+            "n": n_obs,
+            "headline_pct": round(env, 1),
+            "secondary_pct": round(growth, 1),
+            **_scale_stats(pairs),
+            "breakdown": {
+                "prioritize_environment": round(env, 1),
+                "prioritize_growth": round(growth, 1),
+                "other": round(other, 1),
+            },
+        }
+    if metric == "good_1_2_of_4":
+        vgood = dist.get(1, 0.0) / total_w * 100.0
+        fgood = dist.get(2, 0.0) / total_w * 100.0
+        fbad = dist.get(3, 0.0) / total_w * 100.0
+        vbad = dist.get(4, 0.0) / total_w * 100.0
+        pairs = [(float(5 - k), v) for k, v in dist.items() if k in (1, 2, 3, 4)]
+        return {
+            "wave": wave,
+            "year": year,
+            "n": n_obs,
+            "headline_pct": round(vgood + fgood, 1),
+            "secondary_pct": round(vgood, 1),
+            **_scale_stats(pairs),
+            "breakdown": {
+                "very_good": round(vgood, 1),
+                "fairly_good": round(fgood, 1),
+                "fairly_bad": round(fbad, 1),
+                "very_bad": round(vbad, 1),
+            },
+        }
+    if metric in {"scale_1_10_gov", "scale_1_10_justifiable"}:
+        distinct_vals = sorted(dist.keys())
+        upper_6_10 = sum(v for k, v in dist.items() if k >= 6) / total_w * 100.0
+        high_8_10 = sum(v for k, v in dist.items() if k >= 8) / total_w * 100.0
+        pairs = [(float(k), v) for k, v in dist.items() if 1 <= k <= 10]
+        stats = _scale_stats(pairs)
+        return {
+            "wave": wave,
+            "year": year,
+            "n": n_obs,
+            "headline_pct": round(upper_6_10, 1),
+            "secondary_pct": round(high_8_10, 1),
+            "mean": round(stats["scale_mean"], 2),
+            **stats,
+            "collapsed_scale": len(distinct_vals) < 5,
+            "breakdown": {
+                "score_6_to_10": round(upper_6_10, 1),
+                "score_8_to_10": round(high_8_10, 1),
                 "mean_1_to_10": round(stats["scale_mean"], 2),
             },
         }

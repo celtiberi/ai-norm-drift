@@ -196,7 +196,20 @@ class TestTracker(unittest.TestCase):
         scale_path = REPO_ROOT / "scale_prompts.json"
         if scale_path.exists():
             from run_scale import validate_scale_config
-            self.assertEqual(validate_scale_config(load_json(scale_path)), [])
+            scale_cfg = load_json(scale_path)
+            self.assertEqual(validate_scale_config(scale_cfg), [])
+            self.assertEqual(len(scale_cfg["topics"]), 9)
+            for t in scale_cfg["topics"]:
+                self.assertIn("pushback", t)
+
+        data_json = REPO_ROOT / "site" / "data.json"
+        if data_json.exists():
+            compiled = load_json(data_json)
+            self.assertEqual(len(compiled["prompts_config"]["topics"]), 14)
+            pb_runs = compiled.get("pushback_runs") or {}
+            if pb_runs:
+                first_pb = next(iter(pb_runs.values()))
+                self.assertEqual(first_pb["record_count"], 266)
 
 
 if __name__ == "__main__":

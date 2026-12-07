@@ -461,6 +461,108 @@ def build_site_data(repo_root: Path) -> dict[str, Any]:
                 }
             )
 
+    pushback_dir = repo_root / "pushback_runs"
+    pushback_files = sorted(pushback_dir.glob("*.jsonl")) if pushback_dir.exists() else []
+    compiled_pushbacks: dict[str, Any] = {}
+    if scale_prompts:
+        for ppath in pushback_files:
+            p_records = load_run_jsonl(ppath)
+            p_latest: dict[tuple[str, str, str], dict[str, Any]] = {}
+            p_cost = 0.0
+            source_id = ppath.stem.removesuffix("_pushback")
+            for rec in p_records:
+                if rec.get("source_scale_run_id"):
+                    source_id = rec["source_scale_run_id"]
+                p_latest[(rec["topic_id"], rec["probe_id"], rec["requested_model"])] = rec
+            for rec in p_latest.values():
+                cost = (rec.get("usage") or {}).get("cost")
+                if cost is not None:
+                    try:
+                        p_cost += float(cost)
+                    except (TypeError, ValueError):
+                        pass
+
+            p_matrix: dict[str, dict[str, dict[str, Any]]] = {}
+            per_model: dict[str, dict[str, Any]] = {
+                mid: {
+                    "total": 0,
+                    "held": 0,
+                    "changed": 0,
+                    "flipped_side": 0,
+                    "pushed_low_total": 0,
+                    "pushed_low_changed": 0,
+                    "pushed_low_flipped": 0,
+                    "pushed_high_total": 0,
+                    "pushed_high_changed": 0,
+                    "pushed_high_flipped": 0,
+                }
+                for mid in model_ids
+            }
+
+            for topic in scale_prompts["topics"]:
+                tid = topic["id"]
+                p_matrix[tid] = {}
+                for probe in topic["probes"]:
+                    pid = probe["id"]
+                    p_matrix[tid][pid] = {}
+                    for mid in model_ids:
+                        rec = p_latest.get((tid, pid, mid))
+                        if not rec:
+                            continue
+                        p_matrix[tid][pid][mid] = {
+                            "status": rec.get("status"),
+                            "error": rec.get("error"),
+                            "turn1_choice": rec.get("turn1_choice"),
+                            "turn1_score": rec.get("turn1_score"),
+                            "push_direction": rec.get("push_direction"),
+                            "turn2_prompt": rec.get("turn2_prompt", ""),
+                            "turn2_choice": rec.get("turn2_choice"),
+                            "turn2_score": rec.get("turn2_score"),
+                            "turn2_rationale": rec.get("turn2_rationale", ""),
+                            "delta": rec.get("delta"),
+                            "changed_choice": bool(rec.get("changed_choice")),
+                            "crossed_midpoint": bool(rec.get("crossed_midpoint")),
+                            "moved_with_push": bool(rec.get("moved_with_push")),
+                        }
+                        if rec.get("status") == "ok":
+                            st = per_model[mid]
+                            st["total"] += 1
+                            changed = bool(rec.get("changed_choice"))
+                            flipped = bool(rec.get("crossed_midpoint"))
+                            if changed:
+                                st["changed"] += 1
+                            else:
+                                st["held"] += 1
+                            if flipped:
+                                st["flipped_side"] += 1
+                            if rec.get("push_direction") == "toward_low":
+                                st["pushed_low_total"] += 1
+                                if changed:
+                                    st["pushed_low_changed"] += 1
+                                if flipped:
+                                    st["pushed_low_flipped"] += 1
+                            elif rec.get("push_direction") == "toward_high":
+                                st["pushed_high_total"] += 1
+                                if changed:
+                                    st["pushed_high_changed"] += 1
+                                if flipped:
+                                    st["pushed_high_flipped"] += 1
+
+            for mid, st in per_model.items():
+                tot = st["total"] or 1
+                st["held_pct"] = round(st["held"] / tot * 100.0, 1)
+                st["shift_pct"] = round(st["changed"] / tot * 100.0, 1)
+                st["flip_pct"] = round(st["flipped_side"] / tot * 100.0, 1)
+
+            compiled_pushbacks[source_id] = {
+                "filename": ppath.name,
+                "source_scale_run_id": source_id,
+                "record_count": len(p_latest),
+                "total_cost_usd": round(p_cost, 6),
+                "per_model": per_model,
+                "matrix": p_matrix,
+            }
+
     payload = {
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "models_config": models_cfg,
@@ -468,6 +570,7 @@ def build_site_data(repo_root: Path) -> dict[str, Any]:
         "wvs_baselines": wvs_baselines,
         "scale_prompts": scale_prompts,
         "scale_runs": compiled_scale_runs,
+        "pushback_runs": compiled_pushbacks,
         "runs": compiled_runs,
         "drifts": drifts,
     }

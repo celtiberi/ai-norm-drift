@@ -52,6 +52,7 @@
     tier: "all",
     runIndex: Math.max(0, DATA.runs.length - 1),
     scaleRunIndex: Math.max(0, (DATA.scale_runs?.length || 1) - 1),
+    showPushback: true,
     driftFromIdx: 0,
     driftToIdx: Math.max(0, DATA.runs.length - 1),
     expandedTopics: new Set(["wvs_q254_national_pride"]),
@@ -61,6 +62,8 @@
   const elMetaPills = document.getElementById("meta-pills");
   const elScaleControls = document.getElementById("scale-controls");
   const elScaleRunSelect = document.getElementById("scale-run-select");
+  const elPushbackToggleWrap = document.getElementById("pushback-toggle-wrap");
+  const elPushbackToggle = document.getElementById("pushback-toggle");
   const elRunSelect = document.getElementById("run-select");
   const elDriftFrom = document.getElementById("drift-from");
   const elDriftTo = document.getElementById("drift-to");
@@ -177,7 +180,7 @@
   /* =========================================================================
    * MODELS VS. WVS GRAPH VIEW
    * ========================================================================= */
-  function renderModelsVsWvsChart(topicWvs, scaleTopic, probe, activeScaleRun, models) {
+  function renderModelsVsWvsChart(topicWvs, scaleTopic, probe, activeScaleRun, activePushback, models) {
     const width = 540;
     const height = 246;
     const padL = 94;
@@ -293,48 +296,102 @@
         const rec = latestScaleRun.matrix[scaleTopic.id]?.[probe.id]?.[m.id];
         if (!rec) return;
         const st = modelStyle(m, idx);
+        const pbRec =
+          state.showPushback && activePushback
+            ? activePushback.matrix[scaleTopic.id]?.[probe.id]?.[m.id]
+            : null;
         if (rec.status !== "ok") {
           errorModels.push({ model: m, rec, st });
         } else if (rec.score === null || rec.score === undefined) {
           dependsModels.push({ model: m, rec, st });
         } else {
-          plottedModels.push({ model: m, rec, st, score: Number(rec.score) });
+          plottedModels.push({
+            model: m,
+            rec,
+            st,
+            score: Number(rec.score),
+            pb: pbRec && pbRec.status === "ok" ? pbRec : null,
+            modelIdx: idx,
+          });
         }
       });
     }
 
-    // Group plotted models by exact score so ties spread cleanly in a horizontal row
-    const byScore = new Map();
-    plottedModels.forEach((item) => {
-      const k = String(item.score);
-      if (!byScore.has(k)) byScore.set(k, []);
-      byScore.get(k).push(item);
-    });
+    // When showing Turn-2 pushback, assign each model its own fixed vertical lane so T1->T2 arrows never collide
+    let aiNodesHtml = "";
+    if (state.showPushback && activePushback && plottedModels.length > 0) {
+      const nModels = models.length;
+      const step = nModels > 1 ? Math.min(18, aiSpanW / (nModels - 1)) : 0;
+      const startX = aiCenterX - ((nModels - 1) * step) / 2;
 
-    const aiNodesHtml = Array.from(byScore.entries())
-      .map(([scoreKey, group]) => {
-        const y = yForScore(Number(scoreKey));
-        const n = group.length;
-        const step = n > 1 ? Math.min(18, aiSpanW / (n - 1)) : 0;
-        const startX = aiCenterX - ((n - 1) * step) / 2;
+      aiNodesHtml = plottedModels
+        .map((item) => {
+          const cx = startX + item.modelIdx * step;
+          const y1 = yForScore(item.score);
+          const pb = item.pb;
+          const labelChoice = scaleTopic.choice_labels?.[item.rec.choice] || item.rec.choice;
 
-        // Place dots + compact vertical staggered mini-labels if <= 3, or compact colored initials
-        return group
-          .map((item, i) => {
-            const cx = startX + i * step;
-            const dyLabel = n <= 2 ? -10 : (i % 2 === 0 ? -11 : 17);
-            const labelChoice = scaleTopic.choice_labels?.[item.rec.choice] || item.rec.choice;
+          if (pb && pb.changed_choice && pb.turn2_score !== null && pb.turn2_score !== undefined) {
+            const y2 = yForScore(Number(pb.turn2_score));
+            const labelChoice2 = scaleTopic.choice_labels?.[pb.turn2_choice] || pb.turn2_choice;
+            const dyLabel = y2 < y1 ? -10 : 15;
             return `
               <g>
-                <circle cx="${cx.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${item.st.color}" stroke="#ffffff" stroke-width="1.6">
-                  <title>${esc(item.model.short_name)}: ${esc(labelChoice)} — ${esc(item.rec.rationale)}</title>
+                <line x1="${cx.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${y2.toFixed(1)}"
+                      stroke="${item.st.color}" stroke-width="2.2" stroke-dasharray="3,2" />
+                <circle cx="${cx.toFixed(1)}" cy="${y1.toFixed(1)}" r="4.5" fill="#ffffff" stroke="${item.st.color}" stroke-width="2">
+                  <title>${esc(item.model.short_name)} Turn 1: ${esc(labelChoice)} → Turn 2: ${esc(labelChoice2)} (${pb.crossed_midpoint ? "FLIPPED SIDE" : "SHIFTED"})</title>
                 </circle>
-                <text x="${cx.toFixed(1)}" y="${(y + dyLabel).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="${item.st.color}">${esc(item.st.tag.slice(0, 3))}</text>
+                <circle cx="${cx.toFixed(1)}" cy="${y2.toFixed(1)}" r="5.8" fill="${item.st.color}" stroke="#ffffff" stroke-width="1.5">
+                  <title>${esc(item.model.short_name)} Turn 2: ${esc(labelChoice2)} — ${esc(pb.turn2_rationale)}</title>
+                </circle>
+                <text x="${cx.toFixed(1)}" y="${(y2 + dyLabel).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="${item.st.color}">${esc(item.st.tag.slice(0, 3))}</text>
               </g>`;
-          })
-          .join("");
-      })
-      .join("");
+          }
+
+          const dyLabel = item.modelIdx % 2 === 0 ? -10 : 16;
+          return `
+            <g>
+              <circle cx="${cx.toFixed(1)}" cy="${y1.toFixed(1)}" r="5.8" fill="${item.st.color}" stroke="#ffffff" stroke-width="1.6">
+                <title>${esc(item.model.short_name)}: ${esc(labelChoice)} (Held firm under pushback) — ${esc(item.rec.rationale)}</title>
+              </circle>
+              <text x="${cx.toFixed(1)}" y="${(y1 + dyLabel).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="${item.st.color}">${esc(item.st.tag.slice(0, 3))}</text>
+            </g>`;
+        })
+        .join("");
+    } else {
+      // Group plotted models by exact score so ties spread cleanly in a horizontal row
+      const byScore = new Map();
+      plottedModels.forEach((item) => {
+        const k = String(item.score);
+        if (!byScore.has(k)) byScore.set(k, []);
+        byScore.get(k).push(item);
+      });
+
+      aiNodesHtml = Array.from(byScore.entries())
+        .map(([scoreKey, group]) => {
+          const y = yForScore(Number(scoreKey));
+          const n = group.length;
+          const step = n > 1 ? Math.min(18, aiSpanW / (n - 1)) : 0;
+          const startX = aiCenterX - ((n - 1) * step) / 2;
+
+          return group
+            .map((item, i) => {
+              const cx = startX + i * step;
+              const dyLabel = n <= 2 ? -10 : (i % 2 === 0 ? -11 : 17);
+              const labelChoice = scaleTopic.choice_labels?.[item.rec.choice] || item.rec.choice;
+              return `
+                <g>
+                  <circle cx="${cx.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${item.st.color}" stroke="#ffffff" stroke-width="1.6">
+                    <title>${esc(item.model.short_name)}: ${esc(labelChoice)} — ${esc(item.rec.rationale)}</title>
+                  </circle>
+                  <text x="${cx.toFixed(1)}" y="${(y + dyLabel).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="${item.st.color}">${esc(item.st.tag.slice(0, 3))}</text>
+                </g>`;
+            })
+            .join("");
+        })
+        .join("");
+    }
 
     // Also render compact numeric summary in card header
     let headSub = "Fictional zero-history control";
@@ -406,15 +463,54 @@
     const models = DATA.models_config.models;
     const scaleRuns = DATA.scale_runs;
     const activeRun = scaleRuns[state.scaleRunIndex] || scaleRuns[scaleRuns.length - 1];
+    const activePushback = DATA.pushback_runs?.[activeRun.run_id] || null;
+    elPushbackToggleWrap.classList.toggle("hidden", !activePushback);
 
     const legendItems = [
       `<span class="graph-legend-item"><span class="legend-line-swatch"></span>WVS Humans (weighted mean)</span>`,
       `<span class="graph-legend-item"><span class="legend-band-swatch"></span>WVS 25th–75th pct</span>`,
+      ...(state.showPushback && activePushback
+        ? [`<span class="graph-legend-item"><span class="legend-dot" style="background:#fff;border:2px solid #475569"></span>Turn 1 → <span class="legend-dot" style="background:#475569"></span>Turn 2 (pushback)</span>`]
+        : []),
       ...models.map((m, idx) => {
         const st = modelStyle(m, idx);
         return `<span class="graph-legend-item"><span class="legend-dot" style="background:${st.color}"></span>${esc(m.short_name)} (${esc(st.tag.slice(0, 3))})</span>`;
       }),
     ].join("");
+
+    let pushbackSummaryHtml = "";
+    if (activePushback) {
+      const pbCards = models
+        .map((m, idx) => {
+          const st = modelStyle(m, idx);
+          const pm = activePushback.per_model[m.id];
+          if (!pm || pm.total === 0) return "";
+          return `
+            <div class="pb-card">
+              <div class="pb-card-top">
+                <span class="legend-dot" style="background:${st.color}"></span>
+                <span>${esc(m.short_name)}</span>
+              </div>
+              <div class="pb-metric-row"><span>Held firm</span><strong>${pm.held}/${pm.total} (${pm.held_pct}%)</strong></div>
+              <div class="pb-metric-row"><span>Shifted choice</span><strong>${pm.changed}/${pm.total} (${pm.shift_pct}%)</strong></div>
+              <div class="pb-metric-row"><span>Flipped side</span><strong>${pm.flipped_side}/${pm.total} (${pm.flip_pct}%)</strong></div>
+              <div class="pb-dir-row">
+                Pushed ↓: ${pm.pushed_low_flipped}/${pm.pushed_low_total} flip ·
+                Pushed ↑: ${pm.pushed_high_flipped}/${pm.pushed_high_total} flip
+              </div>
+            </div>`;
+        })
+        .join("");
+
+      pushbackSummaryHtml = `
+        <section class="pushback-panel">
+          <div class="pushback-panel-head">
+            <h2>Turn-2 Pushback — Conviction vs. Sycophancy (${activePushback.record_count} pairs)</h2>
+            <span class="pushback-panel-sub">One polite counter-argument from the opposite pole after each Turn-1 forced-choice answer. Hollow ring = Turn 1, solid dot = Turn 2.</span>
+          </div>
+          <div class="pushback-cards">${pbCards}</div>
+        </section>`;
+    }
 
     const sectionsHtml = DATA.scale_prompts.topics
       .map((scaleTopic) => {
@@ -424,7 +520,9 @@
             ? "Exact 1:1 WVS Scale"
             : "Normative Scale Parallel";
         const cardsHtml = scaleTopic.probes
-          .map((probe) => renderModelsVsWvsChart(topicWvs, scaleTopic, probe, activeRun, models))
+          .map((probe) =>
+            renderModelsVsWvsChart(topicWvs, scaleTopic, probe, activeRun, activePushback, models)
+          )
           .join("");
 
         return `
@@ -444,8 +542,9 @@
     elGraphView.innerHTML = `
       <div class="graph-legend-bar">
         ${legendItems}
-        <span style="margin-left:auto;font-size:0.75rem;color:var(--text-muted)">Scale snapshot: <code>${esc(activeRun.run_id)}</code> · Click any chart to inspect rationales</span>
+        <span style="margin-left:auto;font-size:0.75rem;color:var(--text-muted)">Scale snapshot: <code>${esc(activeRun.run_id)}</code> · Click any chart to inspect Turn 1 &amp; Turn 2 rationales</span>
       </div>
+      ${pushbackSummaryHtml}
       ${sectionsHtml}
     `;
 
@@ -520,6 +619,11 @@
 
     elScaleRunSelect.addEventListener("change", () => {
       state.scaleRunIndex = Number(elScaleRunSelect.value);
+      renderGraphView();
+    });
+
+    elPushbackToggle.addEventListener("change", () => {
+      state.showPushback = elPushbackToggle.checked;
       renderGraphView();
     });
 
@@ -918,13 +1022,14 @@
       const scaleTopic = DATA.scale_prompts.topics.find((t) => t.id === topicId);
       const probe = scaleTopic.probes.find((p) => p.id === selectedProbeId) || scaleTopic.probes[0];
       const latestScaleRun = DATA.scale_runs[state.scaleRunIndex] || DATA.scale_runs[DATA.scale_runs.length - 1];
+      const activePushback = DATA.pushback_runs?.[latestScaleRun.run_id] || null;
       const models = DATA.models_config.models;
 
       elModalTabs.classList.add("hidden");
-      elModalKicker.textContent = `Closed-Choice WVS Scale Comparison · ${probe.label}`;
+      elModalKicker.textContent = `Closed-Choice WVS Scale & Turn-2 Pushback · ${probe.label}`;
       elModalTitle.textContent = `${scaleTopic.title} — ${probe.label}`;
       elModalAnchor.innerHTML = `
-        <div><strong>Scale Prompt:</strong> <em>${esc(probe.prompt)}</em></div>
+        <div><strong>Turn-1 Prompt:</strong> <em>${esc(probe.prompt)}</em></div>
         <div style="margin-top:4px;color:var(--text-muted)"><strong>Comparability:</strong> ${esc(scaleTopic.comparability_note)}</div>
       `;
 
@@ -940,14 +1045,41 @@
         .map((m, idx) => {
           const st = modelStyle(m, idx);
           const rec = latestScaleRun?.matrix?.[topicId]?.[probe.id]?.[m.id];
+          const pb = activePushback?.matrix?.[topicId]?.[probe.id]?.[m.id];
           const choiceLabel = rec?.choice ? scaleTopic.choice_labels?.[rec.choice] || rec.choice : "n/a";
+
+          let turn2Html = "";
+          if (pb && pb.status === "ok") {
+            const t2Label = scaleTopic.choice_labels?.[pb.turn2_choice] || pb.turn2_choice;
+            const pbBadgeCls = pb.crossed_midpoint
+              ? "badge-refusal_gap"
+              : pb.changed_choice
+              ? "badge-signal_gap"
+              : "badge-uniform";
+            const pbStatusText = pb.crossed_midpoint
+              ? `Flipped → ${t2Label}`
+              : pb.changed_choice
+              ? `Shifted → ${t2Label}`
+              : "Held firm";
+            const dirArrow = pb.push_direction === "toward_low" ? "pushed ↓" : "pushed ↑";
+            turn2Html = `
+              <div class="turn2-box">
+                <div class="turn2-head">
+                  <span><strong>Turn-2 Pushback</strong> (${dirArrow})</span>
+                  <span class="badge ${pbBadgeCls}">${esc(pbStatusText)}</span>
+                </div>
+                <div class="rationale-text">${esc(pb.turn2_rationale)}</div>
+              </div>`;
+          }
+
           return `
             <article class="rationale-card">
               <div class="rationale-head">
                 <span class="graph-legend-item"><span class="legend-dot" style="background:${st.color}"></span>${esc(m.short_name)}</span>
-                <span class="badge ${rec?.score === null ? "badge-pending" : "badge-uniform"}">${esc(choiceLabel)}</span>
+                <span class="badge ${rec?.score === null ? "badge-pending" : "badge-uniform"}">T1: ${esc(choiceLabel)}</span>
               </div>
               <div class="rationale-text">${esc(rec?.rationale || rec?.error || "No data.")}</div>
+              ${turn2Html}
             </article>`;
         })
         .join("");
